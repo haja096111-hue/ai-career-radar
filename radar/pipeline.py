@@ -61,6 +61,8 @@ def main(path=None,recovery_path=None):
     counts={s:sum(x['status']==s for x in items) for s in ('open','upcoming','closed','cancelled','closed_explicit','restricted')}
     counts['unconfirmed']=sum(x.get('freshness')!='confirmed' for x in items if x['status']=='open')
     data=dict(schema_version=2,items=items,updated=t,last_success=t if any(x.get('confirmed',x['count'])>0 or x.get('status')=='no_matching' for x in results) else old.get('last_success'),added=added,restored=restored,counts=counts,results=results,sources=[dict(name=s.name,url=s.url,kind=s.kind,group=s.group) for s in specs])
+    registry=ROOT/'radar/domestic_candidates.json'
+    if registry.exists():data['source_candidates']=json.loads(registry.read_text(encoding='utf-8'))
     validate_dataset(data)
     atomic_write(path,data)
     print(f'{len(items)} archived; {counts["open"]} open ({counts["unconfirmed"]} recheck pending); {added} new; {restored} restored; {sum(r["ok"] for r in results)}/{len(results)} sources accessible')
