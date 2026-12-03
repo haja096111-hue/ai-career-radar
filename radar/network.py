@@ -45,6 +45,7 @@ class Client:
         self.requests=0
         self.retries=0
         self.last_request=0
+        self.pacing=.5
     def _remaining(self):
         left=self.deadline-time.monotonic()
         if left<.5:raise BudgetError('source time budget exceeded')
@@ -53,8 +54,10 @@ class Client:
         if origin(url)!=self.base:raise PolicyError('URL outside configured origin')
         for attempt in range(self.attempts):
             left=self._remaining()
-            delay=max(0,.5-(time.monotonic()-self.last_request))
-            if delay:time.sleep(min(delay,max(0,left-.5)))
+            delay=max(0,self.pacing-(time.monotonic()-self.last_request))
+            if delay:
+                if delay>=left-.5:raise BudgetError('robots crawl delay exceeds source time budget')
+                time.sleep(delay)
             try:
                 self.requests+=1;self.last_request=time.monotonic()
                 req=request.Request(url,headers={'User-Agent':UA,'Accept':accept})
@@ -87,6 +90,9 @@ class Client:
             if exc.code==404:rp.parse([])
             else:raise PolicyError('robots.txt unavailable: '+str(exc)) from exc
         self.rp=rp
+        delay=rp.crawl_delay(UA)
+        rate=rp.request_rate(UA)
+        self.pacing=max(.5,float(delay or 0),rate.seconds/rate.requests if rate and rate.requests else 0)
         self.redirect.policy=rp
         return rp
     def get(self,url,accept='text/html,application/xhtml+xml',limit=3000000):
