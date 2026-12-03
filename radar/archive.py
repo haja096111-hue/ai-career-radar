@@ -3,14 +3,14 @@ from copy import deepcopy
 import datetime as dt
 from .identity import canonical_url, same_event, distinct_id
 
-TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence','scope','online','korean_eligibility','eligibility_evidence','online_evidence','deadline_original','deadline_at','start_at','rules_url')
+TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence','scope','online','korean_eligibility','eligibility_evidence','online_evidence','deadline_original','deadline_at','start_at','rules_url','start_precision','verification_method','reviewed_at','review_expires_at')
 TERMINAL={'cancelled','closed_explicit','restricted'}
 def status_at(row,today,asof=None):
     if row.get('status') in TERMINAL:return row['status']
     if row.get('scope')=='global' and asof:
         now=dt.datetime.fromisoformat(asof)
         if dt.datetime.fromisoformat(row['deadline_at'])<now:return 'closed'
-        if dt.datetime.fromisoformat(row['start_at'])>now:return 'upcoming'
+        if row.get('start_at') and dt.datetime.fromisoformat(row['start_at'])>now:return 'upcoming'
     if row['deadline']<today:return 'closed'
     if row['start']>today:return 'upcoming'
     return 'open'
