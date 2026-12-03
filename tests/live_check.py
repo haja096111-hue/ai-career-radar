@@ -25,6 +25,13 @@ with tempfile.TemporaryDirectory() as td:
     domestic_hits=[r for r in new['results'] if r['name'] in domestic_names and r['count']>0]
     assert domestic_hits,'no new domestic source returned a validated notice'
     print('Domestic live hits:',[(r['name'],r['count']) for r in domestic_hits])
+    from radar.global_sources import GLOBAL
+    global_names={s.name for s in GLOBAL}
+    global_hits=[r for r in new['results'] if r['name'] in global_names and r['count']>0]
+    print('Global live hits:',[(r['name'],r['count']) for r in global_hits])
+    print('Global review candidates:',len(new.get('global_reviews',[])))
+    if any(r['name'] in global_names for r in new['results']):
+        assert global_hits or new.get('global_reviews'), 'no international discovery evidence'
     print(f'Live integration PASS: {len(expected)} historical IDs preserved; {len(new["items"])} unique records; {new["restored"]} restored')
     for r in new['results']:print(r['name'],r['status'],r['count'],r['error'])
     (ROOT/'live-check.json').write_text(json.dumps(new,ensure_ascii=False,indent=2),encoding='utf-8')
