@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -22,7 +23,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify collector and existing data
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
       - run: python collect.py
+      - name: Verify freshly collected data
+        run: python -c "import json; from radar.schema import validate_dataset; validate_dataset(json.load(open('site/data.json', encoding='utf-8')))"
       - name: Save collected data
         run: |
           git config user.name 'github-actions[bot]'

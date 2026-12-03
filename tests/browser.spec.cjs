@@ -1,0 +1,66 @@
+const {test,expect}=require('@playwright/test');
+const fs=require('node:fs');
+const base={source:'검증용 테스트 기관',start:'2026-12-01',eligibility:'대한민국 국민 누구나, 개인 참가',region:'전국·지역 제한 미기재',verified:true,first_seen:'2026-12-03T09:00:00+09:00',last_seen:'2026-12-03T09:00:00+09:00'};
+const items=[
+ {...base,id:'test-one',title:'AI 제조 자동화 대회',url:'https://example.org/one',deadline:'2026-12-10',category:'AI 개발·데이터',description:'온라인 참가',prize:'총상금 500만 원'},
+ {...base,id:'test-two',title:'AI 영상 제작 공모전',url:'https://example.org/two',deadline:'2026-12-20',category:'AI 영상·숏폼',region:'부울경 언급',description:'온라인 참가',prize:'총상금 100만 원'},
+ {...base,id:'test-old',title:'AI 종료 대회',url:'https://example.org/old',start:'2026-11-01',deadline:'2026-12-01',category:'공모전'},
+ {...base,id:'test-news',title:'AI 뉴스',url:'https://example.org/news',deadline:'2026-12-20',category:'공모전',verified:false}
+];
+const payload={items,sources:[{name:'테스트 기관',url:'https://example.org'}],results:[{name:'테스트 기관',ok:true,count:2,error:''}],updated:'2026-12-03T09:00:00+09:00',last_success:'2026-12-03T09:00:00+09:00',added:2};
+const nav=(page,tab)=>page.locator('[data-tab="'+tab+'"]');
+async function init(page){await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));await page.route('**/data.json',r=>r.fulfill({json:payload}));await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(2);}
+test('search, category, region, order, card and list view',async({page})=>{
+ await init(page);
+ await expect(page.locator('#cards')).not.toContainText('AI 종료 대회');await expect(page.locator('#cards')).not.toContainText('AI 뉴스');
+ await page.locator('#q').fill('제조 자동화');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await page.locator('#reset').click();await page.locator('#region').selectOption('local');await expect(page.locator('#cards')).toContainText('AI 영상 제작 공모전');
+ await page.locator('#reset').click();await page.locator('#sort').selectOption('prize');await expect(page.locator('#cards .card').first()).toContainText('AI 제조 자동화 대회');
+ await page.locator('#listview').click();await expect(page.locator('#cards')).toHaveClass(/list/);
+ await page.locator('#chips').getByRole('button',{name:/AI 영상·숏폼/}).click();await expect(page.locator('#cards .card')).toHaveCount(1);
+});
+test('detail, favorites, comparison and recommendation',async({page})=>{
+ await init(page);const card=page.locator('#cards .card').first();
+ await card.getByRole('button',{name:'상세 보기',exact:true}).click();await expect(page.locator('#detail')).toBeVisible();
+ await expect(page.locator('#detailbody')).toContainText('대한민국 국민 누구나');
+ await page.locator('#detailbody').getByRole('button',{name:'☆ 관심 등록',exact:true}).click();
+ await expect(page.locator('#detailbody')).toContainText('준비 체크리스트');await page.locator('#close').click();
+ await page.locator('#cards .card').first().getByRole('button',{name:'+ 비교',exact:true}).click();
+ await page.locator('#cards .card').nth(1).getByRole('button',{name:'+ 비교',exact:true}).click();
+ await nav(page,'compare').click();await expect(page.locator('#comparetable')).toContainText('AI 제조 자동화 대회');await expect(page.locator('#comparetable')).toContainText('AI 영상 제작 공모전');
+ await nav(page,'recommend').click();await expect(page.locator('#recommendcards .card')).toHaveCount(2);
+});
+test('activity, checklist, note, calendar, persistence and deletion protection',async({page})=>{
+ await init(page);await page.locator('#cards .card').first().getByRole('button',{name:'관심 등록',exact:true}).click();
+ await nav(page,'saved').click();await page.locator('#savedcards .card').first().getByRole('button',{name:'상세 보기',exact:true}).click();
+ await page.locator('#detailbody textarea').fill('작품 준비 메모');
+ await page.locator('#detailbody').getByRole('button',{name:'메모 저장',exact:true}).click();
+ await page.locator('#detailbody .taskrow input').first().check();
+ await expect(page.locator('#detailbody')).toContainText('1/6 완료');
+ await page.locator('#detailbody input[type=date]').fill('2026-12-08');await page.locator('#detailbody input[type=date]').dispatchEvent('change');
+ await page.locator('#close').click();
+ await page.locator('#savedboard').click();await expect(page.locator('#board')).toContainText('AI 제조 자동화 대회');
+ await nav(page,'calendar').click();await expect(page.locator('#callist')).toContainText('나의 제출 목표일');
+ await page.reload();await nav(page,'saved').click();await page.locator('#savedlist').click();
+ await expect(page.locator('#savedcards')).toContainText('작품 준비 메모');
+ await page.locator('#savedcards .card').first().getByRole('button',{name:'관심 해제',exact:true}).click({trial:true});
+ page.once('dialog',d=>d.dismiss());await page.locator('#savedcards .card').first().getByRole('button',{name:'관심 해제',exact:true}).click();
+ await expect(page.locator('#savedcards .card')).toHaveCount(1);
+});
+test('backup download and restore, calendar and CSV exports',async({page})=>{
+ await init(page);await page.locator('#cards .card').first().getByRole('button',{name:'관심 등록',exact:true}).click();await nav(page,'saved').click();
+ const downloadPromise=page.waitForEvent('download');await page.locator('#backup').click();const backup=await downloadPromise;const parsed=JSON.parse(fs.readFileSync(await backup.path(),'utf8'));expect(parsed.my['test-one'].item.title).toBe('AI 제조 자동화 대회');
+ await page.evaluate(()=>localStorage.clear());await page.reload();await nav(page,'saved').click();await expect(page.locator('#savedcards .card')).toHaveCount(0);
+ page.once('dialog',d=>d.accept());await page.locator('#restorefile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(parsed))});await expect(page.locator('#savedcards .card')).toHaveCount(1);
+ const csvPromise=page.waitForEvent('download');await page.locator('#csv').click();const csv=await csvPromise;expect(fs.readFileSync(await csv.path(),'utf8')).toContain('AI 제조 자동화 대회');
+ const icsPromise=page.waitForEvent('download');await page.locator('#allics').click();const ics=await icsPromise;expect(fs.readFileSync(await ics.path(),'utf8')).toContain('DTSTART;VALUE=DATE:20261210');
+});
+test('real snapshot loads and all menus work without uncaught errors',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await expect(page.locator('#updated')).not.toContainText('확인 중');
+ for(const tab of ['discover','calendar','saved','recommend','compare','report','sources']){await nav(page,tab).click();await expect(page.locator('#'+tab)).toBeVisible();}
+ expect(errors).toEqual([]);
+ const w=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(w.scroll).toBeLessThanOrEqual(w.client+2);
+});
+test('bad dataset gives explicit error instead of crash',async({page})=>{
+ await page.route('**/data.json',r=>r.fulfill({json:{items:null}}));await page.goto('/');await expect(page.locator('#updated')).toContainText('공고 데이터 형식 오류');
+});

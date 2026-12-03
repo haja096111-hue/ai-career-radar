@@ -1,0 +1,74 @@
+"""Version 1 compatibility schema and atomic JSON persistence."""
+import datetime as dt
+import json, os, tempfile
+from pathlib import Path
+from urllib.parse import urlsplit
+
+def date(value, field):
+    if not isinstance(value,str):
+        raise ValueError(field+' must be an ISO date')
+    try:
+        result=dt.date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError(field+' invalid date') from exc
+    if result.isoformat()!=value:
+        raise ValueError(field+' must use YYYY-MM-DD')
+    return result
+
+def http_url(value, field):
+    if not isinstance(value,str):
+        raise ValueError(field+' invalid URL')
+    p=urlsplit(value)
+    if p.scheme not in ('http','https') or not p.hostname or p.username or p.password:
+        raise ValueError(field+' invalid URL')
+
+def validate_dataset(data):
+    if not isinstance(data,dict):
+        raise ValueError('dataset must be an object')
+    for k in ('items','sources','results'):
+        if not isinstance(data.get(k),list):
+            raise ValueError(k+' must be an array')
+    ids=set()
+    for item in data['items']:
+        if not isinstance(item,dict):
+            raise ValueError('item must be an object')
+        for k in ('id','title','source','url','start','deadline','category','eligibility','region'):
+            if not isinstance(item.get(k),str) or not item[k].strip():
+                raise ValueError('missing/invalid '+k)
+        if item['id'] in ids:
+            raise ValueError('duplicate id '+item['id'])
+        ids.add(item['id'])
+        if type(item.get('verified')) is not bool:
+            raise ValueError('verified must be boolean')
+        if date(item['start'],'start')>date(item['deadline'],'deadline'):
+            raise ValueError('start after deadline')
+        http_url(item['url'],'item.url')
+    for s in data['sources']:
+        if not isinstance(s,dict) or not isinstance(s.get('name'),str):
+            raise ValueError('invalid source')
+        http_url(s.get('url'),'source.url')
+    for r in data['results']:
+        if not isinstance(r,dict) or not isinstance(r.get('name'),str) or type(r.get('ok')) is not bool or type(r.get('count')) is not int or r['count']<0:
+            raise ValueError('invalid source result')
+    if type(data.get('added')) is not int or data['added']<0:
+        raise ValueError('invalid added')
+    for k in ('updated','last_success'):
+        if data.get(k) is not None:
+            if not isinstance(data[k],str) or dt.datetime.fromisoformat(data[k]).tzinfo is None:
+                raise ValueError(k+' must have timezone')
+    return data
+
+def atomic_write(path,data):
+    validate_dataset(data)
+    path=Path(path)
+    fd,tmp=tempfile.mkstemp(prefix='.radar-',suffix='.tmp',dir=path.parent)
+    try:
+        with os.fdopen(fd,'w',encoding='utf-8') as f:
+            json.dump(data,f,ensure_ascii=False,indent=2)
+            f.write('\n')
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
