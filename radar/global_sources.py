@@ -2,6 +2,8 @@
 from .source_types import Source
 GLOBAL=[
  Source('Devpost AI','https://devpost.com/c/artificial-intelligence',r'^/$',max_pages=1,max_details=14,known_limit=8,global_kind='devpost',group='글로벌·기업 해커톤',seed_links=(
+ ('https://kiroween.devpost.com/','Kiroween 2026'),
+ ('https://learn-specs.devpost.com/','Learn AR with SPECS'),
  ('https://codegeist2026.devpost.com/','Codegeist 2026'),
  ('https://relate.devpost.com/','Relate by Neo4j Hackathon'),
  ('https://aws-agentic-msp.devpost.com/','AWS MSP AI Hackathon'),
