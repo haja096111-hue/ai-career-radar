@@ -73,13 +73,14 @@ function evaluate(x,asOf=new Date(Date.now()+9*3600000).toISOString().slice(0,10
  const t=tech?.text||'';
  if(/구현 필수 여부 미확인/.test(t)||(/(?:아이디어 공모|기획서|proposal)/i.test(t)&&!/구현|MVP|prototype|working demo|source code|개발/i.test(t)))add('technical',5,'아이디어·기획 단계의 요구 수준',tech);
  else if(/(?:본선 진출|본선.*MVP)/i.test(t))add('technical',10,'예선 기획 및 본선 조건부 구현; 모든 참가자의 구현이 아님',tech);
- else if(/(?:에이전트 개발|AI 에이전트|모델 학습|알고리즘 구현|벤치마크 구현|평가·벤치마크|model training|benchmark implementation)/i.test(t))add('technical',25,'AI 시스템 또는 평가 구현 요구; 실제 소요시간·난도는 미확인',tech);
+ else if(/코딩 경험 불필요|자연어 설명 기반/.test(t))add('technical',10,'노코드·자연어 앱 제작; 전문 코딩 요구 미확인',tech);
+ else if(/(?:에이전트 개발|AI 에이전트|에이전트 식별|모델 학습|알고리즘 구현|벤치마크 구현|평가·벤치마크|model training|benchmark implementation)/i.test(t))add('technical',25,'AI 시스템 또는 평가 구현 요구; 실제 소요시간·난도는 미확인',tech);
  else if(/(?:프로토타입|앱 제작|MVP|source code|working demo|웹서비스 구현|prototype|프로그램 개발)/i.test(t))add('technical',18,'동작하는 구현물 요구',tech);
  else if(/(?:영상|이미지|음악|작품|video|image|1080p)/i.test(t))add('technical',10,'콘텐츠 제작 요구; 코딩·모델 개발 필수로 보지 않음',tech);
  else if(/(?:연구 보고서|research report|보고서)/i.test(t))add('technical',12,'연구·보고서 제출 요구; 구현 여부 미확인',tech);
  else add('technical',null,'제출 요건으로 기술 수준 판별 불가',tech);
  const work=r?.work?ev(r.work):null;
- if(work)add('practice',/산업현장|전력설비|AI 안전성 연구|월렛 기반/.test(work.text)?25:15,'실제 공고의 적용 분야 기반 실무 연관성; 채용 수요나 합격 가능성 아님',work);
+ if(work)add('practice',/산업현장|전력설비|AI 안전성 연구|월렛 기반|상호운용성/.test(work.text)?25:15,'실제 공고의 적용 분야 기반 실무 연관성; 채용 수요나 합격 가능성 아님',work);
  else if(field('submission')&&/상업적 이용 가능한 생성형 AI|commercial use/i.test(field('submission').text))add('practice',10,'상업 사용 가능한 제작물 요구; 실제 기업 업무 적용은 미확인',field('submission'));
  else add('practice',null,'구체적인 업무·산업 문제 확인 필요',null);
  const sub=r?.deliverable?ev(r.deliverable):field('submission');
@@ -94,7 +95,8 @@ function evaluate(x,asOf=new Date(Date.now()+9*3600000).toISOString().slice(0,10
  else if(rights.state==='supported')add('rights',10,'공개 허용 표현 확인; 범위·권리 조건 별도 확인',ev(rights.evidence,rights.url));
  else add('rights',null,'저작권 보유만으로 공개 허용 추정 금지',field('rights'));
  // Competition scale cannot be inferred from prize pool, institution name or edition number.
- add('scale',null,'실제 참가자 수·본선 선발 규모·경쟁률 등 검증 자료 부족',null);
+ if(r?.scale&&r.scaleUrl)add('scale',3,'본선 선발 규모만 확인; 참가자 수·경쟁률 미확인',ev(r.scale,r.scaleUrl));
+ else add('scale',null,'실제 참가자 수·본선 선발 규모·경쟁률 등 검증 자료 부족',null);
  if(r?.duplicate)flags.push(r.duplicate);
  if(r?.caution)flags.push(r.caution);
  const score=dimensions.reduce((s,v)=>s+v.points,0);
