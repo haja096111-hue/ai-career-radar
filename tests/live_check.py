@@ -15,11 +15,16 @@ with tempfile.TemporaryDirectory() as td:
     main(target,recovery)
     new=json.loads(target.read_text(encoding='utf-8'))
     validate_dataset(new)
-    expected={x['id'] for x in old['items']+back['items']}
+    expected={a for x in old['items']+back['items'] for a in [x['id'],*x.get('alias_ids',[])]}
     represented={a for x in new['items'] for a in [x['id'],*x['alias_ids']]}
     assert expected<=represented, f'missing historical IDs: {expected-represented}'
     assert source.read_bytes()==before,'production snapshot was altered by test'
     assert any(x.get('ok') and x['count']>0 for x in new['results']),'no live notice successfully parsed'
+    from radar.domestic import DOMESTIC
+    domestic_names={s.name for s in DOMESTIC}
+    domestic_hits=[r for r in new['results'] if r['name'] in domestic_names and r['count']>0]
+    assert domestic_hits,'no new domestic source returned a validated notice'
+    print('Domestic live hits:',[(r['name'],r['count']) for r in domestic_hits])
     print(f'Live integration PASS: {len(expected)} historical IDs preserved; {len(new["items"])} unique records; {new["restored"]} restored')
     for r in new['results']:print(r['name'],r['status'],r['count'],r['error'])
     (ROOT/'live-check.json').write_text(json.dumps(new,ensure_ascii=False,indent=2),encoding='utf-8')
