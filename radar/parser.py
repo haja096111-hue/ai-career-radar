@@ -1,27 +1,37 @@
 """Pure HTML and notice parsing; no network access."""
-import datetime as dt, hashlib, re
+import datetime as dt, hashlib, re, json
 from html.parser import HTMLParser
 from .config import *
 KST=dt.timezone(dt.timedelta(hours=9))
 class Page(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=True); self.parts=[]; self.links=[]; self.anchor=None; self.ignore=0; self.head=[]; self.heading=None
+        super().__init__(convert_charrefs=True); self.parts=[]; self.links=[]; self.anchor=None; self.ignore=0; self.head=[]; self.heading=None; self.next_links=[]; self.structured=[]; self.ld=None; self.link_rel=None
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs)
+        if tag=='script' and attrs.get('type','').lower()=='application/ld+json':self.ld=[]
         if tag in ('script','style','noscript','svg'): self.ignore+=1
         if self.ignore:return
         if tag in BLOCK:self.parts.append('\n')
-        if tag=='a':self.anchor=[attrs.get('href',''),[]]
+        if tag=='a':
+            self.anchor=[attrs.get('href',''),[]];self.link_rel=attrs.get('rel','')
+        if tag=='link' and 'next' in attrs.get('rel','').lower().split():self.next_links.append(attrs.get('href',''))
         if tag in ('h1','h2','h3','h4','h5','h6','title'):self.heading=[tag,[]]
     def handle_endtag(self,tag):
+        if tag=='script' and self.ld is not None:
+            try:self.structured.append(json.loads(''.join(self.ld)))
+            except (ValueError,TypeError):pass
+            self.ld=None
         if tag in ('script','style','noscript','svg'):self.ignore=max(0,self.ignore-1);return
         if self.ignore:return
         if tag=='a' and self.anchor:
-            self.links.append((self.anchor[0],' '.join(self.anchor[1])));self.anchor=None
+            label=' '.join(self.anchor[1]);self.links.append((self.anchor[0],label))
+            if 'next' in (self.link_rel or '').lower().split() or label.strip().lower() in ('다음','다음 페이지','next','›','»','>'):self.next_links.append(self.anchor[0])
+            self.anchor=None;self.link_rel=None
         if self.heading and tag==self.heading[0]:
             self.head.append(' '.join(self.heading[1]));self.heading=None
         if tag in BLOCK:self.parts.append('\n')
     def handle_data(self,data):
+        if self.ld is not None:self.ld.append(data)
         if self.ignore:return
         s=' '.join(data.split())
         if not s:return
@@ -86,3 +96,37 @@ def parse_detail(page,title,source,url,today):
     region='부울경 언급' if REGION.search(title+' '+eligible) else '전국·지역 제한 미기재'
     prize=next((x[:120] for x in lines if re.match(r'^(?:총\s*상금|시상\s*규모|1등\s*상금)',x) and re.search(r'\d',x)),'')
     return dict(id=ident(title),title=title,source=source,url=url,start=period[0],deadline=period[1],eligibility=eligible,region=region,category=cat(title),description='',prize=prize,verified=True)
+
+def inspect_detail(page,title,source,url,today):
+    """Lifecycle-aware detail validation. Explicit status must come from a matching notice."""
+    title=title.strip()
+    if not AI.search(title) or not EVENT.search(title):
+        return None,{'state':'unparsed','reason':'AI contest title not confirmed'}
+    lines=page.lines()
+    matched=[h for h in page.head if AI.search(h) and EVENT.search(h)]
+    from .identity import normalize_title
+    norm=normalize_title(title)
+    cancel=re.compile(r'(?:개최|공모전|대회|접수)\s*(?:취소|중단)\s*(?:안내|공지|되었습니다)?')
+    for h in matched:
+        clean=normalize_title(cancel.sub('',h))
+        if (norm in normalize_title(h) or (len(clean)>=10 and clean in norm)) and cancel.search(h):
+            return None,{'state':'cancelled','reason':h[:200]}
+    for line in lines:
+        m=re.fullmatch(r'(?:접수\s*상태|공모\s*상태|대회\s*상태)\s*[:：]?\s*(취소|접수\s*종료|마감|중단)',line)
+        if m:
+            return None,{'state':'cancelled' if m.group(1) in ('취소','중단') else 'closed_explicit','reason':line}
+    period=dates(lines)
+    if not period:
+        return None,{'state':'unparsed','reason':'application period not confirmed'}
+    row=parse_detail(page,title,source,url,period[0])
+    if row:
+        return row,{'state':'confirmed'}
+    if re.search(r'AI\s*(?:사용|활용|생성)\s*(?:금지|불가)|생성형\s*AI.{0,35}(?:출품\s*불가|심사에서 제외)', ' '.join(lines)):
+        return None,{'state':'restricted','reason':'AI use prohibited by notice'}
+    for i,line in enumerate(lines):
+        m=LABEL.match(line)
+        if m:
+            value=m.group(1) or (lines[i+1] if i+1<len(lines) else '')
+            if RESTRICT.search(value) or re.search(r'학교\s*소속\s*구성원|교육청.{0,60}(?:산하기관|소속)',value):
+                return None,{'state':'restricted','reason':value[:200]}
+    return None,{'state':'unparsed','reason':'eligibility or submission requirements not confirmed'}
