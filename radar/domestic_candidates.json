@@ -1,0 +1,93 @@
+[
+  {
+    "name": "삼성 SCPC",
+    "url": "https://research.samsung.com/scpc",
+    "group": "기업",
+    "reason": "학생 제한 여부 검증 필요; 공개 모집 회차별 확인",
+    "status": "research_only"
+  },
+  {
+    "name": "LG Aimers",
+    "url": "https://www.lgaimers.ai/",
+    "group": "기업",
+    "reason": "회차별 연령·재학 및 지원 방식 검증 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "SK하이닉스 AI 해커톤",
+    "url": "https://skhynix-hackathon.com/ai-2026",
+    "group": "기업",
+    "reason": "2026 행사 페이지; 다음 회차 공식 공고 탐색 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "네이버클라우드 AI 해커톤",
+    "url": "https://www.ncloud.com/solution/type/aiContest",
+    "group": "기업",
+    "reason": "서비스 소개 페이지; 실제 공개 모집 주소 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "인천시 공모전",
+    "url": "https://www.incheon.go.kr/IC020901",
+    "group": "지자체",
+    "reason": "상세 링크 구조 검증 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "강원도 고시공고",
+    "url": "https://state.gwd.go.kr/portal/bulletin/notification",
+    "group": "지자체",
+    "reason": "공개 목록의 상세 이동 방식 검증 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "울산 고시공고",
+    "url": "https://www.ulsan.go.kr/u/rep/transfer/notice/46549.ulsan?gosiGbn=A&mId=001004002000000000",
+    "group": "지자체",
+    "reason": "기존 공고 사례; 목록 및 상세 경로 검증 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "세종 빅데이터 공모전",
+    "url": "https://www2.sejong.go.kr/bigdata/contest/contestRcritView.do",
+    "group": "지자체",
+    "reason": "접근 정책 및 회차별 공개 페이지 검증 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "경북도 공지사항",
+    "url": "https://www.gb.go.kr/page/12892/11911.do",
+    "group": "지자체",
+    "reason": "상세 게시판 경로 검증 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "행정안전부 지자체 정보",
+    "url": "https://www.mois.go.kr/frt/sub/a04/localInfo/screen.do",
+    "group": "지자체",
+    "reason": "전국 지자체·기초자치단체 후속 탐색용 공식 안내",
+    "status": "research_only"
+  },
+  {
+    "name": "AICE 시험 일정",
+    "url": "https://aice.study/certi/examSchedule",
+    "group": "자격증",
+    "reason": "회차별 접수 기간·응시 조건 표 파서 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "K-Startup",
+    "url": "https://www.k-startup.go.kr/web/main/mainSection1.do",
+    "group": "지원사업",
+    "reason": "개인 신청 가능 조건 및 공식 API 인증 검증 필요",
+    "status": "research_only"
+  },
+  {
+    "name": "DEV EVENT",
+    "url": "https://devevent.app/events",
+    "group": "전문 플랫폼",
+    "reason": "자동 접근 정책 및 공식 원문 확인 필요; 미연동",
+    "status": "research_only"
+  }
+]
