@@ -1,10 +1,10 @@
 """Generate public-only change log and RSS after successful collection."""
-import datetime as dt, hashlib, json, re, sys, os
+import datetime as dt, hashlib, json, re, sys, os, tempfile
 from pathlib import Path
 from xml.etree.ElementTree import Element,SubElement,tostring
 from email.utils import format_datetime
 from urllib.parse import urlsplit
-from .schema import validate_dataset, atomic_write
+from .schema import validate_dataset
 
 BASE='https://haja096111-hue.github.io/ai-career-radar/'
 FIELDS={'deadline':'마감일','deadline_at':'마감 시각','start':'시작일','start_at':'시작 시각','status':'모집 상태','eligibility':'참가 조건','prize':'상금','freshness':'원문 확인 상태'}
@@ -67,7 +67,10 @@ def rss(data):
 def main():
     old,new=map(lambda p:json.loads(Path(p).read_text(encoding='utf-8')),sys.argv[1:3])
     path=Path('site/alerts.json');prior=json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
-    data=build(old,new,prior);atomic_write(path,data)
+    data=build(old,new,prior)
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=path.parent,delete=False) as f:
+        json.dump(data,f,ensure_ascii=False,indent=2);f.write('\n');tmp_name=f.name
+    os.replace(tmp_name,path)
     tmp=Path('site/feed.xml.tmp');tmp.write_bytes(rss(data));tmp.replace('site/feed.xml')
     h=data['health'];summary=f"## Radar collection health\n- Configured: {h['configured']}\n- Accessible: {h['accessible']}\n- Extracting: {h['extracted']}\n- Failed: {len(h['failed'])}\n- Public feed events: {len(data['events'])}\n"
     print(summary)
