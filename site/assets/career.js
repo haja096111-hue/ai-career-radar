@@ -86,10 +86,11 @@ function evaluate(x,asOf=new Date(Date.now()+9*3600000).toISOString().slice(0,10
  const sub=r?.deliverable?ev(r.deliverable):field('submission');
  const judge=r?.judging?ev(r.judging):field('judging');
  const recognition=base.dimensions.find(v=>v.key==='recognition');
- const proof=!!sub&&/(앱 제작|에이전트 개발|MVP|보고서|도구|코드|시연|프로토타입|영상|이미지|작품|기획서|1080p|source code|research report|prototype|demo|model)/i.test(sub.text);
+ const proof=!!sub&&/(앱 제작|웹사이트|에이전트 개발|MVP|보고서|도구|코드|시연|프로토타입|영상|이미지|작품|기획서|1080p|source code|research report|prototype|demo|model)/i.test(sub.text);
  const evaluation=!!judge&&/기술성|창의성|평가|심사|배점|혁신성|실행 품질|innovation|metric|score/i.test(judge.text);
  if(proof||evaluation||recognition.state==='supported')add('artifact',(proof?12:0)+(evaluation?5:0)+(recognition.state==='supported'?3:0),'결과물 12점, 평가 5점, 외부 증빙 3점 중 확인분; 수상 여부는 별개',sub||judge||ev(recognition.evidence,recognition.url));
  else add('artifact',null,'실제 제출물 및 평가·성과 증빙 미확인',sub||judge);
+ const artifact=dimensions.find(v=>v.key==='artifact');artifact.sources=[...(proof?[{label:'제출물',...sub}]:[]),...(evaluation?[{label:'평가',...judge}]:[]),...(recognition.state==='supported'?[{label:'성과 증빙',text:recognition.evidence,url:recognition.url}]:[])];
  const rights=base.dimensions.find(v=>v.key==='publication');
  if(r?.publication||rights.state==='caution'){add('rights',0,'외부 공개 조건 또는 사전 승인 제한 확인',r?.publication?ev(r.publication):ev(rights.evidence,rights.url),'caution');flags.push('외부 공개 전 공식 규정 확인');}
  else if(rights.state==='supported')add('rights',10,'공개 허용 표현 확인; 범위·권리 조건 별도 확인',ev(rights.evidence,rights.url));
