@@ -176,3 +176,58 @@ test('large catalog pagination, reset, theme and navigation accessibility',async
  await page.locator('#listview').click();await expect(page.locator('#listview')).toHaveAttribute('aria-pressed','true');
  const w=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(w.scroll).toBeLessThanOrEqual(w.client+2);
 });
+
+test('detail jump navigation, primary actions and keyboard focus restoration',async({page})=>{
+ await init(page);
+ const opener=page.locator('#cards .card').first().getByRole('button',{name:'상세 보기',exact:true});
+ await opener.focus();await opener.click();
+ await expect(page.locator('#detail')).toHaveAttribute('aria-labelledby','detailheading');
+ await expect(page.locator('#detailheading')).toContainText(items[0].title);
+ await expect(page.locator('.detail-primary').getByRole('link',{name:'모집 원문 / 신청 안내 ↗'})).toHaveAttribute('href',items[0].url);
+ await page.locator('#detailnav').getByRole('button',{name:'평가 보기'}).click();
+ await expect(page.locator('#detailbody h3').filter({hasText:'커리어 활용 평가'})).toBeFocused();
+ await page.keyboard.press('Escape');await expect(page.locator('#detail')).not.toBeVisible();
+ await expect(opener).toBeFocused();
+ await page.locator('#filterpanel summary').click();
+ await expect(page.locator('#q')).toBeVisible();
+});
+test('source filters and mobile menu route',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ const results=[{name:'공고 추출',ok:true,count:1,group:'국내'},{name:'접근만 성공',ok:true,count:0,group:'국내'},{name:'차단된 사이트',ok:false,count:0,group:'해외'}];
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,results}}));
+ await page.goto('/#sources');await expect(page.locator('#sourcegrid .sourceitem')).toHaveCount(3);
+ await page.locator('#sourcehealth').selectOption('failed');await expect(page.locator('#sourcegrid .sourceitem')).toHaveCount(1);
+ await expect(page.locator('#sourcegrid')).toContainText('차단된 사이트');
+ await page.locator('#sourcehealth').selectOption('');await page.locator('#sourcequery').fill('접근만');await expect(page.locator('#sourcegrid .sourceitem')).toHaveCount(1);
+ if(await page.locator('#mobilenav').isVisible()){await page.locator('#mobilenav').selectOption('home');await expect(page.locator('#home')).toBeVisible();}
+});
+test('240-record catalog limits hidden rendering and supports archive expansion',async({page})=>{
+ const many=Array.from({length:240},(_,i)=>({...items[0],id:'large'+i,title:'AI 공고 '+String(i).padStart(3,'0')}));
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,schema_version:2,items:many}}));
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(24);
+ await expect(page.locator('#archivecards .card')).toHaveCount(0);
+ await expect(page.locator('#recommendcards .card')).toHaveCount(0);
+ await nav(page,'archive').click();await expect(page.locator('#archivecards .card')).toHaveCount(24);
+ await page.locator('#archivepages').getByRole('button',{name:'24건 더 보기'}).click();await expect(page.locator('#archivecards .card')).toHaveCount(48);
+ await page.locator('#archiveq').fill('239');await expect(page.locator('#archivecards .card')).toHaveCount(1);
+ await nav(page,'recommend').click();await expect(page.locator('#recommendcards .card')).toHaveCount(24);
+});
+test('actual catalog visual snapshots, responsive layout and accessible labels',async({page},testInfo)=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T20:10:00+09:00'));
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await expect(page.locator('#loadstate')).not.toBeVisible();
+ await expect(page.locator('#home')).toBeVisible();
+ for(const mode of ['light','dark']){
+  if(mode==='dark')await page.locator('#theme').click();
+  for(const name of ['home','discover']){
+   await nav(page,name).click();await expect(page.locator('#'+name)).toBeVisible();
+   const size=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(size.scroll).toBeLessThanOrEqual(size.width+2);
+   const shot=await page.screenshot({fullPage:true});await testInfo.attach(mode+'-'+name,{body:shot,contentType:'image/png'});
+  }
+ }
+ await page.locator('#cards .card').first().getByRole('button',{name:'상세 보기',exact:true}).click();
+ await testInfo.attach('detail',{body:await page.screenshot(),contentType:'image/png'});
+ await expect(page.locator('#detailnav')).toBeVisible();
+ expect(errors).toEqual([]);
+});
