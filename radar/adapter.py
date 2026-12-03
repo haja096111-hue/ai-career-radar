@@ -6,6 +6,7 @@ from .identity import canonical_url,normalize_title
 from .network import Client, origin, failure, PolicyError
 from .source_types import descriptor, list_links, html_page
 from .parser import inspect_detail
+from .render import render_html
 
 def safe_link(base,href,spec,detail=False):
     if not href:return None
@@ -60,7 +61,7 @@ def collect(spec,today,known=(),client_factory=Client):
     spec=descriptor(spec)
     client=client_factory(spec.url)
     name=spec.name;rows=[];observations={};candidates={};errors=[]
-    visited=[];queue=[spec.url];recognized=0;list_errors=0;listed=False;structured_count=0;known_count=0
+    visited=[];queue=[spec.url];recognized=0;list_errors=0;listed=False;structured_count=0;known_count=0;rendered=0
     # Recheck known source URLs first, including notices absent from the new list.
     prior={}
     for item in known:
@@ -83,6 +84,10 @@ def collect(spec,today,known=(),client_factory=Client):
                     structured=list(structured_links(getattr(page,'structured',[])))
                     structured_count+=len(structured)
                     links=links+structured
+                    if spec.render_js and not any(safe_link(actual,href,spec,True) for href,_ in links):
+                        raw,enc,actual=render_html(actual,client)
+                        links,next_links,page=list_links(raw,enc,spec,actual)
+                        rendered+=1
                 for href,title in links:
                     full=safe_link(actual,href,spec,True)
                     if not full:continue
@@ -106,6 +111,10 @@ def collect(spec,today,known=(),client_factory=Client):
                 heads=[h.strip() for h in page.head if relevant(h) and (normalize_title(title) in normalize_title(h) or normalize_title(h) in normalize_title(title))]
                 parse_title=min(heads,key=len)[:220] if heads else title
                 row,obs=inspect_detail(page,parse_title,name,url,today)
+                if spec.render_js and obs['state']=='unparsed':
+                    raw,enc,actual=render_html(actual,client)
+                    row,obs=inspect_detail(html_page(raw,enc),parse_title,name,url,today)
+                    rendered+=1
                 observations[key]=obs
                 if row:rows.append(row)
             except Exception as exc:
@@ -126,6 +135,6 @@ def collect(spec,today,known=(),client_factory=Client):
         if limited:summary+=' · 수집 한도 도달'
         if errors:summary+=' · '+errors[0]
         if state=='layout_unknown':summary+=' · 상세 링크 구조 미확인'
-        return dict(name=name,ok=ok,count=len(rows),status=state,error=summary,observations=observations,pages=len(visited),candidates=len(candidates),known_checked=known_count,requests=getattr(client,'requests',0),retries=getattr(client,'retries',0),structured_links=structured_count),rows
+        return dict(name=name,ok=ok,count=len(rows),status=state,error=summary,observations=observations,pages=len(visited),candidates=len(candidates),known_checked=known_count,requests=getattr(client,'requests',0),retries=getattr(client,'retries',0),structured_links=structured_count,rendered_pages=rendered),rows
     except Exception as exc:
         return dict(name=name,ok=False,count=0,status='failed',error=str(exc)[:200],observations=observations),rows
