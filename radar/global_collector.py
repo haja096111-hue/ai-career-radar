@@ -82,7 +82,7 @@ def collect_global(spec,today,known=(),client_factory=Client):
                 observations[key]={'state':'confirmed'}
             else:
                 # Ambiguity is not cancellation. Previously confirmed records will be marked stale.
-                observations[key]={'state':'unparsed','reason':reason}
+                observations[key]={'state':'restricted' if reason in ('한국 참가 제한 확인','소속·학생·팀 또는 현장 참가 제한','모집 페이지의 소속 또는 현장 제한') else 'unparsed','reason':reason}
                 reviews.append(dict(title=title,url=url,source=spec.name,reason=reason,status='review'))
         except Exception as exc:
             observations[key]=failure(exc)
