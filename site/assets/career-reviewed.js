@@ -133,5 +133,21 @@
     "caution": "본선 진출 시 현장 교육 참가 조건 확인 필요",
     "reviewed": "2026-12-03",
     "expires": "2026-12-17"
+  },
+  {
+    "ids": [
+      "27eda501884971579c0305f1"
+    ],
+    "titlePattern": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
+    "urls": [
+      "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112682"
+    ],
+    "url": "https://www.vcs.go.kr/web/portal/bbs/notice/132008%3Bjsessionid%3D309FC5A7E16D9464EFCAAE29C7F100FF.tomcat2",
+    "note": "벤처투자종합포털 모집 안내에서 생성형 AI 1분 세로 영상 요구 확인.",
+    "technical": "생성형 AI를 사용한 1분 세로 영상 제작",
+    "deliverable": "모태펀드 및 벤처투자 안내 영상",
+    "work": "공공 금융·벤처투자 홍보 콘텐츠",
+    "reviewed": "2026-12-03",
+    "expires": "2026-12-17"
   }
 ];if(typeof module!=='undefined'&&module.exports)module.exports=entries;else root.RadarCareerReviewed=entries;})(typeof globalThis!=='undefined'?globalThis:this);
