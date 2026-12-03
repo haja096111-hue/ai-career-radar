@@ -1,39 +1,131 @@
-"""Network access and source discovery."""
-import re, time, urllib.parse as u, urllib.request as req, urllib.robotparser as robots
-from .config import UA, AI, EVENT, BAD_TITLE
-from .parser import Page, parse_detail
-def download(url,rp):
-    if not rp.can_fetch(UA,url):raise ValueError('robots.txt restricts access')
-    request=req.Request(url,headers={'User-Agent':UA,'Accept':'text/html,application/xhtml+xml'})
-    with req.urlopen(request,timeout=12) as response:
-        if u.urlsplit(response.geturl()).hostname!=u.urlsplit(url).hostname:raise ValueError('unexpected redirect host')
-        raw=response.read(3_000_001)
-        if len(raw)>3_000_000:raise ValueError('page too large')
-        encoding=response.headers.get_content_charset() or 'utf-8'
-    p=Page();p.feed(raw.decode(encoding,errors='replace'));return p
-def collect(spec,today):
-    name,url,pattern=spec; rows=[]; errors=[]; candidates={}
+"""Per-source discovery, direct rechecks and bounded pagination."""
+import re
+from urllib.parse import urljoin,urlsplit,urldefrag,parse_qs
+from .config import AI,EVENT,BAD_TITLE
+from .identity import canonical_url,normalize_title
+from .network import Client, origin, failure, PolicyError
+from .source_types import descriptor, list_links, html_page
+from .parser import inspect_detail
+
+def safe_link(base,href,spec,detail=False):
+    if not href:return None
+    url=urldefrag(urljoin(base,href))[0]
     try:
-        root=u.urlsplit(url); rp=robots.RobotFileParser();rp.set_url(root.scheme+'://'+root.netloc+'/robots.txt')
-        try:
-            with req.urlopen(req.Request(rp.url,headers={'User-Agent':UA}),timeout=8) as response:rp.parse(response.read(200000).decode('utf-8','replace').splitlines())
-        except Exception as e:
-            if getattr(e,'code',None)==404:rp.parse([])
-            else:raise ValueError('robots.txt check failed: '+str(e))
-        p=download(url,rp)
-        for href,title in p.links:
-            full=u.urljoin(url,href); q=u.urlsplit(full)
-            if q.hostname!=root.hostname or not re.search(pattern,q.path+('?' +q.query if q.query else '')):continue
-            title=re.sub(r'^(?:D-\d+|접수중|마감임박|예정)\s*','',title).strip()
-            if AI.search(title) and EVENT.search(title) and not BAD_TITLE.search(title):candidates[full]=title[:200]
-        for full,title in list(candidates.items())[:22]:
+        if origin(url)!=origin(spec.url):return None
+    except (ValueError,PolicyError):return None
+    p=urlsplit(url)
+    if detail and not re.search(spec.pattern,p.path+('?' +p.query if p.query else '')):return None
+    return url
+
+def clean_title(title):
+    return re.sub(r'^(?:D-\d+|접수중|마감임박|예정)\s*','',title).strip()[:220]
+
+def relevant(title):
+    return bool(AI.search(title) and EVENT.search(title) and not BAD_TITLE.search(title))
+
+def structured_links(values):
+    """Public JSON-LD ItemList/Event data; does not execute page scripts."""
+    for obj in values:
+        if isinstance(obj,list):yield from structured_links(obj);continue
+        if not isinstance(obj,dict):continue
+        t=obj.get('@type','')
+        types=t if isinstance(t,list) else [t]
+        if any(x in ('Event','ListItem','Competition','EducationEvent','Hackathon') for x in types):
+            it=obj.get('item',obj)
+            if isinstance(it,dict):
+                yield (it.get('url') or it.get('@id') or '',it.get('name') or obj.get('name') or '')
+        for k in ('@graph','itemListElement'):
+            if k in obj:yield from structured_links([obj[k]])
+
+def pagination_links(spec,base,links,next_links):
+    # Explicit next links or numbered links on the listing path, never arbitrary navigation.
+    path=urlsplit(spec.url).path.rstrip('/')
+    candidates=list(next_links)
+    for href,label in links:
+        if re.fullmatch(r'\s*\d{1,3}\s*',label or ''):
+            u=safe_link(base,href,spec)
+            if not u:continue
+            p=urlsplit(u)
+            if p.path.rstrip('/')==path and any(k.lower() in ('page','p','gp','pageno','pageindex','page_no','currentpage') for k in parse_qs(p.query)):
+                candidates.append(href)
+    out=[]
+    for href in candidates:
+        u=safe_link(base,href,spec)
+        if not u or safe_link(base,href,spec,True):continue
+        if urlsplit(u).path.rstrip('/')!=path:continue
+        if u not in out:out.append(u)
+    return out
+
+def collect(spec,today,known=(),client_factory=Client):
+    spec=descriptor(spec)
+    client=client_factory(spec.url)
+    name=spec.name;rows=[];observations={};candidates={};errors=[]
+    visited=[];queue=[spec.url];recognized=0;list_errors=0;listed=False;structured_count=0;known_count=0
+    # Recheck known source URLs first, including notices absent from the new list.
+    prior={}
+    for item in known:
+        url=safe_link(spec.url,item.get('url'),spec,True)
+        if url and item.get('title'):prior[canonical_url(url)]=(url,item['title'])
+    for key,(url,title) in list(prior.items())[:spec.known_limit]:
+        candidates[key]=(url,title,True)
+        known_count+=1
+    try:
+        while queue and len(visited)<spec.max_pages:
+            url=queue.pop(0)
+            if url in visited:continue
+            visited.append(url)
             try:
-                time.sleep(.5)
-                detail=download(full,rp)
-                headings=[h.strip() for h in detail.head if AI.search(h) and EVENT.search(h) and not BAD_TITLE.search(h)]
-                if headings:title=min(headings,key=len)[:200]
-                row=parse_detail(detail,title,name,full,today)
+                accept={'html':'text/html,application/xhtml+xml','json':'application/json','rss':'application/rss+xml,application/atom+xml,application/xml,text/xml'}.get(spec.kind,'*/*')
+                raw,enc,actual=client.get(url,accept)
+                links,next_links,page=list_links(raw,enc,spec,actual)
+                listed=True
+                if page:
+                    structured=list(structured_links(getattr(page,'structured',[])))
+                    structured_count+=len(structured)
+                    links=links+structured
+                for href,title in links:
+                    full=safe_link(actual,href,spec,True)
+                    if not full:continue
+                    recognized+=1
+                    title=clean_title(str(title))
+                    if relevant(title):
+                        key=canonical_url(full)
+                        candidates.setdefault(key,(full,title,False))
+                if page:
+                    for nxt in pagination_links(spec,actual,links,next_links):
+                        if nxt not in visited and nxt not in queue:queue.append(nxt)
+            except Exception as exc:
+                list_errors+=1;errors.append('listing: '+str(exc)[:140])
+                if isinstance(exc,PolicyError):break
+        limited=len(candidates)>spec.max_details or bool(queue) or len(prior)>spec.known_limit
+        for key,(url,title,was_known) in list(candidates.items())[:spec.max_details]:
+            try:
+                raw,enc,actual=client.get(url)
+                page=html_page(raw,enc)
+                # Keep the old title for status matching; use a related detail heading for normal parsing.
+                heads=[h.strip() for h in page.head if relevant(h) and (normalize_title(title) in normalize_title(h) or normalize_title(h) in normalize_title(title))]
+                parse_title=min(heads,key=len)[:220] if heads else title
+                row,obs=inspect_detail(page,parse_title,name,url,today)
+                observations[key]=obs
                 if row:rows.append(row)
-            except Exception as e:errors.append(str(e)[:100])
-        return dict(name=name,ok=True,count=len(rows),error=('후보 '+str(len(candidates))+'건; 상세 실패 '+str(len(errors))+'건') if candidates else '상세 링크 미확인 (동적 페이지 또는 공고 없음)'),rows
-    except Exception as e:return dict(name=name,ok=False,count=0,error=str(e)[:160]),[]
+            except Exception as exc:
+                observations[key]=failure(exc)
+                errors.append('detail: '+str(exc)[:140])
+        for key in set(prior)-set(observations):
+            observations[key]={'state':'deferred','reason':'recheck limit or source time budget'}
+        bad=sum(o['state'] in ('error','missing','blocked','deferred') for o in observations.values())
+        unparsed=sum(o['state']=='unparsed' for o in observations.values())
+        confirmed=sum(o['state'] in ('confirmed','cancelled','closed_explicit','restricted') for o in observations.values())
+        if not listed and not confirmed:state='failed'
+        elif bad or list_errors or unparsed or limited:state='partial'
+        elif not recognized and spec.kind=='html':state='layout_unknown'
+        elif not candidates:state='no_matching'
+        else:state='ok'
+        ok=state in ('ok','no_matching','partial') and (listed or confirmed>0)
+        summary=f'목록 {len(visited)}페이지 · 후보 {len(candidates)}건 · 기존 재조회 {known_count}건 · 확인 {confirmed}건 · 미해석 {unparsed}건 · 접근 실패/보류 {bad}건'
+        if limited:summary+=' · 수집 한도 도달'
+        if errors:summary+=' · '+errors[0]
+        if state=='layout_unknown':summary+=' · 상세 링크 구조 미확인'
+        return dict(name=name,ok=ok,count=len(rows),status=state,error=summary,observations=observations,pages=len(visited),candidates=len(candidates),known_checked=known_count,requests=getattr(client,'requests',0),retries=getattr(client,'retries',0),structured_links=structured_count),rows
+    except Exception as exc:
+        return dict(name=name,ok=False,count=0,status='failed',error=str(exc)[:200],observations=observations),rows
