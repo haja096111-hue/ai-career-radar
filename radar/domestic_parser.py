@@ -60,7 +60,7 @@ def labelled_period(lines):
             if start<=end and (end-start).days<=370:return start.isoformat(),end.isoformat(),s[:250]
         except ValueError:pass
     return None
-def labelled_eligibility(lines):
+def eligibility_text(lines):
     sections=[]
     for i,l in enumerate(lines):
         m=LABEL.match(l)
@@ -77,7 +77,12 @@ def labelled_eligibility(lines):
                 else:break
         s=s.strip()
         if s:sections.append(s[:350])
-    text=' / '.join(dict.fromkeys(sections))
+    return ' / '.join(dict.fromkeys(sections))
+def professional_only(text):
+    return bool(re.search(r'(?:전문가|전문\s*인력|전문\s*자격\s*보유자)\s*(?:누구나|만|한정|대상|참여\s*가능|참가\s*가능)',text) and not re.search(r'일반인|전\s*국민|대한민국\s*국민|국민\s*누구나|자격\s*제한\s*없음',text))
+def labelled_eligibility(lines):
+    text=eligibility_text(lines)
+    if professional_only(text):return None
     if not text or RESTRICT.search(text) or AGE_OR_GROUP.search(text):return None
     general=bool(re.search(r'누구나|제한\s*없음|전\s*국민|대한민국\s*국민|일반인|일반\s*개발자|성인|직장인',text))
     if not general:return None
@@ -96,13 +101,16 @@ def inspect_domestic(page,title,source,url,today):
     if not scope:return None,{'state':'unparsed','reason':'matching detail title not found'}
     body=' '.join(scope[1:])
     if CLOSED.search(' '.join(scope[:8])):return None,{'state':'closed_explicit','reason':'early closure in notice header'}
+    if professional_only(eligibility_text(scope)):return None,{'state':'restricted','reason':'전문가 대상 참가 자격 — 일반인 참여 근거 없음'}
     if PROHIBIT.search(body):return None,{'state':'restricted','reason':'AI restrictions in notice'}
     if not AI_WORD.search(title) and not ALLOW_AI.search(body):return None,{'state':'unparsed','reason':'AI use not explicitly evidenced'}
     if not SUBMIT.search(body):return None,{'state':'unparsed','reason':'no evaluated submission evidence'}
     period=labelled_period(scope)
     eligible=labelled_eligibility(scope)
     if not period or not eligible:return None,{'state':'unparsed','reason':'application window or general individual eligibility not evidenced'}
+    ai_match=AI_WORD.search(title) or ALLOW_AI.search(body)
+    ai_evidence=title[:220] if AI_WORD.search(title) else body[max(0,ai_match.start()-24):ai_match.end()+40].strip()
     prize=next((l[:150] for l in scope if re.search(r'총\s*(?:상금|시상금)|시상\s*규모|상품권|기프티콘',l) and re.search(r'\d',l)),'')
     region='부울경 언급' if REGION.search(title+' '+eligible) else '전국·지역 제한 미기재'
-    row=dict(id=ident(title),title=title,source=source,url=url,start=period[0],deadline=period[1],eligibility=eligible,region=region,category=cat(title),description='',prize=prize,verified=True,ai_evidence='제목 또는 원문 AI 활용 명시',application_evidence=period[2])
+    row=dict(id=ident(title),title=title,source=source,url=url,start=period[0],deadline=period[1],eligibility=eligible,region=region,category=cat(title),description='',prize=prize,verified=True,ai_evidence=ai_evidence,application_evidence=period[2])
     return row,{'state':'confirmed'}
