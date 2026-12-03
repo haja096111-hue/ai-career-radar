@@ -231,3 +231,41 @@ test('actual catalog visual snapshots, responsive layout and accessible labels',
  await expect(page.locator('#detailnav')).toBeVisible();
  expect(errors).toEqual([]);
 });
+
+test('project lifecycle, task planning and legacy checklist preservation',async({page})=>{
+ await init(page);await page.locator('#cards .card').first().getByRole('button',{name:'관심 등록',exact:true}).click();
+ await nav(page,'saved').click();await page.locator('#savedcards .card').first().getByRole('button',{name:'상세 보기',exact:true}).click();
+ await page.locator('#detailbody .taskrow input').first().check();await page.locator('#detailbody input[type=date]').fill('2026-12-08');await page.locator('#detailbody input[type=date]').dispatchEvent('change');
+ await page.locator('.projectpanel').getByRole('button',{name:'프로젝트 시작'}).click();
+ await expect(page.locator('.projectpanel')).toContainText('1/6 작업 완료');
+ await page.getByLabel('프로젝트 단계',{exact:true}).selectOption('제작');
+ await page.getByLabel('프로젝트 목표',{exact:true}).fill('현장 안전 AI 제작');
+ await page.getByLabel('프로젝트 목표',{exact:true}).dispatchEvent('change');
+ await page.getByLabel('작업 상태',{exact:true}).nth(1).selectOption('완료');
+ await expect(page.locator('.projectpanel')).toContainText('2/6 작업 완료');
+ await page.getByLabel('작업 기한',{exact:true}).nth(2).fill('2026-12-02');await page.getByLabel('작업 기한',{exact:true}).nth(2).dispatchEvent('change');
+ await expect(page.locator('.projectpanel')).toContainText('지연 1건');
+ await page.getByLabel('새 제출물 이름').fill('시연 영상');await page.locator('.projectsection').filter({has:page.getByRole('heading',{name:'제출물 및 결과물',exact:true})}).getByRole('button',{name:'추가',exact:true}).click();
+ await page.getByLabel('제출물 링크',{exact:true}).fill('https://example.org/demo');await page.getByLabel('제출물 링크',{exact:true}).dispatchEvent('change');
+ await page.getByLabel('제출물 상태',{exact:true}).selectOption('검토 완료');
+ await page.getByLabel('새 위험요소').fill('공개 승인');await page.locator('.projectsection').filter({has:page.getByRole('heading',{name:'위험요소 및 대응',exact:true})}).getByRole('button',{name:'추가',exact:true}).click();
+ await page.getByLabel('접수번호',{exact:true}).fill('receipt-1');await page.getByLabel('접수번호',{exact:true}).dispatchEvent('change');
+ await page.getByLabel('새 작업 일지').fill('기능 검증 완료');await page.locator('.projectsection').filter({has:page.getByRole('heading',{name:'작업 일지 및 회고',exact:true})}).getByRole('button',{name:'추가',exact:true}).click();
+ await page.locator('#close').click();await page.locator('#savedprojects').click();await expect(page.locator('#projectlist')).toContainText('2/6 작업 완료');
+ await page.locator('#projectfilter').selectOption('overdue');await expect(page.locator('#projectlist .projectcard')).toHaveCount(1);
+ await nav(page,'calendar').click();await expect(page.locator('#callist')).toContainText('프로젝트 작업·목표 일정');await page.locator('#nextmonth').click();await page.locator('#prevmonth').click();await expect(page.locator('#callist')).toContainText('프로젝트 작업·목표 일정');
+ await nav(page,'saved').click();await page.reload();await expect(page.locator('#projectworkspace')).toBeVisible();await page.locator('#projectlist').getByRole('button',{name:'프로젝트 열기'}).click();
+ await expect(page.getByLabel('프로젝트 목표',{exact:true})).toHaveValue('현장 안전 AI 제작');await expect(page.getByLabel('접수번호',{exact:true})).toHaveValue('receipt-1');await expect(page.locator('.projectpanel')).toContainText('기능 검증 완료');
+ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('radar-my-v2'))['test-one']);expect(saved.tasks[0].done).toBe(true);expect(saved.tasks[1].done).toBe(false);expect(saved.project.artifacts[0].url).toBe('https://example.org/demo');
+});
+test('project backup restoration, legacy merge and exports',async({page})=>{
+ await init(page);await page.locator('#cards .card').first().getByRole('button',{name:'관심 등록',exact:true}).click();await nav(page,'saved').click();await page.locator('#savedprojects').click();await page.locator('#projectlist').getByRole('button',{name:'프로젝트 시작'}).click();
+ await page.getByLabel('개인 목표일',{exact:true}).fill('2026-12-09');await page.getByLabel('개인 목표일',{exact:true}).dispatchEvent('change');
+ await page.locator('#close').click();let promise=page.waitForEvent('download');await page.locator('#backup').click();let backup=JSON.parse(fs.readFileSync(await (await promise).path(),'utf8'));expect(backup.my['test-one'].project.target).toBe('2026-12-09');
+ const old=structuredClone(backup);delete old.my['test-one'].project;old.my['test-one'].note='이전 형식 메모';
+ page.once('dialog',d=>d.accept());await page.locator('#restorefile').setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(old))});await expect(page.locator('#toast')).toContainText('백업 복원을 완료');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('radar-my-v2'))['test-one'].project.target)).toBe('2026-12-09');
+ await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('#savedprojects').click();page.once('dialog',d=>d.accept());await page.locator('#restorefile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});await expect(page.locator('#projectlist')).toContainText('개인 목표 2026-12-09');
+ promise=page.waitForEvent('download');await page.locator('#projectexport').click();expect(fs.readFileSync(await (await promise).path(),'utf8')).toContain('AI 제조 자동화 대회');
+ promise=page.waitForEvent('download');await page.locator('#projectics').click();expect(fs.readFileSync(await (await promise).path(),'utf8')).toContain('DTSTART;VALUE=DATE:20261209');
+});
