@@ -5,6 +5,7 @@ from .network import Client,origin,PolicyError,failure
 from .source_types import html_page
 from .identity import canonical_url
 from .global_parser import inspect_global,AI,EVENT,clean
+from .apart_parser import inspect_apart
 
 DEVHOST=re.compile(r'^[a-z0-9][a-z0-9-]{0,62}\.devpost\.com$')
 RESERVED={'www.devpost.com','help.devpost.com','support.devpost.com','info.devpost.com','blog.devpost.com','api.devpost.com'}
@@ -29,6 +30,7 @@ def title_of(page,backup):
     matches=[h for h in heads if backup.lower() in h.lower() or h.lower() in backup.lower()]
     return min(matches,key=len)[:180] if matches else heads[0].split(' - Devpost')[0][:180]
 def get_rules(spec,url,page,client):
+    if spec.global_kind=='apart':return page,url
     if spec.global_kind=='devpost':target=url.rstrip('/')+'/rules'
     elif spec.global_kind=='driven':target=url.rstrip('/')+'/rules/'
     elif spec.global_kind=='aicrowd':target=url.rstrip('/')+'/challenge_rules'
@@ -76,7 +78,7 @@ def collect_global(spec,today,known=(),client_factory=Client):
             raw,enc,_=client.get(url)
             page=html_page(raw,enc);title=title_of(page,hint)
             rules,rules_url=get_rules(spec,url,page,client)
-            row,reason=inspect_global(page,rules,title,spec.name,url,today)
+            row,reason=(inspect_apart(page,title,spec.name,url,today) if spec.global_kind=='apart' else inspect_global(page,rules,title,spec.name,url,today))
             if row:
                 row['rules_url']=rules_url;rows.append(row)
                 observations[key]={'state':'confirmed'}
