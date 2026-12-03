@@ -1,11 +1,16 @@
 """Incremental public catalog. Absence is not evidence of cancellation."""
 from copy import deepcopy
+import datetime as dt
 from .identity import canonical_url, same_event, distinct_id
 
-TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence')
+TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence','scope','online','korean_eligibility','eligibility_evidence','online_evidence','deadline_original','deadline_at','start_at','rules_url')
 TERMINAL={'cancelled','closed_explicit','restricted'}
-def status_at(row,today):
+def status_at(row,today,asof=None):
     if row.get('status') in TERMINAL:return row['status']
+    if row.get('scope')=='global' and asof:
+        now=dt.datetime.fromisoformat(asof)
+        if dt.datetime.fromisoformat(row['deadline_at'])<now:return 'closed'
+        if dt.datetime.fromisoformat(row['start_at'])>now:return 'upcoming'
     if row['deadline']<today:return 'closed'
     if row['start']>today:return 'upcoming'
     return 'open'
@@ -26,7 +31,7 @@ def initialize(row,t,today,recovered=False):
     x.setdefault('history',[])
     x.setdefault('freshness','unconfirmed')
     old_status=x.get('status')
-    x['status']=status_at(x,today)
+    x['status']=status_at(x,today,t)
     if old_status and old_status!=x['status']:event(x,t,'status_changed',{'from':old_status,'to':x['status']})
     if recovered:event(x,t,'recovered',{'origin':'phase01 backup'})
     return x
@@ -128,7 +133,7 @@ def reconcile(previous,recovery,found,observations,t,today):
             base['freshness']='conflict'
         elif k not in primary_seen:
             base['freshness']='unconfirmed'
-        base['status']=status_at(base,today)
+        base['status']=status_at(base,today,t)
         if base['status']!=before:event(base,t,'status_changed',{'from':before,'to':base['status']})
     # A reused title ID must not alias a different live canonical record.
     claimed=set(rows)
