@@ -1,11 +1,18 @@
-"""Collection orchestration, persistence and validation."""
-import json, re
+"""Incremental collection orchestration. Never overwrite a catalog with a single discovery list."""
+import json, datetime as dt
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-from .config import SOURCES, SEEDS
+from .config import SEEDS
+from .sources import SITES as SOURCES
+from .source_types import descriptor
 from .parser import Page, parse_detail, now, ident
+from .identity import dedup_key
 from .adapter import collect
+from .archive import reconcile, sources_of
 from .schema import validate_dataset, atomic_write
+
+ROOT=Path(__file__).resolve().parents[1]
+
 def selftest():
     p=Page();p.feed('<h1>AI 그림 공모전</h1><p>접수기간 2026.12.01 ~ 12.20</p><p>참가자격: 대한민국 국민 누구나, 개인 또는 팀</p><p>시상내역</p>')
     assert parse_detail(p,'AI 그림 공모전','test','https://example.org','2026-12-03')
@@ -13,41 +20,47 @@ def selftest():
     assert not parse_detail(p,'AI 그림 공모전 수상자 발표','test','https://example.org','2026-12-03')
     p=Page();p.feed('<p>접수기간 2026.12.01 ~ 12.20</p><p>참가자격: 대학생만</p>')
     assert not parse_detail(p,'AI 그림 공모전','test','https://example.org','2026-12-03')
-def dedup_key(x):
-    title=x['title']
-    if 'AI 불씨' in title:return 'ai-bulssi-2026'
-    if '미래 직업' in title and '평생교육' in title:return 'busan-career-video-2026'
-    title=re.sub(r'^\s*\[[^\]]+\]\s*','',title)
-    return re.sub(r'[\W_]+','',title.lower())+'|'+x['deadline']
-def main(path=None):
+
+def load_recovery(path):
+    if not path or not Path(path).exists():return []
+    obj=json.loads(Path(path).read_text(encoding='utf-8'))
+    return [x for x in obj.get('items',[]) if x.get('verified') is True]
+
+def known_items(items,today):
+    # Recent closed notices are revisited for extensions. Older history remains stored.
+    cutoff=(dt.date.fromisoformat(today)-dt.timedelta(days=7)).isoformat()
+    selected=[x for x in items if x['deadline']>=cutoff]
+    selected.sort(key=lambda x:(x.get('status') in ('cancelled','restricted','closed_explicit'),x['deadline']<today,x.get('last_seen') or '',x['deadline']))
+    return [dict(url=s['url'],title=x['title']) for x in selected for s in sources_of(x)]
+
+def main(path=None,recovery_path=None):
     selftest()
-    t=now().isoformat(timespec='seconds');today=t[:10];path=Path(path) if path is not None else Path(__file__).resolve().parents[1]/'site'/'data.json'
-    old=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-    previous={x['id']:x for x in old.get('items',[]) if x.get('verified') is True}
-    rows={};results=[]
-    for x in SEEDS:
-        if x['start']<=today<=x['deadline']:
-            row=dict(x,id=ident(x['title']),verified=True,prize='',verification='수동 공고 확인 2026-12-03')
-            rows[row['id']]=row
+    t=now().isoformat(timespec='seconds');today=t[:10]
+    production=path is None
+    path=Path(path) if path is not None else ROOT/'site/data.json'
+    old=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'items':[],'sources':[],'results':[],'added':0}
+    validate_dataset(old)
+    previous=old['items']
+    recovery=load_recovery(recovery_path or (ROOT/'radar/recovery/phase01.json' if production else None))
+    # Historical seed entries are evidence of prior manual discovery, not fresh network checks.
+    seeds=[dict(x,id=ident(x['title']),verified=True,prize='',verification='수동 공고 확인 2026-12-03',first_seen='2026-12-03T00:00:00+09:00',last_seen='2026-12-03T00:00:00+09:00') for x in SEEDS] if production else []
+    recovery=recovery+seeds
+    known=known_items(previous+recovery,today)
+    found=[];results=[];observations={}
+    specs=[descriptor(s) for s in SOURCES]
+    def run(spec):
+        try:return collect(spec,today,known)
+        except Exception as exc:return ({'name':spec.name,'ok':False,'count':0,'status':'failed','error':str(exc)[:180]},[])
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for result,found in pool.map(lambda s:collect(s,today),SOURCES):
-            results.append(result)
-            for x in found:
-                rows.setdefault(x['id'],x)
-    all_failed=not any(x['ok'] for x in results)
-    if all_failed:
-        # Preserve last known good records on complete upstream outage.
-        rows={**previous,**rows}
-    unique={}
-    for x in rows.values():
-        key=dedup_key(x)
-        if key not in unique or (not unique[key].get('verification') and x.get('verification')):unique[key]=x
-    rows={x['id']:x for x in unique.values()}
-    # Do not keep stale results after a failed source check. Verified manual entries expire automatically.
-    for k,x in rows.items():
-        x['first_seen']=previous.get(k,{}).get('first_seen',t)
-        x['last_seen']=previous.get(k,{}).get('last_seen',t) if all_failed and k in previous else t
-    data=dict(items=sorted(rows.values(),key=lambda x:(x['deadline'],x['title'])),updated=t,last_success=t if any(x['ok'] for x in results) else old.get('last_success'),added=sum(k not in previous for k in rows),results=results,sources=[dict(name=n,url=url) for n,url,_ in SOURCES])
+        for result,rows in pool.map(run,specs):
+            obs=result.get('observations',{})
+            observations.update(obs)
+            result={k:v for k,v in result.items() if k!='observations'}
+            results.append(result);found.extend(rows)
+    items,added,restored=reconcile(previous,recovery,found,observations,t,today)
+    counts={s:sum(x['status']==s for x in items) for s in ('open','upcoming','closed','cancelled','closed_explicit','restricted')}
+    counts['unconfirmed']=sum(x.get('freshness')!='confirmed' for x in items if x['status']=='open')
+    data=dict(schema_version=2,items=items,updated=t,last_success=t if any(x['ok'] for x in results) else old.get('last_success'),added=added,restored=restored,counts=counts,results=results,sources=[dict(name=s.name,url=s.url,kind=s.kind) for s in specs])
     validate_dataset(data)
     atomic_write(path,data)
-    print(f'{len(rows)} open verified notices; {sum(r["ok"] for r in results)}/{len(results)} source pages fetched')
+    print(f'{len(items)} archived; {counts["open"]} open ({counts["unconfirmed"]} recheck pending); {added} new; {restored} restored; {sum(r["ok"] for r in results)}/{len(results)} sources accessible')
