@@ -121,13 +121,13 @@ test('career evidence scoring sorts separately and shows provenance and uncertai
  await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(2);
  await page.locator('#sort').selectOption('career');
  await expect(page.locator('#cards .card').first()).toContainText(rich.title);
- await expect(page.locator('#cards .card').first()).toContainText('85 / 100점 확인');
+ await expect(page.locator('#cards .card').first()).toContainText('43 / 100점 근거');
  await page.locator('#cards .card').first().getByRole('button',{name:'상세 보기',exact:true}).click();
  await expect(page.locator('#detailbody')).toContainText('커리어 활용 평가');
  await expect(page.locator('#detailbody')).toContainText('결과물 공개 조건 주의');
- await expect(page.locator('#detailbody')).toContainText('채용·수상 가능성 및 기관 권위를 예측하지 않습니다');
+ await expect(page.locator('#detailbody')).toContainText('실제 난도·채용·수상 가능성은 예측하지 않습니다');
  await expect(page.locator('#detailbody').getByRole('link',{name:'평가 근거 ↗'}).first()).toHaveAttribute('href',/https:/);
  await page.locator('#close').click();
  await page.locator('#cards .card').last().getByRole('button',{name:'상세 보기',exact:true}).click();
- await expect(page.locator('#detailbody')).toContainText('가능한 점수 범위 0–100점');
+ await expect(page.locator('#detailbody')).toContainText('미확인 항목을 포함한 상한 100점');
 });
