@@ -23,6 +23,13 @@ class DomesticTests(unittest.TestCase):
         self.assertEqual(check('<p>조기 마감</p>'+GOOD)[1]['state'],'closed_explicit')
     def test_only_student(self):
         self.assertIsNone(check(GOOD.replace('대한민국 국민 누구나, 개인 또는 3인 이내 팀','대학생만'))[0])
+    def test_professional_only_not_public(self):
+        row,obs=check(GOOD.replace('대한민국 국민 누구나, 개인 또는 3인 이내 팀','관련 분야 전문가 누구나 참여 가능, 개인 참여 원칙'))
+        self.assertIsNone(row);self.assertEqual(obs['state'],'restricted')
+    def test_professional_and_general_allowed(self):
+        row,obs=check(GOOD.replace('대한민국 국민 누구나, 개인 또는 3인 이내 팀','관련 분야 전문가 누구나 및 일반인, 개인 참여 가능'))
+        self.assertIsNotNone(row)
+        self.assertIn('AI 활용',row['ai_evidence'])
     def test_team_required(self):
         self.assertIsNone(check(GOOD.replace('개인 또는 3인 이내 팀','3인 이상 팀 필수'))[0])
     def test_regional_residency(self):
