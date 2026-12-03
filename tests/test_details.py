@@ -34,4 +34,29 @@ class DetailsTests(unittest.TestCase):
     def test_invalid_evidence_url(self):
         d=sample();d['items'][0]['notice_details']={'fee':{'text':'무료','label':'참가비','url':'javascript:alert(1)'}}
         with self.assertRaises(ValueError):validate_dataset(d)
+class ExactFieldTests(unittest.TestCase):
+    def test_cutoff_is_labelled_end_only(self):
+        from radar.details import exact_domestic_cutoff
+        row={'deadline':'2026-12-20'}
+        for value,expected in [('2026.12.01 ~ 12.20 오후 6시','2026-12-20T18:00:00+09:00'),('2026.12.01 ~ 12.20 17:30','2026-12-20T17:30:00+09:00'),('2026.12.01 ~ 12.20',None),('2026.12.01 ~ 12.19 18:00',None),('2026.12.01 ~ 12.20 24:00',None),('2026.12.01 ~ 12.20 18:00 UTC',None)]:
+            self.assertEqual(exact_domestic_cutoff(row,extract_details(['접수 기간: '+value],URL)),expected,value)
+    def test_prize_exact_currency(self):
+        from radar.details import explicit_total_prize
+        self.assertEqual(explicit_total_prize(extract_details(['총상금: 500만원'],URL))['amount'],5000000)
+        self.assertEqual(explicit_total_prize(extract_details(['Prize Pool: USD $1,000'],URL))['currency'],'USD')
+        for v in ['최대 500만원','100만원 ~ 500만원','상품권 500만원','100만원 및 50만원']:
+            self.assertIsNone(explicit_total_prize(extract_details(['총상금: '+v],URL)))
+    def test_attachment_not_parsed(self):
+        from radar.details import attachment_links
+        p=html_page('<h1>AI 공모전</h1><p><a href="/rules.pdf">모집요강.pdf</a></p><p><a href="https://other.org/x.pdf">외부문서.pdf</a></p>'.encode())
+        a=attachment_links(p,'AI 공모전',URL)
+        self.assertEqual(a,[{'title':'모집요강.pdf','url':'https://example.org/rules.pdf','state':'not_parsed'}])
+    def test_cutoff_lifecycle_and_clear(self):
+        d=sample();x=d['items'][0];x['deadline_at']=x['deadline']+'T18:00:00+09:00'
+        validate_dataset(d)
+        from radar.archive import status_at
+        self.assertEqual(status_at(x,x['deadline'],x['deadline']+'T18:01:00+09:00'),'closed')
+        fresh=dict(x,notice_details={});fresh.pop('deadline_at')
+        rows,_,_=reconcile([x],[],[fresh],{},'2026-12-03T18:00:00+09:00','2026-12-03')
+        self.assertNotIn('deadline_at',rows[0])
 if __name__=='__main__':unittest.main()
