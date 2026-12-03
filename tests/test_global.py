@@ -70,4 +70,33 @@ class GlobalTests(unittest.TestCase):
         result,rows=collect_global(spec,'2026-12-03',client_factory=Fake)
         self.assertEqual(len(rows),1);self.assertEqual(len(result['review_candidates']),1)
         self.assertEqual(result['observations']['https://restricted.devpost.com/']['state'],'restricted')
+class LiveFormatTests(unittest.TestCase):
+    def test_apart_explicit_faq(self):
+        from radar.apart_parser import inspect_apart
+        p=page('<h1>Agent Attribution Hackathon</h1><p>Starts Dec 11, 2026</p><p>Build tools for AI agents. Work solo and submit a research report. The Sprint is open globally and runs online. Submissions close Sunday, December 13 at 11:59 PM Anywhere on Earth.</p>')
+        x,reason=inspect_apart(p,'Agent Attribution Hackathon','Apart Research','https://apartresearch.com/sprints/agent-attribution-2026','2026-12-03')
+        self.assertIsNotNone(x,reason);self.assertEqual(x['deadline_at'],'2026-12-14T20:59:00+09:00')
+        self.assertEqual(x['start_precision'],'date');self.assertNotIn('start_at',x)
+        d=sample();d['items']=[x];validate_dataset(d)
+        rows,_,_=reconcile([],[],[x],{},'2026-12-03T18:00:00+09:00','2026-12-03')
+        self.assertEqual(rows[0]['status'],'upcoming')
+    def test_apart_ambiguous_without_global(self):
+        from radar.apart_parser import inspect_apart
+        p=page('<h1>AI Hackathon</h1><p>Starts Dec 11, 2026</p><p>Work solo and submit a research report. Runs online. Submissions close Sunday, December 13 at 11:59 PM AoE.</p>')
+        self.assertIsNone(inspect_apart(p,'AI Hackathon','Apart Research','https://apartresearch.com/sprints/test','2026-12-03')[0])
+    def test_manual_evidence_not_falsely_confirmed(self):
+        import json
+        from pathlib import Path
+        data=json.loads((Path(__file__).resolve().parents[1]/'radar/recovery/global_reviewed.json').read_text())
+        x=data['items'][0];d=sample();d['items']=[x];validate_dataset(d)
+        rows,_,_=reconcile([],[x],[],{},'2026-12-03T18:00:00+09:00','2026-12-03')
+        self.assertEqual(rows[0]['freshness'],'unconfirmed')
+        self.assertEqual(rows[0]['reviewed_at'],'2026-12-03')
+        self.assertNotIn('last_verified_at',rows[0])
+    def test_manual_review_never_revives_restricted(self):
+        import json
+        from pathlib import Path
+        x=json.loads((Path(__file__).resolve().parents[1]/'radar/recovery/global_reviewed.json').read_text())['items'][0]
+        rows,_,_=reconcile([],[x],[],{x['url']:{'state':'restricted'}},'2026-12-03T18:00:00+09:00','2026-12-03')
+        self.assertEqual(rows[0]['status'],'restricted')
 if __name__=='__main__':unittest.main()
