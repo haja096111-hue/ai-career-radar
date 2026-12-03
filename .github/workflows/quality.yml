@@ -25,7 +25,10 @@ jobs:
       - name: Python regression and snapshot validation
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: JavaScript syntax check
-        run: node --check site/assets/radar.js
+        run: |
+          node --check site/assets/radar.js
+          node --check site/assets/career.js
+          node --test tests/career.test.cjs
       - name: Install browser tests
         run: npm install --no-audit --no-fund
       - name: Install Chromium
