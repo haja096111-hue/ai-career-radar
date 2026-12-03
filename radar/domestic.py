@@ -21,3 +21,11 @@ DOMESTIC=[
  Source('충남청년포털','https://youth.chungnam.go.kr/web/main/bbs/cnyouth_notice/list',r'^/web/main/bbs/cnyouth_notice/\d+(?:\?|$)',max_pages=2,max_details=6,known_limit=3,broad=True,group='지자체'),
  Source('대전 공공디자인 공모전','https://www.daejeon.go.kr/dsi/DsiNoticeList.do?menuSeq=3278',r'/dsi/DsiNoticeView\.do\?.*ntatcSeq=',max_pages=1,max_details=6,known_limit=3,broad=True,group='지자체'),
 ]
+
+# Additional confirmed public notice boards, not claimed as operational until live test.
+DOMESTIC += [
+ Source('제주콘텐츠진흥원','https://www.ofjeju.kr/communication/notifications.htm?category=5',r'/communication/notifications\.htm\?.*act=view.*seq=',max_pages=2,max_details=6,known_limit=3,broad=True,group='지자체'),
+ Source('전남정보문화산업진흥원','https://www.jcia.or.kr/cf/information/notice/business.do',r'^/cf/Board/\d+/detailView\.do(?:\?|$)',max_pages=2,max_details=6,known_limit=3,broad=True,group='지자체'),
+ Source('광주정보문화산업진흥원','https://www.gicon.or.kr/board.es?mid=a10204000000&bid=0003',r'/board\.es\?.*act=view.*list_no=',max_pages=1,max_details=6,known_limit=3,broad=True,group='지자체'),
+ Source('충북과학문화거점센터','https://csi.chungbuk.kr/notice/',r'/notice/?\?.*bmode=view.*idx=',max_pages=1,max_details=6,known_limit=3,broad=True,group='지자체'),
+]
