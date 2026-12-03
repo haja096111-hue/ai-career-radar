@@ -39,5 +39,6 @@ function summary(p,day,deadline=''){
 }
 function task(title,phase=phases[0]){return {id:id(),title:text(title,250),phase,status:'대기',priority:'보통',due:'',estimate:0,actual:0,note:''}}
 function template(p){if(p.tasks.length)return false;for(let [i,title] of ['공고 요강과 자격 확인','요구사항과 설계 정리','작품·프로토타입 제작','검증 및 제출물 검토','최종 제출 및 접수 확인','결과와 회고 기록'].entries())p.tasks.push(task(title,phases[i]));return true}
-const api={phases,priorities,taskStates,artifactStates,riskStates,normalize,create,summary,task,template,id,date,url};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RadarProjects=api;
+function validateImport(p){if(!p||typeof p!=='object'||Array.isArray(p)||p.version!==1)throw Error('지원하지 않는 프로젝트 형식');for(let [key,max] of [['tasks',200],['artifacts',100],['risks',100],['logs',200]]){if(!Array.isArray(p[key])||p[key].length>max)throw Error('프로젝트 '+key+' 형식 또는 한도 오류')}return true}
+const api={validateImport,phases,priorities,taskStates,artifactStates,riskStates,normalize,create,summary,task,template,id,date,url};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RadarProjects=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
