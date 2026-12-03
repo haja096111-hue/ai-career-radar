@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -28,7 +30,13 @@ jobs:
         run: |
           node --check site/assets/radar.js
           node --check site/assets/career.js
+          node --check site/assets/career-reviewed.js
           node --test tests/career.test.cjs
+      - name: Audit current production catalog
+        run: |
+          git fetch origin main
+          git show origin/main:site/data.json > /tmp/production-data.json
+          node tests/career-audit.cjs /tmp/production-data.json
       - name: Install browser tests
         run: npm install --no-audit --no-fund
       - name: Install Chromium
