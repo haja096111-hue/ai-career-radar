@@ -48,8 +48,10 @@ def validate_dataset(data):
             for k in ('eligibility_evidence','online_evidence','deadline_original','ai_evidence','application_evidence'):
                 if not isinstance(item.get(k),str) or not item[k].strip():raise ValueError('missing global evidence '+k)
             http_url(item.get('rules_url'),'rules_url')
-            a,b=(dt.datetime.fromisoformat(item[k]) for k in ('start_at','deadline_at'))
-            if a.utcoffset()!=dt.timedelta(hours=9) or b.utcoffset()!=dt.timedelta(hours=9) or a>=b or a.date().isoformat()!=item['start'] or b.date().isoformat()!=item['deadline']:
+            b=dt.datetime.fromisoformat(item['deadline_at'])
+            a=dt.datetime.fromisoformat(item['start_at']) if item.get('start_at') else None
+            if not a and item.get('start_precision')!='date':raise ValueError('missing global start precision')
+            if b.utcoffset()!=dt.timedelta(hours=9) or b.date().isoformat()!=item['deadline'] or (a and (a.utcoffset()!=dt.timedelta(hours=9) or a>=b or a.date().isoformat()!=item['start'])):
                 raise ValueError('global timestamps must be consistent KST instants')
     for row in data.get('global_reviews',[]):
         if row.get('status')!='review' or not all(isinstance(row.get(k),str) and row[k].strip() for k in ('title','source','reason')):
