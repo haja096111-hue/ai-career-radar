@@ -43,6 +43,15 @@ def validate_dataset(data):
         if date(item['start'],'start')>date(item['deadline'],'deadline'):
             raise ValueError('start after deadline')
         http_url(item['url'],'item.url')
+        if 'notice_details' in item:
+            from .details import LABELS
+            details=item['notice_details']
+            if not isinstance(details,dict):raise ValueError('invalid notice details')
+            for key,field in details.items():
+                if key not in LABELS or not isinstance(field,dict):raise ValueError('invalid notice field')
+                if not all(isinstance(field.get(k),str) and field[k].strip() for k in ('text','label')):raise ValueError('missing detail evidence')
+                if len(field['text'])>600 or len(field['label'])>120:raise ValueError('oversized detail evidence')
+                http_url(field.get('url'),'notice_details.url')
         if item.get('scope')=='global':
             if item.get('online') is not True or item.get('korean_eligibility')!='supported_by_rules':raise ValueError('global eligibility not validated')
             for k in ('eligibility_evidence','online_evidence','deadline_original','ai_evidence','application_evidence'):
