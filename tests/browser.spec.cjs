@@ -111,3 +111,23 @@ test('notice evidence is shown with original links and missing fields are unknow
  await expect(page.locator('#detailbody')).toContainText('미확인');
  await expect(page.locator('#detailbody').getByRole('link',{name:'원문 확인 ↗'}).nth(1)).toHaveAttribute('href','https://example.org/rules');
 });
+
+test('career evidence scoring sorts separately and shows provenance and uncertainty',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ const f=(text)=>({text,label:'fixture',url:'https://example.org/rules'});
+ const rich={...items[0],title:'AI 결과물 평가 공모전',ai_evidence:'AI 모델 개발',freshness:'confirmed',notice_details:{submission:f('프로토타입 및 시연 영상'),judging:f('기술성 50%'),certificate:f('상장 제공'),publication:f('결과물 공개 금지'),organizer:f('테스트기관')}};
+ const sparse={...items[0],id:'sparse-career',title:'AI 미확인 공모전',notice_details:{},freshness:'confirmed'};
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,items:[sparse,rich]}}));
+ await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(2);
+ await page.locator('#sort').selectOption('career');
+ await expect(page.locator('#cards .card').first()).toContainText(rich.title);
+ await expect(page.locator('#cards .card').first()).toContainText('85 / 100점 확인');
+ await page.locator('#cards .card').first().getByRole('button',{name:'상세 보기',exact:true}).click();
+ await expect(page.locator('#detailbody')).toContainText('커리어 활용 평가');
+ await expect(page.locator('#detailbody')).toContainText('결과물 공개 조건 주의');
+ await expect(page.locator('#detailbody')).toContainText('채용·수상 가능성 및 기관 권위를 예측하지 않습니다');
+ await expect(page.locator('#detailbody').getByRole('link',{name:'평가 근거 ↗'}).first()).toHaveAttribute('href',/https:/);
+ await page.locator('#close').click();
+ await page.locator('#cards .card').last().getByRole('button',{name:'상세 보기',exact:true}).click();
+ await expect(page.locator('#detailbody')).toContainText('가능한 점수 범위 0–100점');
+});
