@@ -16,7 +16,7 @@ class Source:
     max_pages:int=3
     max_details:int=30
     known_limit:int=24
-    structured_only:bool=False
+    render_js:bool=False
     def __iter__(self):return iter((self.name,self.url,self.pattern))
 
 def descriptor(spec):
