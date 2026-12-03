@@ -66,7 +66,12 @@ def main(path=None,recovery_path=None):
     data['source_candidates']=[]
     for registry in (ROOT/'radar/domestic_candidates.json',ROOT/'radar/global_candidates.json'):
         if registry.exists():data['source_candidates'].extend(json.loads(registry.read_text(encoding='utf-8')))
-    data['global_reviews']=global_reviews
+    # Keep pending discoveries on outages, but remove them when validated.
+    pending={x['url']:x for x in old.get('global_reviews',[])}
+    pending.update({x['url']:dict(x,last_checked=t) for x in global_reviews})
+    for x in found:
+        if x.get('scope')=='global':pending.pop(x['url'],None)
+    data['global_reviews']=list(pending.values())
     # Fail closed if an existing canonical or alias ID would disappear.
     expected={a for x in previous for a in [x['id'],*x.get('alias_ids',[])]}
     actual={a for x in items for a in [x['id'],*x.get('alias_ids',[])]}
