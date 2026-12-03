@@ -25,7 +25,9 @@ def initialize(row,t,today,recovered=False):
     x.setdefault('alias_ids',[])
     x.setdefault('history',[])
     x.setdefault('freshness','unconfirmed')
+    old_status=x.get('status')
     x['status']=status_at(x,today)
+    if old_status and old_status!=x['status']:event(x,t,'status_changed',{'from':old_status,'to':x['status']})
     if recovered:event(x,t,'recovered',{'origin':'phase01 backup'})
     return x
 def merge_aliases(base,row):
@@ -63,7 +65,7 @@ def reconcile(previous,recovery,found,observations,t,today):
         ingest_previous(rows,x,t,today,True)
     restored=len(set(rows)-old_ids)
     baseline=set(rows)
-    seen=set()
+    seen=set();primary_seen=set();conflicts=set()
     # Exact source match gets precedence over cross-posts; all source observations are retained.
     for raw in found:
         x=deepcopy(raw)
@@ -78,11 +80,14 @@ def reconcile(previous,recovery,found,observations,t,today):
             merge_aliases(base,x)
         sm=source_map(base);key=canonical_url(x['url'])
         prev_src=sm.get(key,{})
-        sm[key]={**prev_src,'url':x['url'],'source':x['source'],'last_seen':t,'last_checked':t,'state':'confirmed'}
+        sm[key]={**prev_src,'url':x['url'],'source':x['source'],'last_seen':t,'last_checked':t,'state':'confirmed','start':x['start'],'deadline':x['deadline']}
         base['source_urls']=list(sm.values())
         # Prefer primary source data, or the first confirmed source if the primary was absent.
         primary=canonical_url(base['url'])==key
-        if primary or k not in seen:
+        if not primary and (x['start']!=base['start'] or x['deadline']!=base['deadline']):
+            conflicts.add(k)
+        if primary:primary_seen.add(k)
+        if primary or (k not in seen and k not in conflicts and base.get('status') not in TERMINAL):
             changes={}
             for field in TRACK:
                 val=x.get(field)
@@ -93,6 +98,7 @@ def reconcile(previous,recovery,found,observations,t,today):
             if changes:event(base,t,'updated',changes)
         base['last_seen']=t
         base['freshness']='confirmed'
+        if primary:base['last_verified_at']=t
         if base.get('status') not in TERMINAL or primary:
             if base.get('status') in TERMINAL:event(base,t,'reopened',{'from':base['status']})
             base['status']='open'
@@ -118,6 +124,15 @@ def reconcile(previous,recovery,found,observations,t,today):
             base['last_seen']=t
         elif k not in seen:
             base['freshness']='unconfirmed'
+        elif k in conflicts:
+            base['freshness']='conflict'
+        elif k not in primary_seen:
+            base['freshness']='unconfirmed'
         base['status']=status_at(base,today)
         if base['status']!=before:event(base,t,'status_changed',{'from':before,'to':base['status']})
+    # A reused title ID must not alias a different live canonical record.
+    claimed=set(rows)
+    for base in rows.values():
+        base['alias_ids']=[a for a in base.get('alias_ids',[]) if a not in claimed]
+        claimed.update(base['alias_ids'])
     return sorted(rows.values(),key=lambda x:(x['deadline'],x['title'])),len(set(rows)-baseline),restored
