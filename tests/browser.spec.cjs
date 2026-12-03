@@ -98,3 +98,16 @@ test('global filters, KST instant, rules evidence and review queue',async({page}
  await page.locator('#close').click();
  await nav(page,'sources').click();await expect(page.locator('#globalreviews')).toContainText('Pending AI');await expect(page.locator('#globalreviews')).toContainText('시간대 미확인');
 });
+
+test('notice evidence is shown with original links and missing fields are unknown',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ const enriched={...items[0],notice_details:{organizer:{text:'검증용 기관',label:'주최',url:'https://example.org/one'},publication:{text:'심사 종료 후 공개 가능',label:'결과물 공개',url:'https://example.org/rules'}}};
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,items:[enriched]}}));
+ await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await page.locator('#cards .card').getByRole('button',{name:'상세 보기',exact:true}).click();
+ await expect(page.locator('#detailbody')).toContainText('공고 세부 정보 및 근거');
+ await expect(page.locator('#detailbody')).toContainText('검증용 기관');
+ await expect(page.locator('#detailbody')).toContainText('심사 종료 후 공개 가능');
+ await expect(page.locator('#detailbody')).toContainText('미확인');
+ await expect(page.locator('#detailbody').getByRole('link',{name:'원문 확인 ↗'}).nth(1)).toHaveAttribute('href','https://example.org/rules');
+});
