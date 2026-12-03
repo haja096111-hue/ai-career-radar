@@ -46,6 +46,8 @@ def main(path=None,recovery_path=None):
     # Historical seed entries are evidence of prior manual discovery, not fresh network checks.
     seeds=[dict(x,id=ident(x['title']),verified=True,prize='',verification='수동 공고 확인 2026-12-03',first_seen='2026-12-03T00:00:00+09:00',last_seen='2026-12-03T00:00:00+09:00') for x in SEEDS] if production else []
     recovery=recovery+seeds
+    manual=load_recovery(ROOT/'radar/recovery/global_reviewed.json') if production or recovery_path else []
+    recovery=recovery+manual
     known=known_items(previous+recovery,today)
     # Revisit pending URLs even when absent from the latest listing.
     known.extend({'url':x['url'],'title':x['title']} for x in old.get('global_reviews',[]))
@@ -73,6 +75,9 @@ def main(path=None,recovery_path=None):
     pending.update({x['url']:dict(x,last_checked=t) for x in global_reviews})
     for x in found:
         if x.get('scope')=='global':pending.pop(x['url'],None)
+    for x in items:
+        if x.get('verification_method')=='manual' and x.get('review_expires_at','')>t and x['status'] not in ('cancelled','restricted','closed_explicit'):
+            pending.pop(x['url'],None)
     data['global_reviews']=list(pending.values())
     # Fail closed if an existing canonical or alias ID would disappear.
     expected={a for x in previous for a in [x['id'],*x.get('alias_ids',[])]}
