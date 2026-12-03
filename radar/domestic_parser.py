@@ -94,7 +94,7 @@ def inspect_domestic(page,title,source,url,today):
     if not candidate(title,True):return None,{'state':'unparsed','reason':'contest title not confirmed'}
     scope=matched_scope(page,title)
     if not scope:return None,{'state':'unparsed','reason':'matching detail title not found'}
-    body=' '.join(scope)
+    body=' '.join(scope[1:])
     if CLOSED.search(' '.join(scope[:8])):return None,{'state':'closed_explicit','reason':'early closure in notice header'}
     if PROHIBIT.search(body):return None,{'state':'restricted','reason':'AI restrictions in notice'}
     if not AI_WORD.search(title) and not ALLOW_AI.search(body):return None,{'state':'unparsed','reason':'AI use not explicitly evidenced'}
