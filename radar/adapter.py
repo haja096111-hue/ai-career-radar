@@ -135,6 +135,6 @@ def collect(spec,today,known=(),client_factory=Client):
         if limited:summary+=' · 수집 한도 도달'
         if errors:summary+=' · '+errors[0]
         if state=='layout_unknown':summary+=' · 상세 링크 구조 미확인'
-        return dict(name=name,ok=ok,count=len(rows),status=state,error=summary,observations=observations,pages=len(visited),candidates=len(candidates),known_checked=known_count,requests=getattr(client,'requests',0),retries=getattr(client,'retries',0),structured_links=structured_count,rendered_pages=rendered),rows
+        return dict(name=name,ok=ok,count=len(rows),status=state,error=summary,observations=observations,confirmed=confirmed,pages=len(visited),candidates=len(candidates),known_checked=known_count,requests=getattr(client,'requests',0),retries=getattr(client,'retries',0),structured_links=structured_count,rendered_pages=rendered),rows
     except Exception as exc:
         return dict(name=name,ok=False,count=0,status='failed',error=str(exc)[:200],observations=observations),rows
