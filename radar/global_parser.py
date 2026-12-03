@@ -48,7 +48,7 @@ def excerpt(text,match,limit=420):
     return text[max(0,match.start()-45):min(len(text),match.end()+limit)].strip()
 def period(rules):
     # Do not confuse judging, announcement or event dates with submission dates.
-    for m in re.finditer(r'\b(?:submission period|entry period|registration period|submission window|application period)\s*:',rules,re.I):
+    for m in re.finditer(r'\b(?:registration and submission period|registration & submission period|submission period|entry period|submission window|application period)\s*:',rules,re.I):
         section=rules[m.end():m.end()+520]
         matches=list(WHEN.finditer(section))
         if len(matches)<2:continue
