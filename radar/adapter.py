@@ -7,6 +7,7 @@ from .network import Client, origin, failure, PolicyError
 from .source_types import descriptor, list_links, html_page
 from .parser import inspect_detail
 from .render import render_html
+from .details import enrich_notice
 from .domestic_parser import candidate,inspect_domestic
 
 def safe_link(base,href,spec,detail=False):
@@ -135,10 +136,12 @@ def collect(spec,today,known=(),client_factory=Client):
                 row,obs=inspector(page,parse_title,name,url,today)
                 if spec.render_js and obs['state']=='unparsed':
                     raw,enc,actual=render_html(actual,client)
-                    row,obs=inspector(html_page(raw,enc),parse_title,name,url,today)
+                    page=html_page(raw,enc)
+                    row,obs=inspector(page,parse_title,name,url,today)
                     rendered+=1
                 observations[key]=obs
-                if row:rows.append(row)
+                if row:
+                    rows.append(enrich_notice(row,page,url))
             except Exception as exc:
                 observations[key]=failure(exc)
                 errors.append('detail: '+str(exc)[:140])

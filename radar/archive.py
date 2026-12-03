@@ -3,13 +3,13 @@ from copy import deepcopy
 import datetime as dt
 from .identity import canonical_url, same_event, distinct_id
 
-TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence','scope','online','korean_eligibility','eligibility_evidence','online_evidence','deadline_original','deadline_at','start_at','rules_url','start_precision','verification_method','reviewed_at','review_expires_at')
+TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence','scope','online','korean_eligibility','eligibility_evidence','online_evidence','deadline_original','deadline_at','start_at','rules_url','start_precision','verification_method','reviewed_at','review_expires_at','notice_details','notice_attachments','prize_total')
 TERMINAL={'cancelled','closed_explicit','restricted'}
 def status_at(row,today,asof=None):
     if row.get('status') in TERMINAL:return row['status']
-    if row.get('scope')=='global' and asof:
+    if row.get('deadline_at') and asof:
         now=dt.datetime.fromisoformat(asof)
-        if dt.datetime.fromisoformat(row['deadline_at'])<now:return 'closed'
+        if dt.datetime.fromisoformat(row['deadline_at'])<=now:return 'closed'
         if row.get('start_at') and dt.datetime.fromisoformat(row['start_at'])>now:return 'upcoming'
     if row['deadline']<today:return 'closed'
     if row['start']>today:return 'upcoming'
@@ -96,7 +96,12 @@ def reconcile(previous,recovery,found,observations,t,today):
             changes={}
             for field in TRACK:
                 val=x.get(field)
-                if val in (None,'') and base.get(field) not in (None,''):continue
+                if field in ('notice_details','notice_attachments','prize_total','deadline_at') and base.get('scope')!='global' and field=='deadline_at' and not primary:continue
+                if val in (None,'') and base.get(field) not in (None,''):
+                    # Explicit domestic cutoffs or totals must not survive a current primary notice that no longer supports them.
+                    if primary and (field=='prize_total' or (field=='deadline_at' and base.get('scope')!='global')) and 'notice_details' in x:
+                        changes[field]={'from':base.pop(field),'to':None}
+                    continue
                 if val!=base.get(field):
                     changes[field]={'from':base.get(field),'to':val}
                     base[field]=val
