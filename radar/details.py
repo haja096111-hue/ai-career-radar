@@ -60,7 +60,7 @@ def extract_details(lines,url):
                 vals.append(v)
         value=' / '.join(v for v in vals if v and not GENERIC.fullmatch(v))[:600]
         if not value:continue
-        result.setdefault(field,{'text':value,'url':url,'label':line[:120] if not inline else line[:max(0,line.find(inline))].strip()[:120]})
+        result.setdefault(field,{'text':value,'url':url,'label':line[:120] if not inline else line[:len(line)-len(inline)].strip()[:120]})
     return result
 
 def extract_notice(page,title,url):
