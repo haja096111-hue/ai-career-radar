@@ -83,7 +83,10 @@ def eligibility(rules,overview):
     # Restrict admission when a country whitelist or special class is stated.
     if re.search(r'\b(?:citizens?|residents?|nationals?) of (?:the )?(?:United States|USA|UK|India|Canada|Australia|European Union)\b',scope,re.I) and not re.search(r'\b(?:not open to|not eligible|excluding|except)\b',scope,re.I):return None,'국가 제한 재확인 필요'
     if re.search(r'\b(?:must be|only open to|restricted to)\s+(?:a\s+)?(?:professional|researcher|founder|startup|developer employed|registered company|organization|institution)\b',scope,re.I):return None,'특정 직무 또는 소속 제한'
-    person=re.search(r'\b(?:individuals? who (?:are|have|meet)|individual participants?|natural persons?|individuals? (?:or|and) teams?|participate (?:as an individual|individually|solo)|solo (?:participants|builders)|individual or team)\b',scope,re.I)
+    # Admission must be positive, not merely an exclusion referring to individuals.
+    excluded=re.search(r'\b(?:is not open to|are not eligible|ineligible entrants)\b',scope,re.I)
+    admission=scope[:excluded.start()] if excluded else scope
+    person=re.search(r'\b(?:individuals? who (?:are|have|meet)|individual participants?|natural persons?|individuals? (?:or|and) teams?|participate (?:as an individual|individually|solo)|solo (?:participants|builders)|individual or team)\b',admission,re.I)
     global_m=re.search(r'\b(?:worldwide|all countries(?:/territories)?|any country|around the world|globally|all nationalities|south korea|republic of korea)\b',scope,re.I)
     # Devpost standard rules give individuals legal-age eligibility and a prohibited-country
     # list. Require explicit global scope on official overview as well, not silence.
@@ -94,7 +97,7 @@ def eligibility(rules,overview):
     exclusions=re.findall(r'(?:excluding|except|including, but not limited to|not eligible)[^.;]{0,2400}',scope,re.I)
     for clause in exclusions:
         if re.search(r'\b(?:South Korea|Republic of Korea)\b|(?<!North )(?<!South )\bKorea\b',clause,re.I):return None,'한국 관련 예외 조항 재확인 필요'
-    return excerpt(scope,person,180),''
+    return excerpt(admission,person,180),''
 def inspect_global(page,rules,title,source,url,today):
     overview=clean(' '.join(page.lines()));rules_text=clean(' '.join(rules.lines()))
     if not title or not EVENT.search(title+' '+overview[:2000]) or not AI.search(title+' '+overview[:10000]):return None,'AI 대회 근거 부족'
