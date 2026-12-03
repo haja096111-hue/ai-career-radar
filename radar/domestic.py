@@ -1,8 +1,8 @@
 """Domestic notice sources. Discovery hosts are explicit, never inferred from untrusted links."""
 from .source_types import Source
 DOMESTIC=[
- Source('DACON','https://dacon.io/competitions',r'^/competitions/(?:official|open|practice)/\d+/overview(?:/description)?/?(?:\?|$)',max_pages=1,max_details=15,known_limit=8,discovery_urls=('https://deck.dacon.io/',),broad=True,render_js=True),
- Source('DAKER','https://daker.ai/public/hackathons?status=published',r'^/public/hackathons/[^/?]+/?(?:\?|$)',max_pages=1,max_details=15,known_limit=8,discovery_urls=('https://deck.dacon.io/',),seed_links=(('https://daker.ai/public/hackathons/2026-hai-hecto-ai-challenge','2026 HAI(하이)! Hecto AI × Wallet Service Challenge'),),broad=True,render_js=True),
+ Source('DACON','https://dacon.io/competitions',r'^/competitions/(?:official|open)/\d+/overview(?:/(?:description|schedule|rules))?/?(?:\?|$)',max_pages=1,max_details=15,known_limit=8,discovery_urls=('https://deck.dacon.io/landing',),broad=True,render_js=True),
+ Source('DAKER','https://daker.ai/public/hackathons?status=published',r'^/public/hackathons/[^/?]+/?(?:\?|$)',max_pages=1,max_details=15,known_limit=8,discovery_urls=('https://deck.dacon.io/landing',),seed_links=(('https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026','월간 해커톤 HUMAN IN THE LOOP'),('https://daker.ai/public/hackathons/2026-hai-hecto-ai-challenge','2026 HAI(하이)! Hecto AI × Wallet Service Challenge'),),broad=True,render_js=True),
  Source('AI Factory','https://aifactory.space/ko/competition',r'^/ko/competitions/\d+/?(?:\?|$)',max_pages=1,max_details=12,known_limit=6,seed_links=(('https://aifactory.space/ko/competitions/9320','2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24)'),),broad=True,render_js=True),
  Source('링커리어','https://linkareer.com/list/contest',r'^/activity/\d+(?:\?|$)',max_pages=2,max_details=12,known_limit=6,broad=True),
  Source('NIA 공지사항','https://www.nia.or.kr/site/nia_kor/ex/bbs/List.do?cbIdx=99835',r'/site/nia_kor/ex/bbs/View\.do\?.*bcIdx=',max_pages=2,max_details=8,known_limit=4,broad=True,group='정부·공공기관'),
