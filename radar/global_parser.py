@@ -65,6 +65,8 @@ def eligibility(rules,overview):
     text=rules
     # Bound to eligibility clauses, not prize/tax boilerplate.
     m=re.search(r'\b(?:eligibility|who may enter|who can participate|who is eligible)\b',text,re.I)
+    if not m:
+        m=re.search(r'\b(?:the hackathon is open to|the competition is open to)\b',text,re.I)
     if not m:return None,'공식 참가 자격 조항 미확인'
     scope=text[m.start():m.start()+10000]
     stop=re.search(r'\b(?:how to enter|how to participate|submission requirements|judging criteria)\b',scope[20:],re.I)
@@ -83,7 +85,7 @@ def eligibility(rules,overview):
     # Devpost standard rules give individuals legal-age eligibility and a prohibited-country
     # list. Require explicit global scope on official overview as well, not silence.
     if not global_m:
-        global_m=re.search(r'\b(?:all countries/territories|worldwide|all countries|around the world|global online)\b',overview,re.I)
+        global_m=re.search(r'\b(?:all countries/territories|worldwide|all countries|around the world|global online|all nationalities)\b',overview,re.I)
     if not person or not global_m:return None,'한국 거주 개인의 허용 범위 또는 개인 참가 근거 부족'
     # "Korea" alone in excluded list is ambiguous; North Korea is not South Korea.
     exclusions=re.findall(r'(?:excluding|except|including, but not limited to|not eligible)[^.;]{0,2400}',scope,re.I)
@@ -92,10 +94,11 @@ def eligibility(rules,overview):
     return excerpt(scope,person,180),''
 def inspect_global(page,rules,title,source,url,today):
     overview=clean(' '.join(page.lines()));rules_text=clean(' '.join(rules.lines()))
-    if not title or not EVENT.search(title+' '+overview[:400]) or not AI.search(title+' '+overview[:10000]):return None,'AI 대회 근거 부족'
+    if not title or not EVENT.search(title+' '+overview[:2000]) or not AI.search(title+' '+overview[:10000]):return None,'AI 대회 근거 부족'
     if re.search(r'\b(?:hackathon (?:has )?ended|submissions (?:are )?closed|registration (?:is )?closed|event (?:has been )?cancelled)\b',overview[:1800],re.I):return None,'종료·취소 표시'
     if not WORK.search(overview+' '+rules_text):return None,'제출물 근거 부족'
     online=re.search(r'\b(?:fully online|online\s*\|\s*public|online (?:event|hackathon|challenge|competition)|virtual (?:event|hackathon|challenge|competition)|100%\s*online|remote participation)\b',overview,re.I)
+    if not online and any(clean(l).lower()=='online' for l in page.lines()):online=re.search(r'\bonline\b',overview,re.I)
     if not online:return None,'온라인 참여 근거 부족'
     eligible,reason=eligibility(rules_text,overview)
     if not eligible:return None,reason
@@ -105,4 +108,4 @@ def inspect_global(page,rules,title,source,url,today):
     if b.date().isoformat()<today:return None,'마감 경과'
     ev=AI.search(overview)
     prize=re.search(r'(?:US\$|\$|€|£)\s*[\d,]+(?:\.\d{2})?\s+(?:in (?:total )?prizes|prize pool)',overview,re.I)
-    return dict(id=ident(title),title=title,source=source,url=url,start=a.date().isoformat(),deadline=b.date().isoformat(),category='해커톤' if 'hackathon' in title.lower() else 'AI 개발·데이터',eligibility='공식 규정상 성년 개인 및 글로벌 참가 범위 확인 (한국 제외 조항 미발견). 세부 약관 확인 필요.',region='해외·온라인',verified=True,description='온라인 AI 프로젝트 또는 모델 제출 대회. 공식 규정에서 참가 자격과 접수 시간을 확인했습니다.',prize=prize[0] if prize else '',scope='global',online=True,korean_eligibility='supported_by_rules',eligibility_evidence=eligible,online_evidence=excerpt(overview,online,90),ai_evidence=excerpt(overview,ev,100) if ev else title,application_evidence=orig_a+' — '+orig_b,deadline_original=orig_b,deadline_at=b.isoformat(),start_at=a.isoformat(),rules_url=url.rstrip('/')+'/rules'), ''
+    return dict(id=ident(title),title=title,source=source,url=url,start=a.date().isoformat(),deadline=b.date().isoformat(),category='해커톤' if 'hackathon' in title.lower() else 'AI 개발·데이터',eligibility='공식 규정상 개인 참가 및 글로벌 허용 범위 근거 확인 (한국 제외 조항 미발견). 연령 등 세부 약관 확인 필요.',region='해외·온라인',verified=True,description='온라인 AI 프로젝트 또는 모델 제출 대회. 공식 규정에서 참가 자격과 접수 시간을 확인했습니다.',prize=prize[0] if prize else '',scope='global',online=True,korean_eligibility='supported_by_rules',eligibility_evidence=eligible,online_evidence=excerpt(overview,online,90),ai_evidence=excerpt(overview,ev,100) if ev else title,application_evidence=orig_a+' — '+orig_b,deadline_original=orig_b,deadline_at=b.isoformat(),start_at=a.isoformat(),rules_url=url.rstrip('/')+'/rules'), ''
