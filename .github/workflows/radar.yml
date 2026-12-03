@@ -26,6 +26,7 @@ jobs:
       career_sha: ${{ steps.fingerprint.outputs.career_sha }}
       reviewed_sha: ${{ steps.fingerprint.outputs.reviewed_sha }}
       projects_sha: ${{ steps.fingerprint.outputs.projects_sha }}
+      portfolio_sha: ${{ steps.fingerprint.outputs.portfolio_sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,7 +37,7 @@ jobs:
           node-version: '22'
       - name: Career evaluation tests and pre-collection audit
         run: |
-          node --test tests/career.test.cjs tests/projects.test.cjs
+          node --test tests/career.test.cjs tests/projects.test.cjs tests/portfolio.test.cjs
           cp site/data.json /tmp/radar-before.json
           node tests/career-audit.cjs /tmp/radar-before.json
       - name: Verify collector and existing data
@@ -96,4 +97,5 @@ jobs:
           CAREER_SHA: ${{ needs.collect.outputs.career_sha }}
           REVIEWED_SHA: ${{ needs.collect.outputs.reviewed_sha }}
           PROJECTS_SHA: ${{ needs.collect.outputs.projects_sha }}
+          PORTFOLIO_SHA: ${{ needs.collect.outputs.portfolio_sha }}
         run: python3 -m radar.verify_live
