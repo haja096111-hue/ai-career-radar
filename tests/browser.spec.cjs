@@ -9,7 +9,7 @@ const items=[
 ];
 const payload={items,sources:[{name:'테스트 기관',url:'https://example.org'}],results:[{name:'테스트 기관',ok:true,count:2,error:''}],updated:'2026-12-03T09:00:00+09:00',last_success:'2026-12-03T09:00:00+09:00',added:2};
 const nav=(page,tab)=>page.locator('[data-tab="'+tab+'"]');
-async function init(page){await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));await page.route('**/data.json',r=>r.fulfill({json:payload}));await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(2);}
+async function init(page){await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));await page.route('**/data.json',r=>r.fulfill({json:payload}));await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(2);}
 test('search, category, region, order, card and list view',async({page})=>{
  await init(page);
  await expect(page.locator('#cards')).not.toContainText('AI 종료 대회');await expect(page.locator('#cards')).not.toContainText('AI 뉴스');
@@ -56,13 +56,13 @@ test('backup download and restore, calendar and CSV exports',async({page})=>{
  const icsPromise=page.waitForEvent('download');await page.locator('#allics').click();const ics=await icsPromise;expect(fs.readFileSync(await ics.path(),'utf8')).toContain('DTSTART;VALUE=DATE:20261210');
 });
 test('real snapshot loads and all menus work without uncaught errors',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await expect(page.locator('#updated')).not.toContainText('확인 중');
- for(const tab of ['discover','calendar','saved','recommend','compare','report','archive','sources']){await nav(page,tab).click();await expect(page.locator('#'+tab)).toBeVisible();}
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/#discover');await expect(page.locator('#updated')).not.toContainText('확인 중');
+ for(const tab of ['home','discover','calendar','saved','recommend','compare','report','archive','sources']){await nav(page,tab).click();await expect(page.locator('#'+tab)).toBeVisible();}
  expect(errors).toEqual([]);
  const w=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(w.scroll).toBeLessThanOrEqual(w.client+2);
 });
 test('bad dataset gives explicit error instead of crash',async({page})=>{
- await page.route('**/data.json',r=>r.fulfill({json:{items:null}}));await page.goto('/');await expect(page.locator('#updated')).toContainText('공고 데이터 형식 오류');
+ await page.route('**/data.json',r=>r.fulfill({json:{items:null}}));await page.goto('/#discover');await expect(page.locator('#updated')).toContainText('공고 데이터 형식 오류');
 });
 
 test('archive shows stale and cancelled records, preserves aliases and separates active list',async({page})=>{
@@ -72,7 +72,7 @@ test('archive shows stale and cancelled records, preserves aliases and separates
  await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
  await page.addInitScript(({item})=>{localStorage.setItem('radar-my-v2',JSON.stringify({'old-alias':{item:{...item,id:'old-alias'},status:'준비 중',note:'보존할 활동 기록'}}))},{item:historical});
  await page.route('**/data.json',r=>r.fulfill({json:{...payload,schema_version:2,items:[historical,cancelled,ended]}}));
- await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(1);
  await expect(page.locator('#cards')).toContainText('재확인 필요');await expect(page.locator('#cards')).not.toContainText(cancelled.title);
  await nav(page,'archive').click();await expect(page.locator('#archivecards .card')).toHaveCount(3);
  await page.locator('#archivestatus').selectOption('cancelled');await expect(page.locator('#archivecards .card')).toHaveCount(1);await expect(page.locator('#archivecards')).toContainText('취소·중단');
@@ -88,7 +88,7 @@ test('global filters, KST instant, rules evidence and review queue',async({page}
  const ended={...global,id:'global-ended',title:'Ended Global AI',deadline_at:'2026-12-03T11:00:00+09:00'};
  await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
  await page.route('**/data.json',r=>r.fulfill({json:{...payload,items:[items[0],global,stale,ended],global_reviews:[{title:'Pending AI',url:'https://example.org/pending',source:'Fixture',reason:'시간대 미확인',status:'review'}]}}));
- await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(2);
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(2);
  await page.locator('#region').selectOption('global');await expect(page.locator('#cards .card')).toHaveCount(1);
  await expect(page.locator('#cards')).toContainText('Global AI Hackathon');
  await page.locator('#cards .card').getByRole('button',{name:'상세 보기',exact:true}).click();
@@ -103,7 +103,7 @@ test('notice evidence is shown with original links and missing fields are unknow
  await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
  const enriched={...items[0],notice_details:{organizer:{text:'검증용 기관',label:'주최',url:'https://example.org/one'},publication:{text:'심사 종료 후 공개 가능',label:'결과물 공개',url:'https://example.org/rules'}}};
  await page.route('**/data.json',r=>r.fulfill({json:{...payload,items:[enriched]}}));
- await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(1);
  await page.locator('#cards .card').getByRole('button',{name:'상세 보기',exact:true}).click();
  await expect(page.locator('#detailbody')).toContainText('공고 세부 정보 및 근거');
  await expect(page.locator('#detailbody')).toContainText('검증용 기관');
@@ -118,7 +118,7 @@ test('career evidence scoring sorts separately and shows provenance and uncertai
  const rich={...items[0],title:'AI 결과물 평가 공모전',ai_evidence:'AI 모델 개발',freshness:'confirmed',notice_details:{submission:f('프로토타입 및 시연 영상'),judging:f('기술성 50%'),certificate:f('상장 제공'),publication:f('결과물 공개 금지'),organizer:f('테스트기관')}};
  const sparse={...items[0],id:'sparse-career',title:'AI 미확인 공모전',notice_details:{},freshness:'confirmed'};
  await page.route('**/data.json',r=>r.fulfill({json:{...payload,items:[sparse,rich]}}));
- await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(2);
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(2);
  await page.locator('#sort').selectOption('career');
  await expect(page.locator('#cards .card').first()).toContainText(rich.title);
  await expect(page.locator('#cards .card').first()).toContainText('43 / 100점 근거');
@@ -130,4 +130,104 @@ test('career evidence scoring sorts separately and shows provenance and uncertai
  await page.locator('#close').click();
  await page.locator('#cards .card').last().getByRole('button',{name:'상세 보기',exact:true}).click();
  await expect(page.locator('#detailbody')).toContainText('미확인 항목을 포함한 상한 100점');
+});
+
+test('home dashboard and upcoming browse preserve existing discovery state',async({page})=>{
+ const upcoming={...items[0],id:'upcoming',title:'AI 접수 예정 공모전',start:'2026-12-12',deadline:'2026-12-28',freshness:'confirmed'};
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,items:[...items,upcoming]}}));
+ await page.goto('/');await expect(page.locator('#home')).toBeVisible();await expect(nav(page,'home')).toHaveAttribute('aria-current','page');
+ await expect(page.locator('#homenext')).toContainText(upcoming.title);
+ await expect(page.locator('#homehealth')).toContainText('공고 추출 성공');
+ await page.locator('#homeupcoming').click();
+ await expect(page.locator('#lifecycle')).toHaveValue('upcoming');
+ await expect(page.locator('#cards .card')).toHaveCount(1);
+ await expect(page.locator('#cards')).toContainText(upcoming.title);
+ await page.locator('#activefilters').getByRole('button',{name:'접수 예정 필터 제거'}).click();
+ await expect(page.locator('#cards .card')).toHaveCount(2);
+ await page.goBack();await expect(page.locator('#home')).toBeVisible();
+});
+test('career, source freshness, evidence keyword and removable filters',async({page})=>{
+ const f=(text)=>({text,label:'fixture',url:'https://example.org/rules'});
+ const rich={...items[0],freshness:'confirmed',notice_details:{organizer:f('테스트기관'),submission:f('프로토타입 및 시연 영상'),judging:f('기술성 50%'),certificate:f('상장 제공'),publication:f('결과물 공개 가능')}};
+ const stale={...items[1],freshness:'unconfirmed'};
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,items:[rich,stale]}}));
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(2);
+ await page.locator('#q').fill('프로토타입');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await page.locator('#activefilters').getByRole('button',{name:'검색: 프로토타입 필터 제거'}).click();
+ await page.locator('#freshfilter').selectOption('pending');await expect(page.locator('#cards')).toContainText(stale.title);
+ await page.locator('#reset').click();await page.locator('#mincareer').selectOption('40');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await page.locator('#filterpanel summary').click();await expect(page.locator('#mincareer')).not.toBeVisible();
+ await page.locator('#filterpanel summary').click();await expect(page.locator('#mincareer')).toBeVisible();
+});
+test('large catalog pagination, reset, theme and navigation accessibility',async({page})=>{
+ const many=Array.from({length:29},(_,i)=>({...items[0],id:'p'+i,title:'AI 제조 대회 '+String(i).padStart(2,'0')}));
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,schema_version:2,items:many}}));
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(24);
+ await page.locator('#resultpages').getByRole('button',{name:'다음'}).click();await expect(page.locator('#cards .card')).toHaveCount(5);
+ await page.locator('#q').fill('대회 00');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await page.locator('#reset').click();await expect(page.locator('#cards .card')).toHaveCount(24);
+ await page.locator('#theme').click();await expect(page.locator('body')).toHaveClass(/dark/);
+ await expect(page.locator('#theme')).toHaveAttribute('aria-pressed','true');
+ await page.reload();await expect(page.locator('body')).toHaveClass(/dark/);
+ await expect(nav(page,'discover')).toHaveAttribute('aria-current','page');
+ await page.locator('#listview').click();await expect(page.locator('#listview')).toHaveAttribute('aria-pressed','true');
+ const w=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(w.scroll).toBeLessThanOrEqual(w.client+2);
+});
+
+test('detail jump navigation, primary actions and keyboard focus restoration',async({page})=>{
+ await init(page);
+ const opener=page.locator('#cards .card').first().getByRole('button',{name:'상세 보기',exact:true});
+ await opener.focus();await opener.click();
+ await expect(page.locator('#detail')).toHaveAttribute('aria-labelledby','detailheading');
+ await expect(page.locator('#detailheading')).toContainText(items[0].title);
+ await expect(page.locator('.detail-primary').getByRole('link',{name:'모집 원문 / 신청 안내 ↗'})).toHaveAttribute('href',items[0].url);
+ await page.locator('#detailnav').getByRole('button',{name:'평가 보기'}).click();
+ await expect(page.locator('#detailbody h3').filter({hasText:'커리어 활용 평가'})).toBeFocused();
+ await page.keyboard.press('Escape');await expect(page.locator('#detail')).not.toBeVisible();
+ await expect(opener).toBeFocused();
+ await page.locator('#filterpanel summary').click();
+ await expect(page.locator('#q')).toBeVisible();
+});
+test('source filters and mobile menu route',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ const results=[{name:'공고 추출',ok:true,count:1,group:'국내'},{name:'접근만 성공',ok:true,count:0,group:'국내'},{name:'차단된 사이트',ok:false,count:0,group:'해외'}];
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,results}}));
+ await page.goto('/#sources');await expect(page.locator('#sourcegrid .sourceitem')).toHaveCount(3);
+ await page.locator('#sourcehealth').selectOption('failed');await expect(page.locator('#sourcegrid .sourceitem')).toHaveCount(1);
+ await expect(page.locator('#sourcegrid')).toContainText('차단된 사이트');
+ await page.locator('#sourcehealth').selectOption('');await page.locator('#sourcequery').fill('접근만');await expect(page.locator('#sourcegrid .sourceitem')).toHaveCount(1);
+ if(await page.locator('#mobilenav').isVisible()){await page.locator('#mobilenav').selectOption('home');await expect(page.locator('#home')).toBeVisible();}
+});
+test('240-record catalog limits hidden rendering and supports archive expansion',async({page})=>{
+ const many=Array.from({length:240},(_,i)=>({...items[0],id:'large'+i,title:'AI 공고 '+String(i).padStart(3,'0')}));
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,schema_version:2,items:many}}));
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(24);
+ await expect(page.locator('#archivecards .card')).toHaveCount(0);
+ await expect(page.locator('#recommendcards .card')).toHaveCount(0);
+ await nav(page,'archive').click();await expect(page.locator('#archivecards .card')).toHaveCount(24);
+ await page.locator('#archivepages').getByRole('button',{name:'24건 더 보기'}).click();await expect(page.locator('#archivecards .card')).toHaveCount(48);
+ await page.locator('#archiveq').fill('239');await expect(page.locator('#archivecards .card')).toHaveCount(1);
+ await nav(page,'recommend').click();await expect(page.locator('#recommendcards .card')).toHaveCount(24);
+});
+test('actual catalog visual snapshots, responsive layout and accessible labels',async({page},testInfo)=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T20:10:00+09:00'));
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await expect(page.locator('#loadstate')).not.toBeVisible();
+ await expect(page.locator('#home')).toBeVisible();
+ for(const mode of ['light','dark']){
+  if(mode==='dark')await page.locator('#theme').click();
+  for(const name of ['home','discover']){
+   await nav(page,name).click();await expect(page.locator('#'+name)).toBeVisible();
+   const size=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(size.scroll).toBeLessThanOrEqual(size.width+2);
+   const shot=await page.screenshot({fullPage:true});await testInfo.attach(mode+'-'+name,{body:shot,contentType:'image/png'});
+  }
+ }
+ await page.locator('#cards .card').first().getByRole('button',{name:'상세 보기',exact:true}).click();
+ await testInfo.attach('detail',{body:await page.screenshot(),contentType:'image/png'});
+ await expect(page.locator('#detailnav')).toBeVisible();
+ expect(errors).toEqual([]);
 });
