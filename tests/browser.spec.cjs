@@ -269,3 +269,32 @@ test('project backup restoration, legacy merge and exports',async({page})=>{
  promise=page.waitForEvent('download');await page.locator('#projectexport').click();expect(fs.readFileSync(await (await promise).path(),'utf8')).toContain('AI 제조 자동화 대회');
  promise=page.waitForEvent('download');await page.locator('#projectics').click();expect(fs.readFileSync(await (await promise).path(),'utf8')).toContain('DTSTART;VALUE=DATE:20261209');
 });
+
+test('portfolio editing, selection and private-field exclusion in exports',async({page})=>{
+ await init(page);await page.locator('#cards .card').first().getByRole('button',{name:'관심 등록',exact:true}).click();
+ await nav(page,'report').click();await page.locator('#portlist').getByRole('button',{name:'실적 작성',exact:true}).click();
+ await page.getByLabel('나의 담당 역할',{exact:true}).fill('AI 개발');await page.getByLabel('나의 담당 역할',{exact:true}).dispatchEvent('change');
+ await page.getByLabel('실제 결과 및 성과',{exact:true}).fill('테스트 완료');await page.getByLabel('실제 결과 및 성과',{exact:true}).dispatchEvent('change');
+ await page.getByLabel('실적 결과 상태',{exact:true}).selectOption('완료');
+ await page.getByLabel('기업 제출용 포함',{exact:true}).check();
+ await page.locator('#close').click();await expect(page.locator('#portpreview')).not.toContainText(items[0].title);
+ await page.locator('#portlist').getByRole('button',{name:'실적 편집',exact:true}).click();
+ await page.getByLabel('실적 공개 조건',{exact:true}).selectOption('공개 허용 확인');
+ await page.getByLabel('공개 허용 확인 근거',{exact:true}).fill('본인 저작물');await page.getByLabel('공개 허용 확인 근거',{exact:true}).dispatchEvent('change');
+ await page.getByLabel('새 증빙 이름').fill('demo');await page.getByRole('button',{name:'증빙 추가',exact:true}).click();
+ await page.getByLabel('증빙 URL',{exact:true}).fill('https://example.org/demo');await page.getByLabel('증빙 URL',{exact:true}).dispatchEvent('change');
+ await page.getByLabel('증빙 확인 상태',{exact:true}).selectOption('직접 확인');await page.getByLabel('증빙 공개 조건',{exact:true}).selectOption('공개 허용 확인');
+ await page.getByLabel('증빙 개인 메모',{exact:true}).fill('SECRET_NOTE');await page.getByLabel('증빙 개인 메모',{exact:true}).dispatchEvent('change');
+ await page.locator('#close').click();await expect(page.locator('#portpreview')).toContainText('https://example.org/demo');await expect(page.locator('#portpreview')).not.toContainText('SECRET_NOTE');
+ for(const [id,ext] of [['portmd','md'],['porthtml','html']]){page.once('dialog',d=>d.accept());let promise=page.waitForEvent('download');await page.locator('#'+id).click();let download=await promise;expect(download.suggestedFilename()).toContain('.'+ext);let text=fs.readFileSync(await download.path(),'utf8');expect(text).toContain('테스트 완료');expect(text).not.toContain('SECRET_NOTE')}
+ await page.reload();await expect(page.locator('#portpreview')).toContainText('테스트 완료');
+});
+test('portfolio backup survives old backup and restores after clearing local data',async({page})=>{
+ await init(page);await page.locator('#cards .card').first().getByRole('button',{name:'관심 등록',exact:true}).click();await nav(page,'report').click();await page.locator('#portlist').getByRole('button',{name:'실적 작성',exact:true}).click();
+ await page.getByLabel('공개용 제목',{exact:true}).fill('내 프로젝트');await page.getByLabel('공개용 제목',{exact:true}).dispatchEvent('change');await page.locator('#close').click();
+ await nav(page,'saved').click();let promise=page.waitForEvent('download');await page.locator('#backup').click();let backup=JSON.parse(fs.readFileSync(await (await promise).path(),'utf8'));expect(backup.my['test-one'].portfolio.title).toBe('내 프로젝트');
+ let legacy=structuredClone(backup);delete legacy.my['test-one'].portfolio;page.once('dialog',d=>d.accept());await page.locator('#restorefile').setInputFiles({name:'old.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacy))});await expect(page.locator('#toast')).toContainText('백업 복원을 완료');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('radar-my-v2'))['test-one'].portfolio.title)).toBe('내 프로젝트');
+ await page.evaluate(()=>localStorage.clear());await page.reload();page.once('dialog',d=>d.accept());await page.locator('#restorefile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});await expect(page.locator('#toast')).toContainText('백업 복원을 완료');
+ await nav(page,'report').click();await expect(page.locator('#portlist')).toContainText('내 프로젝트');
+});
