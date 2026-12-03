@@ -18,6 +18,8 @@ class SafeRedirect(request.HTTPRedirectHandler):
         target=urljoin(req.full_url,newurl)
         if origin(target)!=origin(req.full_url):
             raise PolicyError('cross-origin redirect not permitted; configure verified destination explicitly')
+        policy=getattr(self,'policy',None)
+        if policy is not None and not policy.can_fetch(UA,target):raise PolicyError('robots.txt restricts redirect target')
         return super().redirect_request(req,fp,code,msg,headers,target)
 
 def retryable(exc):
@@ -37,7 +39,8 @@ class Client:
         self.base=origin(base)
         self.deadline=time.monotonic()+budget
         self.attempts=attempts
-        self.opener=opener or request.build_opener(SafeRedirect())
+        self.redirect=SafeRedirect()
+        self.opener=opener or request.build_opener(self.redirect)
         self.rp=None
         self.requests=0
         self.retries=0
@@ -84,6 +87,7 @@ class Client:
             if exc.code==404:rp.parse([])
             else:raise PolicyError('robots.txt unavailable: '+str(exc)) from exc
         self.rp=rp
+        self.redirect.policy=rp
         return rp
     def get(self,url,accept='text/html,application/xhtml+xml',limit=3000000):
         if origin(url)!=self.base:raise PolicyError('URL outside configured origin')
