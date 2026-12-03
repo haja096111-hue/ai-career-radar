@@ -52,6 +52,19 @@ def validate_dataset(data):
                 if not all(isinstance(field.get(k),str) and field[k].strip() for k in ('text','label')):raise ValueError('missing detail evidence')
                 if len(field['text'])>600 or len(field['label'])>120:raise ValueError('oversized detail evidence')
                 http_url(field.get('url'),'notice_details.url')
+        if item.get('scope')!='global' and item.get('deadline_at'):
+            b=dt.datetime.fromisoformat(item['deadline_at'])
+            if b.utcoffset()!=dt.timedelta(hours=9) or b.date().isoformat()!=item['deadline']:raise ValueError('domestic cutoff inconsistent with date')
+        if 'prize_total' in item and item['prize_total'] is not None:
+            p=item['prize_total']
+            if not isinstance(p,dict) or p.get('currency') not in ('KRW','USD') or type(p.get('amount')) not in (int,float) or not 0<p['amount']<1e12 or not isinstance(p.get('evidence'),str) or not p['evidence']:raise ValueError('invalid total prize evidence')
+            http_url(p.get('url'),'prize_total.url')
+        if 'notice_attachments' in item and item['notice_attachments'] is not None:
+            files=item['notice_attachments']
+            if not isinstance(files,list) or len(files)>10:raise ValueError('invalid attachments')
+            for f in files:
+                if not isinstance(f,dict) or f.get('state')!='not_parsed' or not isinstance(f.get('title'),str) or not f['title']:raise ValueError('invalid attachment')
+                http_url(f.get('url'),'attachment.url')
         if item.get('scope')=='global':
             if item.get('online') is not True or item.get('korean_eligibility')!='supported_by_rules':raise ValueError('global eligibility not validated')
             for k in ('eligibility_evidence','online_evidence','deadline_original','ai_evidence','application_evidence'):
