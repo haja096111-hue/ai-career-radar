@@ -13,3 +13,6 @@ SITES=[
 
 from .domestic import DOMESTIC
 SITES += DOMESTIC
+
+from .global_sources import GLOBAL
+SITES += GLOBAL
