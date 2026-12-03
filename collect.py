@@ -21,7 +21,7 @@ SEEDS=[
 ]
 AI=re.compile(r'(?<![A-Za-z])AI(?![A-Za-z])|인공지능|생성형|머신러닝|딥러닝|LLM|바이브\s*코딩',re.I)
 EVENT=re.compile(r'공모전|경진대회|해커톤|콘테스트|챌린지|창작대회|아이디어톤|hackathon|challenge|자격시험|지원사업',re.I)
-BAD_TITLE=re.compile(r'수상자\s*(발표|공개)|수상작\s*(발표|공개|전시)|성료|개최\s*결과|팀원\s*모집|교육생\s*모집|서포터즈|후기|보도자료')
+BAD_TITLE=re.compile(r'수상자\s*(발표|공개)|수상작\s*(발표|공개|전시)|성료|개최\s*결과|팀원\s*모집|교육생\s*모집|서포터즈|후기|보도자료|공모전\s*준비\s*중|교정\s*서비스')
 PUBLIC=re.compile(r'누구나|제한\s*없음|일반인|전\s*국민|대한민국\s*국민|성인|직장인|개인\s*(?:또는|및|참가|응모|지원|접수)|1\s*인\s*(?:참가|응모|출품)')
 SOLO=re.compile(r'개인|1\s*인|단독|누구나|제한\s*없음|일반인|전\s*국민|성인')
 RESTRICT=re.compile(r'만\s*\d+\s*세\s*(?:이하|미만)|청소년\s*(?:만|대상|한정)|(?:대학(?:원)?생|재학생|초등학생|중학생|고등학생|학생|미성년자|임직원|회원|청년|예비창업자|기업|장애인|취업준비생|구직자|졸업생|외국인)\s*(?:만|한정|대상|이어야)|팀\s*(?:필수|단위로만|으로만)|(?:2|두|3|세|4|네)\s*(?:명|인)\s*이상|현직자\s*(?:제외|불가)|개인\s*(?:참가|응모)\s*불가')
@@ -94,6 +94,11 @@ def eligibility(lines):
         if v:vals.append(v[:350])
     text=' / '.join(dict.fromkeys(vals))[:800]
     if not PUBLIC.search(text) or not SOLO.search(text) or RESTRICT.search(text):return None
+    if re.search(r'교육청.{0,60}(?:산하기관|소속)|학교\s*소속\s*구성원|(?:기관|학교|회사)\s*소속\s*(?:구성원|직원)',text):return None
+    # Site-wide navigation is not evidence of open eligibility.
+    if re.search(r'간편응모|신규가입|로그인 후 참여',text):
+        text=re.sub(r'전체\s*간편응모\s*신규가입\s*/\s*전체\s*누구나\s*참여\s*로그인 후 참여\s*/?','',text).strip()
+        if not PUBLIC.search(text) or not SOLO.search(text):return None
     # A list of target groups with no inclusive general category is not enough.
     if re.search(r'거주|지역|소재|재직|재학|주소|시민|도민',text) and LOCAL.search(text) and not re.search(r'전\s*국민|대한민국\s*국민|전국\s*누구나',text):return None
     # Exclude ambiguous limited groups and unverified age conditions.
@@ -153,6 +158,12 @@ def selftest():
     assert not parse_detail(p,'AI 그림 공모전 수상자 발표','test','https://example.org','2026-12-03')
     p=Page();p.feed('<p>접수기간 2026.12.01 ~ 12.20</p><p>참가자격: 대학생만</p>')
     assert not parse_detail(p,'AI 그림 공모전','test','https://example.org','2026-12-03')
+def dedup_key(x):
+    title=x['title']
+    if 'AI 불씨' in title:return 'ai-bulssi-2026'
+    if '미래 직업' in title and '평생교육' in title:return 'busan-career-video-2026'
+    title=re.sub(r'^\s*\[[^\]]+\]\s*','',title)
+    return re.sub(r'[\W_]+','',title.lower())+'|'+x['deadline']
 def main():
     selftest()
     t=now().isoformat(timespec='seconds');today=t[:10];path=Path(__file__).parent/'site'/'data.json'
@@ -168,6 +179,11 @@ def main():
             results.append(result)
             for x in found:
                 rows.setdefault(x['id'],x)
+    unique={}
+    for x in rows.values():
+        key=dedup_key(x)
+        if key not in unique or (not unique[key].get('verification') and x.get('verification')):unique[key]=x
+    rows={x['id']:x for x in unique.values()}
     # Do not keep stale results after a failed source check. Verified manual entries expire automatically.
     for k,x in rows.items():
         x['first_seen']=previous.get(k,{}).get('first_seen',t);x['last_seen']=t
