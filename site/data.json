@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "items": [
     {
       "id": "f989602fea3679cd17d9c294",
@@ -14,7 +15,23 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T16:25:27+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-13",
+          "deadline": "2026-12-04"
+        }
+      ],
+      "alias_ids": [],
+      "history": [],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
     },
     {
       "title": "제2회 저상버스 인식개선 사진·AI 이미지 공모전",
@@ -22,16 +39,87 @@
       "url": "https://www.ai-lounge.co.kr/support/198",
       "start": "2026-11-04",
       "deadline": "2026-12-04",
-      "eligibility": "부산 거주 시민 누구나, 1인 최대 2점",
+      "eligibility": "생활 · 크리에이터 · 학생 지역 부산 / 부산에 거주하는 시민 누구나 지원 내용 · 신청 방법 주요 내용",
       "region": "부울경 언급",
       "category": "AI 이미지·디자인",
       "description": "저상버스와 교통약자 이동권을 주제로 AI 이미지 출품. 12월 4일 18시 마감.",
       "id": "9a3e7f1006672d547077747f",
       "verified": true,
-      "prize": "",
+      "prize": "총상금 250만 원",
       "verification": "수동 공고 확인 2026-12-03",
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://www.ai-lounge.co.kr/support/198",
+          "source": "AI 라운지",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-04",
+          "deadline": "2026-12-04"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "updated",
+          "changes": {
+            "eligibility": {
+              "from": "부산 거주 시민 누구나, 1인 최대 2점",
+              "to": "생활 · 크리에이터 · 학생 지역 부산 / 부산에 거주하는 시민 누구나 지원 내용 · 신청 방법 주요 내용"
+            },
+            "prize": {
+              "from": "",
+              "to": "총상금 250만 원"
+            }
+          }
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "25bcf275597997ca4e5bf80c",
+      "title": "2026 제5회 대국민 K-water AI 경진대회",
+      "source": "지콘테스트",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38492",
+      "start": "2026-11-25",
+      "deadline": "2026-12-06",
+      "eligibility": "제한 없음 / 및 신청 방법 대한민국 국민 누구나 무료로 참가할 수 있습니다. 개인으로 지원하거나 최대 5인으로 팀을 구성할 수 있으며, 한 사람은 한 팀에만 참여할 수 있습니다. 참가를 희망하는 분은 2026년 12월 6일(일) 23:59까지 대회 홈페이지에서 온라인으로 신청해 주세요. ■ 대회 과제 및 제출 방법 / 1팀 · 300만 원 최우수상 1팀 · 150만 원 우수상 1팀 · 50만 원",
+      "region": "전국·지역 제한 미기재",
+      "category": "공모전",
+      "description": "",
+      "prize": "총상금 500만 원 · 총 3팀 시상",
+      "verified": true,
+      "first_seen": "2026-12-03T14:17:22+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38492",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-25",
+          "deadline": "2026-12-06"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "recovered",
+          "changes": {
+            "origin": "phase01 backup"
+          }
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
     },
     {
       "id": "6531ec13e2d35cf8c4963a96",
@@ -47,7 +135,23 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T16:25:27+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38057",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-10-27",
+          "deadline": "2026-12-10"
+        }
+      ],
+      "alias_ids": [],
+      "history": [],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
     },
     {
       "id": "45bfc4ca6c033391cb3b32c3",
@@ -60,34 +164,303 @@
       "region": "전국·지역 제한 미기재",
       "category": "AI 영상·숏폼",
       "description": "",
-      "prize": "",
-      "verified": true,
-      "first_seen": "2026-12-03T16:25:27+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
-    },
-    {
-      "id": "fa5817377515e056a5fecc94",
-      "title": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전",
-      "source": "위비티",
-      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112343",
-      "start": "2026-10-30",
-      "deadline": "2026-12-13",
-      "eligibility": "제한없음 / AI 영상 창작에 관심 있는 누구나",
-      "region": "전국·지역 제한 미기재",
-      "category": "AI 영상·숏폼",
-      "description": "",
       "prize": "총 상금 3천만원~1천만원",
       "verified": true,
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38031",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-10-30",
+          "deadline": "2026-12-13"
+        },
+        {
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112343",
+          "source": "위비티",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-10-30",
+          "deadline": "2026-12-13"
+        }
+      ],
+      "alias_ids": [
+        "fa5817377515e056a5fecc94"
+      ],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "VIVID RE: PLAY - 총상금 2천만원 AI 영상 창작 공모전",
+              "to": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전"
+            },
+            "eligibility": {
+              "from": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / AI 영상 창작에 관심 있는 누구나",
+              "to": "제한없음 / AI 영상 창작에 관심 있는 누구나"
+            },
+            "prize": {
+              "from": "",
+              "to": "총 상금 3천만원~1천만원"
+            }
+          }
+        },
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전",
+              "to": "VIVID RE: PLAY - 총상금 2천만원 AI 영상 창작 공모전"
+            },
+            "eligibility": {
+              "from": "제한없음 / AI 영상 창작에 관심 있는 누구나",
+              "to": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / AI 영상 창작에 관심 있는 누구나"
+            }
+          }
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
     },
     {
-      "title": "2026 전 국민 AI 공모전 AI 불씨",
+      "id": "d2976b70a9dbaf61e426a020",
+      "title": "[대전] NEXT GEUMSAN 중부대학교 AI 해커톤 창업 디자인 경진대회",
+      "source": "위비티",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112705",
+      "start": "2026-11-17",
+      "deadline": "2026-12-13",
+      "eligibility": "일반인, 대학생, 기타 / 1순위 중부대학교 재학생 - 2순위 금산 청년 (청년농 포함) ■ 모집 규모 / 50만 원 - 최우수 30만 원 - 우수 1팀, 장려 3팀 - 상위 3팀 고도화 멘토링, 취업 및 창업 연계 지원",
+      "region": "전국·지역 제한 미기재",
+      "category": "해커톤",
+      "description": "",
+      "prize": "총 상금 1천만원이하",
+      "verified": true,
+      "first_seen": "2026-12-03T16:45:27+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112705",
+          "source": "위비티",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-17",
+          "deadline": "2026-12-13"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "discovered"
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "a9b3f28d6108da419a153b49",
+      "title": "상상초월 무비대작전! · 제1회 RAYPLE AI 콘텐츠 공모전",
+      "source": "지콘테스트",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38545",
+      "start": "2026-11-27",
+      "deadline": "2026-12-15",
+      "eligibility": "대학(원)생, 고등학생, 중학생 / 만 14세 이상 개인 · 팀 · 법인 누구나 ● 공모 장르 - 사극 · 액션 · 코미디 중 1개 이상 포함 (로맨스·SF·판타지 등 타 장르 결합 가능)",
+      "region": "전국·지역 제한 미기재",
+      "category": "AI 음악·콘텐츠",
+      "description": "",
+      "prize": "",
+      "verified": true,
+      "first_seen": "2026-12-03T14:16:39+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38545",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-27",
+          "deadline": "2026-12-15"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "recovered",
+          "changes": {
+            "origin": "phase01 backup"
+          }
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "4eecc1a18f1af6afb24b594c",
+      "title": "제1회 AI 영상 공모전 「AI가 상상하는 중국」",
+      "source": "지콘테스트",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38484",
+      "start": "2026-11-25",
+      "deadline": "2026-12-16",
+      "eligibility": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 누구나 참여 가능 - 개인 또는 팀(최대 4인) / 1명, 상품권 50만원, 주한중국대사관 명의 상장 - 최우수상: 1명, 상품권 30만원, 주한중국대사관 명의 상장 - 아이디어상: 2명, 상품권 15만원, 서울공자아카데미 명의 상장 - 작품상: 약간 명, 서울랜드 자유이용권, 서울공자아카데미 명의 상장",
+      "region": "전국·지역 제한 미기재",
+      "category": "AI 영상·숏폼",
+      "description": "",
+      "prize": "",
+      "verified": true,
+      "first_seen": "2026-12-03T16:45:27+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38484",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-25",
+          "deadline": "2026-12-16"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "discovered"
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "977e198905285e1ff8465078",
+      "title": "YBM 부스터 AI영상 공모전",
+      "source": "콘테스트코리아",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612010037",
+      "start": "2026-11-26",
+      "deadline": "2026-12-20",
+      "eligibility": "중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 / 만 14세 이상 누구나 (1인 1작품) / ·최우수상·우수상은 본선 9작품 중 1차 심사 60% + 온라인 투표 40%로 결정 ※ 부스터상은 1차 심사로 선정 이런 분께 추천해요 ㆍAI 영상 제작에 관심 있는 분 / . 유치원 , 초등학생 접수 10.26~12.06 심사 12.07~12.20 발표 12.21 D-3 마감임박 ￦ 유료 접수 문학•문예 사진•영상•영화제 제5회 영상문학대상 작품 공모 3 / . 누구나 , 유치원 , 초등학생 , ",
+      "region": "전국·지역 제한 미기재",
+      "category": "AI 영상·숏폼",
+      "description": "",
+      "prize": "총 상금 500만 원",
+      "verified": true,
+      "first_seen": "2026-12-03T16:45:27+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612010037",
+          "source": "콘테스트코리아",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-26",
+          "deadline": "2026-12-20"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "discovered"
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "8af752c8bedcefbd97ff628d",
+      "title": "[매일경제] 매경 AladdinX AI 창업경진대회",
+      "source": "지콘테스트",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38556",
+      "start": "2026-12-01",
+      "deadline": "2026-12-20",
+      "eligibility": "제한 없음 / 나이·직업·전공·개발 경험 무관, 누구나 개인 참가 / 참가비 무료 선착순 1,000명 모집",
+      "region": "전국·지역 제한 미기재",
+      "category": "공모전",
+      "description": "",
+      "prize": "총 상금 1,700만원",
+      "verified": true,
+      "first_seen": "2026-12-03T16:45:27+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38556",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-12-01",
+          "deadline": "2026-12-20"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "discovered"
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "834ff49fb13f8b7a9b690cc7",
+      "title": "[매일경제] 매경 AladdinX AI 창업경진대회 (총 상금 1,700만원)",
+      "source": "지콘테스트",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38574",
+      "start": "2026-12-01",
+      "deadline": "2026-12-20",
+      "eligibility": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 나이·직업·전공·개발 경험 무관, 누구나 - 개인 참가 / 참가비 무료 - 선착순 1,000명 모집",
+      "region": "전국·지역 제한 미기재",
+      "category": "공모전",
+      "description": "",
+      "prize": "",
+      "verified": true,
+      "first_seen": "2026-12-03T16:45:27+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38574",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-12-01",
+          "deadline": "2026-12-20"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "discovered"
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "title": "세종사이버대학교 전국민 AI 공모전 「AI 불씨」",
       "source": "세종사이버대학교",
       "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
       "start": "2026-11-23",
       "deadline": "2026-12-20",
-      "eligibility": "대한민국 국민 누구나, 개인 또는 3인 이내 팀",
+      "eligibility": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 대한민국 국민 누구나. - 작품 부문은 개인 또는 3인 이내 팀으로 참가할 수 있습니다. / 200만 원, - 최우수상 100만 원, - 우수상 50만 원, - 장려상 각 10만 원(10팀),",
       "region": "전국·지역 제한 미기재",
       "category": "공모전",
       "description": "AI 창작물 및 일상 속 AI 활용 사례 출품.",
@@ -96,15 +469,132 @@
       "prize": "",
       "verification": "수동 공고 확인 2026-12-03",
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
+          "source": "세종사이버대학교",
+          "last_seen": "2026-12-03T16:25:27+09:00",
+          "state": "error",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>"
+        },
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38295",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "start": "2026-11-23",
+          "deadline": "2026-12-20"
+        }
+      ],
+      "alias_ids": [
+        "95a921642d343c6b5b0bfe1b"
+      ],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "2026 전 국민 AI 공모전 AI 불씨",
+              "to": "세종사이버대학교 전국민 AI 공모전 「AI 불씨」"
+            },
+            "eligibility": {
+              "from": "대한민국 국민 누구나, 개인 또는 3인 이내 팀",
+              "to": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 대한민국 국민 누구나. - 작품 부문은 개인 또는 3인 이내 팀으로 참가할 수 있습니다. / 200만 원, - 최우수상 100만 원, - 우수상 50만 원, - 장려상 각 10만 원(10팀),"
+            }
+          }
+        }
+      ],
+      "freshness": "unconfirmed",
+      "status": "open"
     },
     {
-      "title": "2026 부산 미래 직업·평생교육 AI 영상 공모전",
+      "id": "1165d0206b2deef580ad6946",
+      "title": "제1회 제주어 AI 음악 경진대회",
+      "source": "지콘테스트",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38441",
+      "start": "2026-11-18",
+      "deadline": "2026-12-20",
+      "eligibility": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 대한민국 국민 누구나 - 나이·지역·경력 제한 없음 - 개인 또는 팀 참가 가능 / 300만 원 - 우수상 : 200만 원 - 장려상 : 100만 원",
+      "region": "전국·지역 제한 미기재",
+      "category": "AI 음악·콘텐츠",
+      "description": "",
+      "prize": "",
+      "verified": true,
+      "first_seen": "2026-12-03T16:45:27+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38441",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-18",
+          "deadline": "2026-12-20"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "discovered"
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "686cf8f56f4e6285475f56af",
+      "title": "[데이콘]HAI(하이)! Hecto AI × Wallet Service Challenge(~12/21)",
+      "source": "지콘테스트",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38003",
+      "start": "2026-10-26",
+      "deadline": "2026-12-21",
+      "eligibility": "대학(원)생, 일반인 / 일반인, 대학(원)생 등 누구나 대회 참가 가능 ​ ● 공모전 마감일",
+      "region": "전국·지역 제한 미기재",
+      "category": "공모전",
+      "description": "",
+      "prize": "",
+      "verified": true,
+      "first_seen": "2026-12-03T14:17:22+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38003",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-10-26",
+          "deadline": "2026-12-21"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "recovered",
+          "changes": {
+            "origin": "phase01 backup"
+          }
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "title": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전",
       "source": "부산과학기술대학교·KNN",
       "url": "https://gcontest.co.kr/front/m/comp/view/38312",
       "start": "2026-11-09",
       "deadline": "2026-12-23",
-      "eligibility": "부산의 미래 직업과 평생교육에 관심 있는 누구나, 개인 또는 팀",
+      "eligibility": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 부산의 미래 직업과 평생교육에 관심 있는 누구나 / 개인 또는 팀 단위 참여(1작품 제출) - 접수 방법 : 구글폼( https://bit.ly/4A2mJ2J )에서 참가자 정보 작성 및 작품 제출 - 심사 항목 : 주제 적합성 / 창의성 / 메시지 전달력 / AI 활용성 / 작품 완성도 ※ 선정 결과 및 시상식 세부 일정은 수상자에게 별도 안내합니다.",
       "region": "부울경 언급",
       "category": "AI 영상·숏폼",
       "description": "생성형 AI 활용 영상 1작품 제출.",
@@ -113,7 +603,40 @@
       "prize": "",
       "verification": "수동 공고 확인 2026-12-03",
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-09",
+          "deadline": "2026-12-23"
+        }
+      ],
+      "alias_ids": [
+        "6b7d28fddd0633c8b8e5cb9a"
+      ],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "2026 부산 미래 직업·평생교육 AI 영상 공모전",
+              "to": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전"
+            },
+            "eligibility": {
+              "from": "부산의 미래 직업과 평생교육에 관심 있는 누구나, 개인 또는 팀",
+              "to": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 부산의 미래 직업과 평생교육에 관심 있는 누구나 / 개인 또는 팀 단위 참여(1작품 제출) - 접수 방법 : 구글폼( https://bit.ly/4A2mJ2J )에서 참가자 정보 작성 및 작품 제출 - 심사 항목 : 주제 적합성 / 창의성 / 메시지 전달력 / AI 활용성 / 작품 완성도 ※ 선정 결과 및 시상식 세부 일정은 수상자에게 별도 안내합니다."
+            }
+          }
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
     },
     {
       "id": "27eda501884971579c0305f1",
@@ -129,7 +652,114 @@
       "prize": "총 상금 1천만원이하",
       "verified": true,
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112682",
+          "source": "위비티",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-12-02",
+          "deadline": "2026-12-29"
+        },
+        {
+          "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612020034",
+          "source": "콘테스트코리아",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "start": "2026-12-02",
+          "deadline": "2026-12-29"
+        }
+      ],
+      "alias_ids": [],
+      "history": [],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "fed8d0c973b90dc9a5c6dc56",
+      "title": "2026 AI 플레이 콘텐츠 제작 공모전",
+      "source": "지콘테스트",
+      "url": "https://gcontest.co.kr/front/m/comp/view/37931",
+      "start": "2026-10-20",
+      "deadline": "2026-12-31",
+      "eligibility": "제한 없음 / 중앙대학교 K-MOOC 강좌를 이수한 누구나",
+      "region": "전국·지역 제한 미기재",
+      "category": "AI 음악·콘텐츠",
+      "description": "",
+      "prize": "",
+      "verified": true,
+      "first_seen": "2026-12-03T16:45:27+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/37931",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-10-20",
+          "deadline": "2026-12-31"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "discovered"
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
+    },
+    {
+      "id": "9dd5eeb95b61e52374b01e6c",
+      "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
+      "source": "위비티",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112589",
+      "start": "2026-12-07",
+      "deadline": "2027-01-05",
+      "eligibility": "일반인, 대학생, 청소년, 기타 / 만 14세 이상 개인 또는 팀",
+      "region": "전국·지역 제한 미기재",
+      "category": "AI 영상·숏폼",
+      "description": "",
+      "prize": "총 상금 5,024만 원 상당",
+      "verified": true,
+      "first_seen": "2026-12-03T16:45:27+09:00",
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112589",
+          "source": "위비티",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-12-07",
+          "deadline": "2027-01-05"
+        }
+      ],
+      "alias_ids": [],
+      "history": [
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "discovered"
+        },
+        {
+          "at": "2026-12-03T16:45:27+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "upcoming"
+          }
+        }
+      ],
+      "freshness": "confirmed",
+      "status": "upcoming",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
     },
     {
       "id": "1749a145c28d8b8a188e8858",
@@ -145,84 +775,180 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T14:16:39+09:00",
-      "last_seen": "2026-12-03T16:25:27+09:00"
+      "last_seen": "2026-12-03T16:45:27+09:00",
+      "source_urls": [
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38121",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-03T16:45:27+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-03T16:45:27+09:00",
+          "start": "2026-11-30",
+          "deadline": "2027-01-30"
+        }
+      ],
+      "alias_ids": [],
+      "history": [],
+      "freshness": "confirmed",
+      "status": "open",
+      "last_verified_at": "2026-12-03T16:45:27+09:00"
     }
   ],
-  "updated": "2026-12-03T16:25:27+09:00",
-  "last_success": "2026-12-03T16:25:27+09:00",
-  "added": 3,
+  "updated": "2026-12-03T16:45:27+09:00",
+  "last_success": "2026-12-03T16:45:27+09:00",
+  "added": 8,
+  "restored": 3,
+  "counts": {
+    "open": 18,
+    "upcoming": 1,
+    "closed": 0,
+    "cancelled": 0,
+    "closed_explicit": 0,
+    "restricted": 0,
+    "unconfirmed": 1
+  },
   "results": [
     {
       "name": "AI 라운지",
       "ok": true,
       "count": 1,
-      "error": "후보 3건; 상세 실패 0건"
+      "status": "partial",
+      "error": "목록 1페이지 · 후보 3건 · 기존 재조회 1건 · 확인 1건 · 미해석 2건 · 접근 실패/보류 0건",
+      "confirmed": 1,
+      "pages": 1,
+      "candidates": 3,
+      "known_checked": 1,
+      "requests": 5,
+      "retries": 0,
+      "structured_links": 0,
+      "rendered_pages": 0
     },
     {
       "name": "위비티",
       "ok": true,
-      "count": 2,
-      "error": "후보 3건; 상세 실패 0건"
+      "count": 4,
+      "status": "partial",
+      "error": "목록 3페이지 · 후보 6건 · 기존 재조회 2건 · 확인 4건 · 미해석 2건 · 접근 실패/보류 0건 · 수집 한도 도달",
+      "confirmed": 4,
+      "pages": 3,
+      "candidates": 6,
+      "known_checked": 2,
+      "requests": 10,
+      "retries": 0,
+      "structured_links": 0,
+      "rendered_pages": 0
     },
     {
       "name": "지콘테스트",
       "ok": true,
-      "count": 4,
-      "error": "후보 5건; 상세 실패 0건"
+      "count": 14,
+      "status": "partial",
+      "error": "목록 1페이지 · 후보 18건 · 기존 재조회 8건 · 확인 15건 · 미해석 3건 · 접근 실패/보류 0건",
+      "confirmed": 15,
+      "pages": 1,
+      "candidates": 18,
+      "known_checked": 8,
+      "requests": 20,
+      "retries": 0,
+      "structured_links": 0,
+      "rendered_pages": 0
     },
     {
       "name": "486 STUDIO",
       "ok": true,
       "count": 0,
-      "error": "후보 18건; 상세 실패 0건"
+      "status": "partial",
+      "error": "목록 1페이지 · 후보 18건 · 기존 재조회 0건 · 확인 0건 · 미해석 18건 · 접근 실패/보류 0건",
+      "confirmed": 0,
+      "pages": 1,
+      "candidates": 18,
+      "known_checked": 0,
+      "requests": 20,
+      "retries": 0,
+      "structured_links": 0,
+      "rendered_pages": 0
     },
     {
       "name": "콘테스트코리아",
       "ok": true,
-      "count": 1,
-      "error": "후보 1건; 상세 실패 0건"
+      "count": 2,
+      "status": "partial",
+      "error": "목록 3페이지 · 후보 3건 · 기존 재조회 1건 · 확인 2건 · 미해석 1건 · 접근 실패/보류 0건 · 수집 한도 도달",
+      "confirmed": 2,
+      "pages": 3,
+      "candidates": 3,
+      "known_checked": 1,
+      "requests": 7,
+      "retries": 0,
+      "structured_links": 0,
+      "rendered_pages": 0
     },
     {
       "name": "올콘",
       "ok": false,
       "count": 0,
-      "error": "robots.txt check failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>"
+      "status": "failed",
+      "error": "목록 1페이지 · 후보 1건 · 기존 재조회 1건 · 확인 0건 · 미해석 0건 · 접근 실패/보류 1건 · listing: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+      "confirmed": 0,
+      "pages": 1,
+      "candidates": 1,
+      "known_checked": 1,
+      "requests": 2,
+      "retries": 0,
+      "structured_links": 0,
+      "rendered_pages": 0
     },
     {
       "name": "씽굿",
-      "ok": true,
+      "ok": false,
       "count": 0,
-      "error": "상세 링크 미확인 (동적 페이지 또는 공고 없음)"
+      "status": "layout_unknown",
+      "error": "목록 1페이지 · 후보 0건 · 기존 재조회 0건 · 확인 0건 · 미해석 0건 · 접근 실패/보류 0건 · 상세 링크 구조 미확인",
+      "confirmed": 0,
+      "pages": 1,
+      "candidates": 0,
+      "known_checked": 0,
+      "requests": 2,
+      "retries": 0,
+      "structured_links": 12,
+      "rendered_pages": 0
     }
   ],
   "sources": [
     {
       "name": "AI 라운지",
-      "url": "https://www.ai-lounge.co.kr/support/c/contest"
+      "url": "https://www.ai-lounge.co.kr/support/c/contest",
+      "kind": "html"
     },
     {
       "name": "위비티",
-      "url": "https://www.wevity.com/?c=find"
+      "url": "https://www.wevity.com/?c=find",
+      "kind": "html"
     },
     {
       "name": "지콘테스트",
-      "url": "https://gcontest.co.kr/front/index"
+      "url": "https://gcontest.co.kr/front/index",
+      "kind": "html"
     },
     {
       "name": "486 STUDIO",
-      "url": "https://contest.486studio.com/?q=&sort=deadline&status=open&type="
+      "url": "https://contest.486studio.com/?q=&sort=deadline&status=open&type=",
+      "kind": "html"
     },
     {
       "name": "콘테스트코리아",
-      "url": "https://www.contestkorea.com/sub/list.php?int_gbn=1"
+      "url": "https://www.contestkorea.com/sub/list.php?int_gbn=1",
+      "kind": "html"
     },
     {
       "name": "올콘",
-      "url": "https://www.all-con.co.kr/"
+      "url": "https://www.all-con.co.kr/",
+      "kind": "html"
     },
     {
       "name": "씽굿",
-      "url": "https://www.thinkcontest.com/thinkgood/index.do"
+      "url": "https://www.thinkcontest.com/thinkgood/index.do",
+      "kind": "html"
     }
   ]
 }
