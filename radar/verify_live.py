@@ -4,7 +4,7 @@ from urllib.request import Request,urlopen
 from urllib.parse import urljoin,urlsplit,urlencode
 from pathlib import Path
 
-FILES={'index.html':'INDEX_SHA','assets/radar.js':'JS_SHA','assets/radar.css':'CSS_SHA','data.json':'DATA_SHA','assets/career.js':'CAREER_SHA','assets/career-reviewed.js':'REVIEWED_SHA','assets/projects.js':'PROJECTS_SHA'}
+FILES={'index.html':'INDEX_SHA','assets/radar.js':'JS_SHA','assets/radar.css':'CSS_SHA','data.json':'DATA_SHA','assets/career.js':'CAREER_SHA','assets/career-reviewed.js':'REVIEWED_SHA','assets/projects.js':'PROJECTS_SHA','assets/portfolio.js':'PORTFOLIO_SHA'}
 
 def fingerprint(root='site'):
     return {env:hashlib.sha256((Path(root)/path).read_bytes()).hexdigest() for path,env in FILES.items()}
