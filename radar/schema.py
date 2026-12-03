@@ -48,6 +48,10 @@ def validate_dataset(data):
             for k in ('eligibility_evidence','online_evidence','deadline_original','ai_evidence','application_evidence'):
                 if not isinstance(item.get(k),str) or not item[k].strip():raise ValueError('missing global evidence '+k)
             http_url(item.get('rules_url'),'rules_url')
+            if item.get('verification_method')=='manual':
+                checked=date(item.get('reviewed_at'),'reviewed_at')
+                expires=dt.datetime.fromisoformat(item['review_expires_at'])
+                if expires.utcoffset()!=dt.timedelta(hours=9) or not 0<(expires.date()-checked).days<=3:raise ValueError('invalid manual review validity')
             b=dt.datetime.fromisoformat(item['deadline_at'])
             a=dt.datetime.fromisoformat(item['start_at']) if item.get('start_at') else None
             if not a and item.get('start_precision')!='date':raise ValueError('missing global start precision')
