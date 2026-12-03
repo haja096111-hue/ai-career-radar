@@ -32,7 +32,8 @@ jobs:
           node --check site/assets/career.js
           node --check site/assets/career-reviewed.js
           node --check site/assets/projects.js
-          node --test tests/career.test.cjs tests/projects.test.cjs
+          node --check site/assets/portfolio.js
+          node --test tests/career.test.cjs tests/projects.test.cjs tests/portfolio.test.cjs
       - name: Audit current production catalog
         run: |
           git fetch origin main
