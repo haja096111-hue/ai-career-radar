@@ -1,0 +1,19 @@
+{
+  "items": [],
+  "updated": null,
+  "last_success": null,
+  "added": 0,
+  "results": [],
+  "sources": [
+    {
+      "name": "DACON",
+      "category": "공모전",
+      "url": "https://dacon.io/competitions"
+    },
+    {
+      "name": "AICE",
+      "category": "자격증",
+      "url": "https://aice.study/certi/examSchedule"
+    }
+  ]
+}
