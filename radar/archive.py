@@ -124,7 +124,7 @@ def reconcile(previous,recovery,found,observations,t,today):
             base['last_seen']=t
         elif k not in seen:
             base['freshness']='unconfirmed'
-        elif k in conflicts:
+        elif any(s.get('state')=='confirmed' and s.get('last_checked')==t and s.get('deadline') and (s['deadline']!=base['deadline'] or s.get('start')!=base['start']) for s in sm.values()):
             base['freshness']='conflict'
         elif k not in primary_seen:
             base['freshness']='unconfirmed'
