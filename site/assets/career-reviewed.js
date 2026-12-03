@@ -50,7 +50,7 @@
     ],
     "org": "국토안전관리원",
     "kind": "공공기관",
-    "identityUrl": "https://alio.go.kr/item/itemOrganList.do?apbaId=C0221&reportFormRootNo=B1040",
+    "identityUrl": "https://job.alio.go.kr/orginfo.do?apba_type_opt=A2004&pageNo=1",
     "url": "https://bigtori.kalis.or.kr/contest/ai-idea-contest",
     "note": "기관 공식 모집 페이지의 공모 제목 확인. 구현 및 심사 세부조건 미확인.",
     "technical": "혁신 아이디어 공모 — 구현 필수 여부 미확인",
@@ -69,13 +69,14 @@
       "https://gcontest.co.kr/front/m/comp/view/38574"
     ],
     "url": "https://challenge.aladdinx.app/",
-    "note": "공식 대회 페이지에서 신청 계정으로 앱 제작 안내 확인. 주최기관 별도 공시 확인은 보류.",
-    "technical": "AladdinX 계정으로 앱 제작",
+    "note": "공식 페이지에서 자연어 앱 제작 및 단계별 평가 안내 확인. 전문 코딩 필수 아님.",
+    "technical": "자연어 설명 기반 AladdinX 앱 제작 — 코딩 경험 불필요",
     "deliverable": "앱 제작",
     "work": "AI 활용 창업 앱 제작",
     "duplicate": "동일 대회명과 접수기간의 중복 후보; 기존 ID는 보존",
     "reviewed": "2026-12-03",
-    "expires": "2026-12-17"
+    "expires": "2026-12-17",
+    "judging": "AI 및 심사위원 평가; 선발 후 투자 피칭"
   },
   {
     "ids": [
@@ -110,11 +111,14 @@
     "kind": "독립 연구기관",
     "identityUrl": "https://apartresearch.com/",
     "url": "https://apartresearch.com/sprints/agent-attribution-2026",
-    "note": "공식 행사 페이지에서 연구 보고서 PDF 제출 확인. 기술 구현 범위 및 외부 공개 조건은 원문 재확인.",
+    "note": "공식 행사 페이지에서 연구 결과물, 구현 과제, 심사 및 공개 제한 확인.",
     "deliverable": "공식 양식 연구 보고서 PDF",
     "work": "AI 에이전트 관련 연구",
     "reviewed": "2026-12-03",
-    "expires": "2026-12-17"
+    "expires": "2026-12-17",
+    "technical": "AI 에이전트 식별 수집기·시뮬레이션 또는 분석 접근법 구현",
+    "judging": "공식 행사 심사 기준 및 연구 보고서 요구",
+    "publication": "infohazard 심사 완료 전 외부 공개 제한"
   },
   {
     "ids": [
@@ -132,7 +136,9 @@
     "secondary": "https://daker.ai/community/hecto-hai-finals-on-site-training-jan-8",
     "caution": "본선 진출 시 현장 교육 참가 조건 확인 필요",
     "reviewed": "2026-12-03",
-    "expires": "2026-12-17"
+    "expires": "2026-12-17",
+    "scale": "본선 20팀 선발 안내",
+    "scaleUrl": "https://daker.ai/community/hecto-hai-finals-on-site-training-jan-8"
   },
   {
     "ids": [
@@ -149,5 +155,24 @@
     "work": "공공 금융·벤처투자 홍보 콘텐츠",
     "reviewed": "2026-12-03",
     "expires": "2026-12-17"
+  },
+  {
+    "ids": [
+      "manual-cognizant-agenticweb-2026"
+    ],
+    "titlePattern": "Open Agentic Web Challenge",
+    "urls": [
+      "https://cognizant-agenticweb.devpost.com/"
+    ],
+    "org": "Cognizant",
+    "kind": "글로벌 IT 서비스 기업",
+    "identityUrl": "https://news.cognizant.com/2026-11-12-The-Open-Agentic-Web-Challenge-building-an-agent-economy-that-works-for-everyone",
+    "url": "https://cognizant-agenticweb.devpost.com/rules",
+    "note": "공식 기업 보도자료와 행사 규정의 웹 에이전트 제작 요구 대조. 기술 협력 기관이 공동 주최·수상 인증기관이라는 의미는 아님. 자동 재확인 실패 상태 유지.",
+    "technical": "웹 표준 기반 동작하는 AI 에이전트 웹사이트 개발",
+    "deliverable": "명세에 부합하는 동작 웹사이트 구현",
+    "work": "AI 에이전트 상호운용성 및 웹 서비스 개발",
+    "reviewed": "2026-12-03",
+    "expires": "2026-12-06"
   }
 ];if(typeof module!=='undefined'&&module.exports)module.exports=entries;else root.RadarCareerReviewed=entries;})(typeof globalThis!=='undefined'?globalThis:this);
