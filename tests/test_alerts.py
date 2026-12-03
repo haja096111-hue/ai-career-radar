@@ -38,4 +38,12 @@ class AlertTests(unittest.TestCase):
         old,new=self.pair();new['items'][0]['deadline']='2026-12-21';a=build(old,new)
         late=copy.deepcopy(new);late['updated']='2027-01-05T09:00:00+09:00'
         self.assertEqual(build(new,late,a)['events'],[])
+class WatchdogTests(unittest.TestCase):
+    def test_current_and_stale(self):
+        from radar.watchdog import assess
+        d=sample();f={'updated':d['updated'],'health':{'configured':1,'accessible':1}}
+        self.assertEqual(assess(d,f,dt.datetime.fromisoformat('2026-12-03T13:00:00+09:00')),[])
+        self.assertTrue(assess(d,f,dt.datetime.fromisoformat('2026-12-06T13:00:00+09:00')))
+        f['health']['accessible']=0
+        self.assertIn('all sources inaccessible',assess(d,f,dt.datetime.fromisoformat('2026-12-03T13:00:00+09:00')))
 if __name__=='__main__':unittest.main()
