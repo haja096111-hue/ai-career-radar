@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": "manual-cognizant-agenticweb-2026",
+      "title": "Open Agentic Web Challenge",
+      "source": "Devpost AI",
+      "url": "https://cognizant-agenticweb.devpost.com/",
+      "start": "2026-11-12",
+      "deadline": "2027-01-12",
+      "start_at": "2026-11-12T13:00:00+09:00",
+      "deadline_at": "2027-01-12T01:00:00+09:00",
+      "deadline_original": "January 11, 2027 8:00 am Pacific Time",
+      "category": "해커톤",
+      "eligibility": "거주국 성년 개인 참가 가능. 한국은 명시적 제외 국가 목록에 없음. 법률·제재·이해충돌 조건 적용.",
+      "region": "해외·온라인",
+      "verified": true,
+      "description": "Cognizant 주최. 공개 에이전트 웹사이트, 동작 시연 영상 및 설명 제출. 영어 제출 또는 영어 번역 필요.",
+      "prize": "USD $10,000 현금 상금",
+      "scope": "global",
+      "online": true,
+      "korean_eligibility": "supported_by_rules",
+      "eligibility_evidence": "공식 규정 3항: 거주국 성년 개인 및 팀 허용. 제재 국가 등 예외 목록에 대한민국은 명시되지 않음.",
+      "online_evidence": "공식 모집 페이지: Online | Public, 온라인 제출 링크 및 시연 영상 요구.",
+      "ai_evidence": "AI 에이전트 네트워크를 구현하는 웹사이트 개발.",
+      "application_evidence": "공식 규정 1항: 2026-11-11 20:00 PT부터 2027-01-11 08:00 PT까지.",
+      "rules_url": "https://cognizant-agenticweb.devpost.com/rules",
+      "verification_method": "manual",
+      "reviewed_at": "2026-12-03",
+      "review_expires_at": "2026-12-06T00:00:00+09:00",
+      "first_seen": "2026-12-03T00:00:00+09:00",
+      "last_seen": "2026-12-03T00:00:00+09:00",
+      "freshness": "unconfirmed"
+    }
+  ]
+}
