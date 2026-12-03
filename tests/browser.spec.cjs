@@ -81,3 +81,20 @@ test('archive shows stale and cancelled records, preserves aliases and separates
  await nav(page,'saved').click();await expect(page.locator('#savedcards')).toContainText('보존할 활동 기록');
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('radar-my-v2'))['test-one'].note)).toBe('보존할 활동 기록');
 });
+
+test('global filters, KST instant, rules evidence and review queue',async({page})=>{
+ const global={...items[0],id:'global-one',title:'Global AI Hackathon',scope:'global',region:'해외·온라인',online:true,freshness:'confirmed',start_at:'2026-12-01T10:00:00+09:00',deadline_at:'2026-12-03T13:00:00+09:00',deadline:'2026-12-03',deadline_original:'December 2, 2026 8:00 pm Pacific Time',rules_url:'https://example.org/rules',eligibility_evidence:'Individuals worldwide',online_evidence:'Online',eligibility:'개인 참가 및 글로벌 허용 범위 확인'};
+ const stale={...global,id:'global-stale',title:'Stale Global AI',freshness:'unconfirmed'};
+ const ended={...global,id:'global-ended',title:'Ended Global AI',deadline_at:'2026-12-03T11:00:00+09:00'};
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,items:[items[0],global,stale,ended],global_reviews:[{title:'Pending AI',url:'https://example.org/pending',source:'Fixture',reason:'시간대 미확인',status:'review'}]}}));
+ await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(2);
+ await page.locator('#region').selectOption('global');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await expect(page.locator('#cards')).toContainText('Global AI Hackathon');
+ await page.locator('#cards .card').getByRole('button',{name:'상세 보기',exact:true}).click();
+ await expect(page.locator('#detailbody')).toContainText('2026-12-03 13:00:00 KST');
+ await expect(page.locator('#detailbody')).toContainText('Individuals worldwide');
+ await expect(page.locator('#detailbody').getByRole('link',{name:'원문 규정 ↗'})).toHaveAttribute('href','https://example.org/rules');
+ await page.locator('#close').click();
+ await nav(page,'sources').click();await expect(page.locator('#globalreviews')).toContainText('Pending AI');await expect(page.locator('#globalreviews')).toContainText('시간대 미확인');
+});
