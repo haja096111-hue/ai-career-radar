@@ -2,7 +2,7 @@
 from copy import deepcopy
 from .identity import canonical_url, same_event, distinct_id
 
-TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified')
+TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence')
 TERMINAL={'cancelled','closed_explicit','restricted'}
 def status_at(row,today):
     if row.get('status') in TERMINAL:return row['status']
