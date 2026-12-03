@@ -57,7 +57,7 @@ const axes=[['authority','주최기관 공신력 근거',15],['technical','기�
 function reviewFor(x,asOf){
  return reviews.find(r=>r.ids.includes(x.id)&&r.urls.includes(x.url)&&String(x.title).includes(r.titlePattern)&&r.reviewed<=asOf&&asOf<r.expires)||null;
 }
-function evaluate(x,asOf=new Date().toISOString().slice(0,10)){
+function evaluate(x,asOf=new Date(Date.now()+9*3600000).toISOString().slice(0,10)){
  const base=assess(x),r=reviewFor(x,asOf),d=x.notice_details||{},dimensions=[],flags=[...base.flags];
  const field=k=>usable(d[k])?d[k]:null;
  const ev=(text,url=r?.url)=>typeof text==='string'&&text.trim()&&/^https?:\/\//i.test(url||'')?{text,url}:null;
@@ -71,7 +71,7 @@ function evaluate(x,asOf=new Date().toISOString().slice(0,10)){
  else add('authority',null,'실제 주최기관 미확인',org);
  const tech=r?.technical?ev(r.technical):field('submission');
  const t=tech?.text||'';
- if(/(?:아이디어 공모|기획서|proposal)/i.test(t)&&!/구현|MVP|prototype|working demo|source code|개발/i.test(t))add('technical',5,'아이디어·기획 단계의 요구 수준',tech);
+ if(/구현 필수 여부 미확인/.test(t)||(/(?:아이디어 공모|기획서|proposal)/i.test(t)&&!/구현|MVP|prototype|working demo|source code|개발/i.test(t)))add('technical',5,'아이디어·기획 단계의 요구 수준',tech);
  else if(/(?:본선 진출|본선.*MVP)/i.test(t))add('technical',10,'예선 기획 및 본선 조건부 구현; 모든 참가자의 구현이 아님',tech);
  else if(/(?:에이전트 개발|AI 에이전트|모델 학습|알고리즘 구현|벤치마크 구현|평가·벤치마크|model training|benchmark implementation)/i.test(t))add('technical',25,'AI 시스템 또는 평가 구현 요구; 실제 소요시간·난도는 미확인',tech);
  else if(/(?:프로토타입|앱 제작|MVP|source code|working demo|웹서비스 구현|prototype|프로그램 개발)/i.test(t))add('technical',18,'동작하는 구현물 요구',tech);
