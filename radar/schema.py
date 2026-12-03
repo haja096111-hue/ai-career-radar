@@ -43,6 +43,18 @@ def validate_dataset(data):
         if date(item['start'],'start')>date(item['deadline'],'deadline'):
             raise ValueError('start after deadline')
         http_url(item['url'],'item.url')
+        if item.get('scope')=='global':
+            if item.get('online') is not True or item.get('korean_eligibility')!='supported_by_rules':raise ValueError('global eligibility not validated')
+            for k in ('eligibility_evidence','online_evidence','deadline_original','ai_evidence','application_evidence'):
+                if not isinstance(item.get(k),str) or not item[k].strip():raise ValueError('missing global evidence '+k)
+            http_url(item.get('rules_url'),'rules_url')
+            a,b=(dt.datetime.fromisoformat(item[k]) for k in ('start_at','deadline_at'))
+            if a.utcoffset()!=dt.timedelta(hours=9) or b.utcoffset()!=dt.timedelta(hours=9) or a>=b or a.date().isoformat()!=item['start'] or b.date().isoformat()!=item['deadline']:
+                raise ValueError('global timestamps must be consistent KST instants')
+    for row in data.get('global_reviews',[]):
+        if row.get('status')!='review' or not all(isinstance(row.get(k),str) and row[k].strip() for k in ('title','source','reason')):
+            raise ValueError('invalid global review candidate')
+        http_url(row.get('url'),'review.url')
     if data.get('schema_version') not in (None,1,2):raise ValueError('unsupported schema version')
     if data.get('schema_version')==2:
         aliases=set()
