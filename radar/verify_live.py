@@ -4,7 +4,7 @@ from urllib.request import Request,urlopen
 from urllib.parse import urljoin,urlsplit,urlencode
 from pathlib import Path
 
-FILES={'index.html':'INDEX_SHA','assets/radar.js':'JS_SHA','assets/radar.css':'CSS_SHA','data.json':'DATA_SHA'}
+FILES={'index.html':'INDEX_SHA','assets/radar.js':'JS_SHA','assets/radar.css':'CSS_SHA','data.json':'DATA_SHA','assets/career.js':'CAREER_SHA','assets/career-reviewed.js':'REVIEWED_SHA'}
 
 def fingerprint(root='site'):
     return {env:hashlib.sha256((Path(root)/path).read_bytes()).hexdigest() for path,env in FILES.items()}
@@ -31,7 +31,7 @@ def verify(base,expected,run_id,attempts=8,delay=8,fetch=None):
                 else:print('Public artifact OK:',path,flush=True)
             except Exception as exc:failures.append(path+': '+str(exc)[:160])
         if not failures:
-            print('Public deployment verification PASS: all 4 artifacts match the build',flush=True)
+            print(f'Public deployment verification PASS: all {len(FILES)} artifacts match the build',flush=True)
             return
         print('Attempt',attempt+1,':','; '.join(failures),flush=True)
         if attempt+1<attempts:time.sleep(delay)

@@ -23,11 +23,21 @@ jobs:
       js_sha: ${{ steps.fingerprint.outputs.js_sha }}
       css_sha: ${{ steps.fingerprint.outputs.css_sha }}
       data_sha: ${{ steps.fingerprint.outputs.data_sha }}
+      career_sha: ${{ steps.fingerprint.outputs.career_sha }}
+      reviewed_sha: ${{ steps.fingerprint.outputs.reviewed_sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Career evaluation tests and pre-collection audit
+        run: |
+          node --test tests/career.test.cjs
+          cp site/data.json /tmp/radar-before.json
+          node tests/career-audit.cjs /tmp/radar-before.json
       - name: Verify collector and existing data
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Install optional public renderer
@@ -37,6 +47,8 @@ jobs:
       - run: python collect.py
       - name: Verify freshly collected data
         run: python -c "import json; from radar.schema import validate_dataset; validate_dataset(json.load(open('site/data.json', encoding='utf-8')))"
+      - name: Audit every collected record and historical ID
+        run: node tests/career-audit.cjs site/data.json /tmp/radar-before.json
       - name: Save collected data
         run: |
           git config user.name 'github-actions[bot]'
@@ -80,4 +92,6 @@ jobs:
           JS_SHA: ${{ needs.collect.outputs.js_sha }}
           CSS_SHA: ${{ needs.collect.outputs.css_sha }}
           DATA_SHA: ${{ needs.collect.outputs.data_sha }}
+          CAREER_SHA: ${{ needs.collect.outputs.career_sha }}
+          REVIEWED_SHA: ${{ needs.collect.outputs.reviewed_sha }}
         run: python3 -m radar.verify_live
