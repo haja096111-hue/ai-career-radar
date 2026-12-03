@@ -16,8 +16,8 @@ concurrency:
 jobs:
   collect:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     outputs:
       index_sha: ${{ steps.fingerprint.outputs.index_sha }}
       js_sha: ${{ steps.fingerprint.outputs.js_sha }}
@@ -30,6 +30,10 @@ jobs:
           python-version: '3.12'
       - name: Verify collector and existing data
         run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Install optional public renderer
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium
       - run: python collect.py
       - name: Verify freshly collected data
         run: python -c "import json; from radar.schema import validate_dataset; validate_dataset(json.load(open('site/data.json', encoding='utf-8')))"
