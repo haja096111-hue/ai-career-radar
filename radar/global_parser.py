@@ -80,6 +80,9 @@ def eligibility(rules,overview):
     # Reject positive geographical whitelists unless Korea is explicitly included.
     if re.search(r'\b(?:only open to|open only to|residents? of only|must reside in|legal residents? of the United States|residents? of (?:India|Canada|the United Kingdom|Australia))\b',scope,re.I):
         if not re.search(r'\b(?:south korea|republic of korea)\b',scope,re.I):return None,'국가 제한 또는 허용국 확인 필요'
+    # Restrict admission when a country whitelist or special class is stated.
+    if re.search(r'\b(?:citizens?|residents?|nationals?) of (?:the )?(?:United States|USA|UK|India|Canada|Australia|European Union)\b',scope,re.I) and not re.search(r'\b(?:not open to|not eligible|excluding|except)\b',scope,re.I):return None,'국가 제한 재확인 필요'
+    if re.search(r'\b(?:must be|only open to|restricted to)\s+(?:a\s+)?(?:professional|researcher|founder|startup|developer employed|registered company|organization|institution)\b',scope,re.I):return None,'특정 직무 또는 소속 제한'
     person=re.search(r'\b(?:individuals? who (?:are|have|meet)|individual participants?|natural persons?|individuals? (?:or|and) teams?|participate (?:as an individual|individually|solo)|solo (?:participants|builders)|individual or team)\b',scope,re.I)
     global_m=re.search(r'\b(?:worldwide|all countries(?:/territories)?|any country|around the world|globally|all nationalities|south korea|republic of korea)\b',scope,re.I)
     # Devpost standard rules give individuals legal-age eligibility and a prohibited-country
@@ -96,6 +99,7 @@ def inspect_global(page,rules,title,source,url,today):
     overview=clean(' '.join(page.lines()));rules_text=clean(' '.join(rules.lines()))
     if not title or not EVENT.search(title+' '+overview[:2000]) or not AI.search(title+' '+overview[:10000]):return None,'AI 대회 근거 부족'
     if re.search(r'\b(?:hackathon (?:has )?ended|submissions (?:are )?closed|registration (?:is )?closed|event (?:has been )?cancelled)\b',overview[:1800],re.I):return None,'종료·취소 표시'
+    if re.search(r'\b(?:in[- ]person|on[- ]site|physical) (?:finals?|presentation|attendance|participation).{0,50}\b(?:required|mandatory|must)\b|\bmust (?:attend|travel|present) (?:in person|on site)\b',overview+' '+rules_text,re.I):return None,'소속·학생·팀 또는 현장 참가 제한'
     if not WORK.search(overview+' '+rules_text):return None,'제출물 근거 부족'
     online=re.search(r'\b(?:fully online|online\s*\|\s*public|online (?:event|hackathon|challenge|competition)|virtual (?:event|hackathon|challenge|competition)|100%\s*online|remote participation)\b',overview,re.I)
     if not online and any(clean(l).lower()=='online' for l in page.lines()):online=re.search(r'\bonline\b',overview,re.I)
