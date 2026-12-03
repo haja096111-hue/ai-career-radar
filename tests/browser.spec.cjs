@@ -57,10 +57,27 @@ test('backup download and restore, calendar and CSV exports',async({page})=>{
 });
 test('real snapshot loads and all menus work without uncaught errors',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');await expect(page.locator('#updated')).not.toContainText('확인 중');
- for(const tab of ['discover','calendar','saved','recommend','compare','report','sources']){await nav(page,tab).click();await expect(page.locator('#'+tab)).toBeVisible();}
+ for(const tab of ['discover','calendar','saved','recommend','compare','report','archive','sources']){await nav(page,tab).click();await expect(page.locator('#'+tab)).toBeVisible();}
  expect(errors).toEqual([]);
  const w=await page.evaluate(()=>({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));expect(w.scroll).toBeLessThanOrEqual(w.client+2);
 });
 test('bad dataset gives explicit error instead of crash',async({page})=>{
  await page.route('**/data.json',r=>r.fulfill({json:{items:null}}));await page.goto('/');await expect(page.locator('#updated')).toContainText('공고 데이터 형식 오류');
+});
+
+test('archive shows stale and cancelled records, preserves aliases and separates active list',async({page})=>{
+ const historical={...items[0],status:'open',freshness:'unconfirmed',alias_ids:['old-alias'],source_urls:[{source:'검증용 테스트 기관',url:items[0].url,state:'missing',last_checked:'2026-12-03T10:00:00+09:00'}],history:[{type:'recovered',at:'2026-12-03T09:00:00+09:00',changes:{origin:'backup'}}]};
+ const cancelled={...items[1],status:'cancelled',freshness:'confirmed',alias_ids:[],history:[],source_urls:[]};
+ const ended={...items[2],status:'closed',freshness:'unconfirmed',alias_ids:[],history:[],source_urls:[]};
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.addInitScript(({item})=>{localStorage.setItem('radar-my-v2',JSON.stringify({'old-alias':{item:{...item,id:'old-alias'},status:'준비 중',note:'보존할 활동 기록'}}))},{item:historical});
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,schema_version:2,items:[historical,cancelled,ended]}}));
+ await page.goto('/');await expect(page.locator('#cards .card')).toHaveCount(1);
+ await expect(page.locator('#cards')).toContainText('재확인 필요');await expect(page.locator('#cards')).not.toContainText(cancelled.title);
+ await nav(page,'archive').click();await expect(page.locator('#archivecards .card')).toHaveCount(3);
+ await page.locator('#archivestatus').selectOption('cancelled');await expect(page.locator('#archivecards .card')).toHaveCount(1);await expect(page.locator('#archivecards')).toContainText('취소·중단');
+ await page.locator('#archivestatus').selectOption('unconfirmed');await expect(page.locator('#archivecards .card')).toHaveCount(1);
+ await page.locator('#archivecards .card').getByRole('button',{name:'상세 보기',exact:true}).click();await expect(page.locator('#detailbody')).toContainText('백업 복구');await expect(page.locator('#detailbody')).toContainText('원문 확인 상태');await page.locator('#close').click();
+ await nav(page,'saved').click();await expect(page.locator('#savedcards')).toContainText('보존할 활동 기록');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('radar-my-v2'))['test-one'].note)).toBe('보존할 활동 기록');
 });
