@@ -31,7 +31,10 @@ with tempfile.TemporaryDirectory() as td:
     print('Global live hits:',[(r['name'],r['count']) for r in global_hits])
     print('Global review candidates:',len(new.get('global_reviews',[])))
     if any(r['name'] in global_names for r in new['results']):
-        assert global_hits or new.get('global_reviews'), 'no international discovery evidence'
+        manual_verified=[x for x in new['items'] if x.get('scope')=='global' and x.get('verification_method')=='manual' and x.get('review_expires_at','')>new['updated'] and x['status']=='open']
+        print('Official rules separately reviewed:',[(x['title'],x['reviewed_at']) for x in manual_verified])
+        assert global_hits or manual_verified, 'no verified international opportunity (review queue alone is insufficient)'
     print(f'Live integration PASS: {len(expected)} historical IDs preserved; {len(new["items"])} unique records; {new["restored"]} restored')
     for r in new['results']:print(r['name'],r['status'],r['count'],r['error'])
+    for x in new.get('global_reviews',[]):print('International review:',x['source'],x['title'],x['reason'])
     (ROOT/'live-check.json').write_text(json.dumps(new,ensure_ascii=False,indent=2),encoding='utf-8')
