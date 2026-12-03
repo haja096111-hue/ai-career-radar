@@ -17,6 +17,10 @@ class Source:
     max_details:int=30
     known_limit:int=24
     render_js:bool=False
+    broad:bool=False
+    discovery_urls:tuple=()
+    seed_links:tuple=()
+    group:str='전문 플랫폼'
     def __iter__(self):return iter((self.name,self.url,self.pattern))
 
 def descriptor(spec):

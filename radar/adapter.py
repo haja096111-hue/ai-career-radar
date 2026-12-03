@@ -7,6 +7,7 @@ from .network import Client, origin, failure, PolicyError
 from .source_types import descriptor, list_links, html_page
 from .parser import inspect_detail
 from .render import render_html
+from .domestic_parser import candidate,inspect_domestic
 
 def safe_link(base,href,spec,detail=False):
     if not href:return None
@@ -21,7 +22,8 @@ def safe_link(base,href,spec,detail=False):
 def clean_title(title):
     return re.sub(r'^(?:D-\d+|접수중|마감임박|예정)\s*','',title).strip()[:220]
 
-def relevant(title):
+def relevant(title,spec=None):
+    if spec and spec.broad:return candidate(title,True)
     return bool(AI.search(title) and EVENT.search(title) and not BAD_TITLE.search(title))
 
 def structured_links(values):
@@ -70,6 +72,25 @@ def collect(spec,today,known=(),client_factory=Client):
     for key,(url,title) in list(prior.items())[:spec.known_limit]:
         candidates[key]=(url,title,True)
         known_count+=1
+    # Curated discovery pages may link to the target host; each origin uses its own robots-aware client.
+    for url,title in spec.seed_links:
+        full=safe_link(spec.url,url,spec,True)
+        if full:candidates.setdefault(canonical_url(full),(full,title,False))
+    external_count=0
+    for discovery in spec.discovery_urls:
+        try:
+            dc=client_factory(discovery)
+            raw,enc,actual=dc.get(discovery)
+            page=html_page(raw,enc)
+            for href,title in page.links+list(structured_links(page.structured)):
+                full=safe_link(actual,href,spec,True)
+                if not full:continue
+                title=clean_title(str(title))
+                if relevant(title,spec):
+                    candidates.setdefault(canonical_url(full),(full,title,False))
+                    external_count+=1
+        except Exception as exc:
+            errors.append('operator discovery: '+str(exc)[:140])
     try:
         while queue and len(visited)<spec.max_pages:
             url=queue.pop(0)
@@ -84,7 +105,7 @@ def collect(spec,today,known=(),client_factory=Client):
                     structured=list(structured_links(getattr(page,'structured',[])))
                     structured_count+=len(structured)
                     links=links+structured
-                    if spec.render_js and not any(safe_link(actual,href,spec,True) for href,_ in links):
+                    if spec.render_js and not external_count and not any(safe_link(actual,href,spec,True) for href,_ in links):
                         raw,enc,actual=render_html(actual,client)
                         links,next_links,page=list_links(raw,enc,spec,actual)
                         rendered+=1
@@ -93,7 +114,7 @@ def collect(spec,today,known=(),client_factory=Client):
                     if not full:continue
                     recognized+=1
                     title=clean_title(str(title))
-                    if relevant(title):
+                    if relevant(title,spec):
                         key=canonical_url(full)
                         candidates.setdefault(key,(full,title,False))
                 if page:
@@ -108,12 +129,13 @@ def collect(spec,today,known=(),client_factory=Client):
                 raw,enc,actual=client.get(url)
                 page=html_page(raw,enc)
                 # Keep the old title for status matching; use a related detail heading for normal parsing.
-                heads=[h.strip() for h in page.head if relevant(h) and (normalize_title(title) in normalize_title(h) or normalize_title(h) in normalize_title(title))]
+                heads=[h.strip() for h in page.head if relevant(h,spec) and (normalize_title(title) in normalize_title(h) or normalize_title(h) in normalize_title(title))]
                 parse_title=min(heads,key=len)[:220] if heads else title
-                row,obs=inspect_detail(page,parse_title,name,url,today)
+                inspector=inspect_domestic if spec.broad else inspect_detail
+                row,obs=inspector(page,parse_title,name,url,today)
                 if spec.render_js and obs['state']=='unparsed':
                     raw,enc,actual=render_html(actual,client)
-                    row,obs=inspect_detail(html_page(raw,enc),parse_title,name,url,today)
+                    row,obs=inspector(html_page(raw,enc),parse_title,name,url,today)
                     rendered+=1
                 observations[key]=obs
                 if row:rows.append(row)
@@ -127,7 +149,7 @@ def collect(spec,today,known=(),client_factory=Client):
         confirmed=sum(o['state'] in ('confirmed','cancelled','closed_explicit','restricted') for o in observations.values())
         if not listed and not confirmed:state='failed'
         elif bad or list_errors or unparsed or limited:state='partial'
-        elif not recognized and spec.kind=='html':state='layout_unknown'
+        elif not recognized and not candidates and spec.kind=='html':state='layout_unknown'
         elif not candidates:state='no_matching'
         else:state='ok'
         ok=state in ('ok','no_matching','partial') and (listed or confirmed>0)
@@ -135,6 +157,6 @@ def collect(spec,today,known=(),client_factory=Client):
         if limited:summary+=' · 수집 한도 도달'
         if errors:summary+=' · '+errors[0]
         if state=='layout_unknown':summary+=' · 상세 링크 구조 미확인'
-        return dict(name=name,ok=ok,count=len(rows),status=state,error=summary,observations=observations,confirmed=confirmed,pages=len(visited),candidates=len(candidates),known_checked=known_count,requests=getattr(client,'requests',0),retries=getattr(client,'retries',0),structured_links=structured_count,rendered_pages=rendered),rows
+        return dict(name=name,ok=ok,count=len(rows),status=state,error=summary,observations=observations,confirmed=confirmed,pages=len(visited),candidates=len(candidates),known_checked=known_count,requests=getattr(client,'requests',0),retries=getattr(client,'retries',0),structured_links=structured_count,rendered_pages=rendered,operator_links=external_count,group=spec.group),rows
     except Exception as exc:
         return dict(name=name,ok=False,count=0,status='failed',error=str(exc)[:200],observations=observations),rows
