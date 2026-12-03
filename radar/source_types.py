@@ -21,6 +21,7 @@ class Source:
     discovery_urls:tuple=()
     seed_links:tuple=()
     group:str='전문 플랫폼'
+    global_kind:str=''
     def __iter__(self):return iter((self.name,self.url,self.pattern))
 
 def descriptor(spec):
