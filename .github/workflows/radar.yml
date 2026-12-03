@@ -18,6 +18,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      index_sha: ${{ steps.fingerprint.outputs.index_sha }}
+      js_sha: ${{ steps.fingerprint.outputs.js_sha }}
+      css_sha: ${{ steps.fingerprint.outputs.css_sha }}
+      data_sha: ${{ steps.fingerprint.outputs.data_sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,6 +39,11 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add site/data.json
           git diff --cached --quiet || (git commit -m 'Refresh radar data' && git push)
+      - name: Fingerprint release artifacts
+        id: fingerprint
+        env:
+          RADAR_FINGERPRINT: '1'
+        run: python -m radar.verify_live
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -41,6 +51,8 @@ jobs:
   deploy:
     needs: collect
     runs-on: ubuntu-latest
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -48,3 +60,20 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify_public:
+    needs: [collect, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public Pages artifact bytes
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          INDEX_SHA: ${{ needs.collect.outputs.index_sha }}
+          JS_SHA: ${{ needs.collect.outputs.js_sha }}
+          CSS_SHA: ${{ needs.collect.outputs.css_sha }}
+          DATA_SHA: ${{ needs.collect.outputs.data_sha }}
+        run: python3 -m radar.verify_live

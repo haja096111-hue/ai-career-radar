@@ -1,4 +1,4 @@
-name: Phase 01 Quality Gate
+name: Radar Quality Gate
 on:
   push:
     branches: ['dev/**']
@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -29,13 +32,23 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Desktop and mobile browser tests
         run: npm run test:browser
+      - name: Install optional Python renderer
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install chromium
+      - name: Real browser dynamic DOM and policy test
+        run: PYTHONPATH=. python tests/render_check.py
+      - name: Live source integration without publishing
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev/phase02-collector'
+        run: PYTHONPATH=. python tests/live_check.py
       - name: Save test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase01-browser-report
+          name: radar-quality-report
           path: |
             playwright-report/
             test-results/
+            live-check.json
           if-no-files-found: ignore
           retention-days: 7

@@ -43,6 +43,22 @@ def validate_dataset(data):
         if date(item['start'],'start')>date(item['deadline'],'deadline'):
             raise ValueError('start after deadline')
         http_url(item['url'],'item.url')
+    if data.get('schema_version') not in (None,1,2):raise ValueError('unsupported schema version')
+    if data.get('schema_version')==2:
+        aliases=set()
+        for item in data['items']:
+            if item.get('status') not in ('open','upcoming','closed','cancelled','closed_explicit','restricted'):raise ValueError('invalid lifecycle status')
+            if item.get('freshness') not in ('confirmed','unconfirmed','conflict'):raise ValueError('invalid freshness')
+            for k in ('history','source_urls','alias_ids'):
+                if not isinstance(item.get(k),list):raise ValueError('invalid '+k)
+            for a in item['alias_ids']:
+                if not isinstance(a,str) or a in ids or a in aliases:raise ValueError('conflicting alias ID')
+                aliases.add(a)
+            for src in item['source_urls']:
+                if not isinstance(src,dict) or not isinstance(src.get('source'),str):raise ValueError('invalid source observation')
+                http_url(src.get('url'),'observation.url')
+            for h in item['history']:
+                if not isinstance(h,dict) or not isinstance(h.get('type'),str) or not isinstance(h.get('at'),str):raise ValueError('invalid history event')
     for s in data['sources']:
         if not isinstance(s,dict) or not isinstance(s.get('name'),str):
             raise ValueError('invalid source')

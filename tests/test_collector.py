@@ -56,19 +56,22 @@ class PipelineTests(unittest.TestCase):
             with patch('radar.pipeline.SOURCES',[('테스트','https://example.org','x')]),patch('radar.pipeline.SEEDS',[]),patch('radar.pipeline.collect',return_value=(result,[])),patch('radar.pipeline.now',return_value=fixed):
                 main(path)
             new=json.loads(path.read_text(encoding='utf-8'))
-            self.assertEqual(new['items'],d['items'])
+            self.assertEqual(len(new['items']),1)
+            self.assertEqual(new['items'][0]['id'],d['items'][0]['id'])
+            self.assertEqual(new['items'][0]['last_seen'],d['items'][0]['last_seen'])
+            self.assertEqual(new['items'][0]['freshness'],'unconfirmed')
             self.assertEqual(new['last_success'],d['last_success'])
             self.assertFalse(new['results'][0]['ok'])
             self.assertEqual(new['added'],0)
     def test_successful_refresh(self):
         with tempfile.TemporaryDirectory() as td:
             path=Path(td)/'data.json';d=sample();atomic_write(path,d)
-            item=dict(d['items'][0],id='new',title='AI 개발 공모전')
+            item=dict(d['items'][0],id='new',title='AI 개발 공모전',url='https://example.org/new')
             result={'name':'테스트','ok':True,'count':1,'error':''}
             with patch('radar.pipeline.SOURCES',[('테스트','https://example.org','x')]),patch('radar.pipeline.SEEDS',[]),patch('radar.pipeline.collect',return_value=(result,[item])):
                 main(path)
             new=json.loads(path.read_text(encoding='utf-8'))
-            self.assertEqual(new['items'][0]['id'],'new')
+            self.assertEqual({x['id'] for x in new['items']},{'fixture','new'})
             self.assertEqual(new['added'],1)
 if __name__=='__main__':
     unittest.main()
