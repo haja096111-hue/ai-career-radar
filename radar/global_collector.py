@@ -6,7 +6,7 @@ from .source_types import html_page
 from .identity import canonical_url
 from .global_parser import inspect_global,AI,EVENT,clean
 from .apart_parser import inspect_apart
-from .details import extract_notice,extract_details
+from .details import extract_notice,extract_details,enrich_notice
 
 DEVHOST=re.compile(r'^[a-z0-9][a-z0-9-]{0,62}\.devpost\.com$')
 RESERVED={'www.devpost.com','help.devpost.com','support.devpost.com','info.devpost.com','blog.devpost.com','api.devpost.com'}
@@ -85,8 +85,7 @@ def collect_global(spec,today,known=(),client_factory=Client):
                 details=extract_notice(page,row['title'],url)
                 if rules_url!=url:
                     details.update(extract_details(rules.lines(),rules_url))
-                row['notice_details']=details
-                rows.append(row)
+                rows.append(enrich_notice(row,page,url,details))
                 observations[key]={'state':'confirmed'}
             else:
                 # Ambiguity is not cancellation. Previously confirmed records will be marked stale.
