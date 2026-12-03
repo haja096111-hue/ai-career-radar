@@ -111,7 +111,15 @@ def inspect_detail(page,title,source,url,today):
         clean=normalize_title(cancel.sub('',h))
         if (norm in normalize_title(h) or (len(clean)>=10 and clean in norm)) and cancel.search(h):
             return None,{'state':'cancelled','reason':h[:200]}
-    for line in lines:
+    # Terminal evidence must be near the matching detail title, not a related listing.
+    at=next((i for i,line in enumerate(lines) if norm and norm==normalize_title(line)),None)
+    scope=[]
+    if at is not None:
+        for line in lines[at:at+100]:
+            if re.match(r'^(?:관련|추천|인기|다른|최근 본)\s*공모전',line):break
+            scope.append(line)
+    for i,line in enumerate(scope):
+        if re.fullmatch(r'(?:접수\s*상태|공모\s*상태|대회\s*상태)\s*[:：]?',line) and i+1<len(scope):line+=' '+scope[i+1]
         m=re.fullmatch(r'(?:접수\s*상태|공모\s*상태|대회\s*상태)\s*[:：]?\s*(취소|접수\s*종료|마감|중단)',line)
         if m:
             return None,{'state':'cancelled' if m.group(1) in ('취소','중단') else 'closed_explicit','reason':line}
@@ -121,12 +129,12 @@ def inspect_detail(page,title,source,url,today):
     row=parse_detail(page,title,source,url,period[0])
     if row:
         return row,{'state':'confirmed'}
-    if re.search(r'AI\s*(?:사용|활용|생성)\s*(?:금지|불가)|생성형\s*AI.{0,35}(?:출품\s*불가|심사에서 제외)', ' '.join(lines)):
+    if re.search(r'AI\s*(?:사용|활용|생성)\s*(?:금지|불가)|생성형\s*AI.{0,35}(?:출품\s*불가|심사에서 제외)', ' '.join(scope)):
         return None,{'state':'restricted','reason':'AI use prohibited by notice'}
-    for i,line in enumerate(lines):
+    for i,line in enumerate(scope):
         m=LABEL.match(line)
         if m:
-            value=m.group(1) or (lines[i+1] if i+1<len(lines) else '')
+            value=m.group(1) or (scope[i+1] if i+1<len(scope) else '')
             if RESTRICT.search(value) or re.search(r'학교\s*소속\s*구성원|교육청.{0,60}(?:산하기관|소속)',value):
                 return None,{'state':'restricted','reason':value[:200]}
     return None,{'state':'unparsed','reason':'eligibility or submission requirements not confirmed'}
