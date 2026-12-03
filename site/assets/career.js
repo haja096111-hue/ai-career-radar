@@ -50,5 +50,58 @@ function assess(x){
  if(['cancelled','restricted','closed_explicit','closed'].includes(x.status))flags.push('현재 접수 대상 아님');
  return {version:1,score,possible:score+unknown,coverage:100-unknown,dimensions:dims,flags,freshness};
 }
-const api={assess,rubric};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RadarCareer=api;
+
+/* V2 separates evidence completeness from a weighted, conservative career suitability estimate. */
+const reviews=typeof module!=='undefined'&&module.exports?require('./career-reviewed.js'):(root.RadarCareerReviewed||[]);
+const axes=[['authority','주최기관 공신력 근거',15],['technical','기술적 요구 수준',25],['practice','기업 실무 연관성',25],['artifact','결과물·성과 증빙',20],['rights','외부 공개 조건',10],['scale','대회 규모 근거',5]];
+function reviewFor(x,asOf){
+ return reviews.find(r=>r.ids.includes(x.id)&&r.urls.includes(x.url)&&String(x.title).includes(r.titlePattern)&&r.reviewed<=asOf&&asOf<r.expires)||null;
+}
+function evaluate(x,asOf=new Date().toISOString().slice(0,10)){
+ const base=assess(x),r=reviewFor(x,asOf),d=x.notice_details||{},dimensions=[],flags=[...base.flags];
+ const field=k=>usable(d[k])?d[k]:null;
+ const ev=(text,url=r?.url)=>typeof text==='string'&&text.trim()&&/^https?:\/\//i.test(url||'')?{text,url}:null;
+ const add=(key,points,reason,evidence,state=points===null?'unknown':'supported')=>{
+  const a=axes.find(a=>a[0]===key);
+  dimensions.push({key,label:a[1],max:a[2],points:points??0,state,reason,evidence:evidence?.text||'',url:evidence?.url||''});
+ };
+ const org=field('organizer');
+ if(r?.identityUrl&&r.org) add('authority',15,'기관 식별 자료와 해당 행사 주최 근거 대조; 사회적 명성·수상 인정도를 보장하지 않음',ev(r.org+' · '+r.kind+' · '+r.note,r.identityUrl));
+ else if(org&&!/^(미정|미확인|추후|unknown|TBD)/i.test(org.text))add('authority',5,'공고상 명칭만 확인; 독립적 기관 확인 미완료',org);
+ else add('authority',null,'실제 주최기관 미확인',org);
+ const tech=r?.technical?ev(r.technical):field('submission');
+ const t=tech?.text||'';
+ if(/(?:아이디어 공모|기획서|proposal)/i.test(t)&&!/구현|MVP|prototype|working demo|source code|개발/i.test(t))add('technical',5,'아이디어·기획 단계의 요구 수준',tech);
+ else if(/(?:본선 진출|본선.*MVP)/i.test(t))add('technical',10,'예선 기획 및 본선 조건부 구현; 모든 참가자의 구현이 아님',tech);
+ else if(/(?:에이전트 개발|AI 에이전트|모델 학습|알고리즘 구현|벤치마크 구현|평가·벤치마크|model training|benchmark implementation)/i.test(t))add('technical',25,'AI 시스템 또는 평가 구현 요구; 실제 소요시간·난도는 미확인',tech);
+ else if(/(?:프로토타입|앱 제작|MVP|source code|working demo|웹서비스 구현|prototype|프로그램 개발)/i.test(t))add('technical',18,'동작하는 구현물 요구',tech);
+ else if(/(?:영상|이미지|음악|작품|video|image|1080p)/i.test(t))add('technical',10,'콘텐츠 제작 요구; 코딩·모델 개발 필수로 보지 않음',tech);
+ else if(/(?:연구 보고서|research report|보고서)/i.test(t))add('technical',12,'연구·보고서 제출 요구; 구현 여부 미확인',tech);
+ else add('technical',null,'제출 요건으로 기술 수준 판별 불가',tech);
+ const work=r?.work?ev(r.work):null;
+ if(work)add('practice',/산업현장|전력설비|AI 안전성 연구|월렛 기반/.test(work.text)?25:15,'실제 공고의 적용 분야 기반 실무 연관성; 채용 수요나 합격 가능성 아님',work);
+ else if(field('submission')&&/상업적 이용 가능한 생성형 AI|commercial use/i.test(field('submission').text))add('practice',10,'상업 사용 가능한 제작물 요구; 실제 기업 업무 적용은 미확인',field('submission'));
+ else add('practice',null,'구체적인 업무·산업 문제 확인 필요',null);
+ const sub=r?.deliverable?ev(r.deliverable):field('submission');
+ const judge=r?.judging?ev(r.judging):field('judging');
+ const recognition=base.dimensions.find(v=>v.key==='recognition');
+ const proof=!!sub&&/(앱 제작|에이전트 개발|MVP|보고서|도구|코드|시연|프로토타입|영상|이미지|작품|기획서|1080p|source code|research report|prototype|demo|model)/i.test(sub.text);
+ const evaluation=!!judge&&/기술성|창의성|평가|심사|배점|혁신성|실행 품질|innovation|metric|score/i.test(judge.text);
+ if(proof||evaluation||recognition.state==='supported')add('artifact',(proof?12:0)+(evaluation?5:0)+(recognition.state==='supported'?3:0),'결과물 12점, 평가 5점, 외부 증빙 3점 중 확인분; 수상 여부는 별개',sub||judge||ev(recognition.evidence,recognition.url));
+ else add('artifact',null,'실제 제출물 및 평가·성과 증빙 미확인',sub||judge);
+ const rights=base.dimensions.find(v=>v.key==='publication');
+ if(r?.publication||rights.state==='caution'){add('rights',0,'외부 공개 조건 또는 사전 승인 제한 확인',r?.publication?ev(r.publication):ev(rights.evidence,rights.url),'caution');flags.push('외부 공개 전 공식 규정 확인');}
+ else if(rights.state==='supported')add('rights',10,'공개 허용 표현 확인; 범위·권리 조건 별도 확인',ev(rights.evidence,rights.url));
+ else add('rights',null,'저작권 보유만으로 공개 허용 추정 금지',field('rights'));
+ // Competition scale cannot be inferred from prize pool, institution name or edition number.
+ add('scale',null,'실제 참가자 수·본선 선발 규모·경쟁률 등 검증 자료 부족',null);
+ if(r?.duplicate)flags.push(r.duplicate);
+ if(r?.caution)flags.push(r.caution);
+ const score=dimensions.reduce((s,v)=>s+v.points,0);
+ // Partial criteria leave the remaining points unresolved; restrictions are explicit zero.
+ const possible=dimensions.reduce((s,v)=>s+(v.state==='caution'?v.points:v.max),0);
+ const coverage=dimensions.filter(v=>v.state!=='unknown').reduce((s,v)=>s+v.max,0);
+ return {version:2,score,possible,coverage,dimensions,flags:[...new Set(flags)],review:r?{url:r.url,identityUrl:r.identityUrl||'',reviewed:r.reviewed,expires:r.expires,note:r.note}:null,base};
+}
+const api={assess,rubric,evaluate,axes};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.RadarCareer=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
