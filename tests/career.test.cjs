@@ -76,3 +76,10 @@ test('reviewed records have explicit evidence provenance',()=>{
  const ids=new Set();
  for(const r of reviewed){assert.ok(r.reviewed<r.expires);assert.match(r.url,/^https:\/\//);assert.equal(r.ids.length,r.urls.length);for(const id of r.ids){assert.ok(!ids.has(id));ids.add(id)}}
 });
+
+test('Cognizant website implementation counts as a deliverable without overriding stale flags',()=>{
+ const a=evaluate({...row('manual-cognizant-agenticweb-2026'),freshness:'unconfirmed'},date);
+ assert.equal(axis(a,'artifact').points,12);
+ assert.equal(axis(a,'artifact').sources[0].label,'제출물');
+ assert.ok(a.flags.includes('원문 최신성 확인 필요'));
+});
