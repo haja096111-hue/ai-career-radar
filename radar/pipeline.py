@@ -47,6 +47,8 @@ def main(path=None,recovery_path=None):
     seeds=[dict(x,id=ident(x['title']),verified=True,prize='',verification='수동 공고 확인 2026-12-03',first_seen='2026-12-03T00:00:00+09:00',last_seen='2026-12-03T00:00:00+09:00') for x in SEEDS] if production else []
     recovery=recovery+seeds
     known=known_items(previous+recovery,today)
+    # Revisit pending URLs even when absent from the latest listing.
+    known.extend({'url':x['url'],'title':x['title']} for x in old.get('global_reviews',[]))
     found=[];results=[];observations={};global_reviews=[]
     specs=[descriptor(s) for s in SOURCES]
     def run(spec):
