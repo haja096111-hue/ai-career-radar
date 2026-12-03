@@ -34,6 +34,11 @@ with tempfile.TemporaryDirectory() as td:
         manual_verified=[x for x in new['items'] if x.get('scope')=='global' and x.get('verification_method')=='manual' and x.get('review_expires_at','')>new['updated'] and x['status']=='open']
         print('Official rules separately reviewed:',[(x['title'],x['reviewed_at']) for x in manual_verified])
         assert global_hits or manual_verified, 'no verified international opportunity (review queue alone is insufficient)'
+    if 'phase05' in __import__('os').environ.get('GITHUB_REF',''):
+        enriched=[x for x in new['items'] if x.get('notice_details') and x.get('last_verified_at')==new['updated']]
+        assert enriched,'no actual notice detail evidence collected'
+        print('Live detail evidence:',len(enriched),'notices;',sum(len(x['notice_details']) for x in enriched),'fields')
+        for x in enriched[:5]:print('Detail fields:',x['title'],sorted(x['notice_details']))
     print(f'Live integration PASS: {len(expected)} historical IDs preserved; {len(new["items"])} unique records; {new["restored"]} restored')
     for r in new['results']:print(r['name'],r['status'],r['count'],r['error'])
     for x in new.get('global_reviews',[]):print('International review:',x['source'],x['title'],x['reason'])
