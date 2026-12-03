@@ -7,7 +7,7 @@ from .network import Client, origin, failure, PolicyError
 from .source_types import descriptor, list_links, html_page
 from .parser import inspect_detail
 from .render import render_html
-from .details import extract_notice
+from .details import enrich_notice
 from .domestic_parser import candidate,inspect_domestic
 
 def safe_link(base,href,spec,detail=False):
@@ -141,8 +141,7 @@ def collect(spec,today,known=(),client_factory=Client):
                     rendered+=1
                 observations[key]=obs
                 if row:
-                    row['notice_details']=extract_notice(page,row['title'],url)
-                    rows.append(row)
+                    rows.append(enrich_notice(row,page,url))
             except Exception as exc:
                 observations[key]=failure(exc)
                 errors.append('detail: '+str(exc)[:140])
