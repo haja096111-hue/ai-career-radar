@@ -174,4 +174,31 @@ class NetworkTests(unittest.TestCase):
             c=Client('https://example.org',opener=Opener())
             self.assertEqual(c._read('https://example.org/a',20,'*/*')[0],b'ok')
             self.assertEqual(c.retries,1)
+class FinalHardeningTests(unittest.TestCase):
+    def test_related_status_not_our_cancellation(self):
+        p=html_page('<h1>AI 그림 공모전</h1><p>접수기간 2026.12.01 ~ 12.20</p><p>참가자격: 누구나</p><h2>관련 공모전</h2><p>접수 상태: 취소</p>'.encode())
+        self.assertEqual(inspect_detail(p,'AI 그림 공모전','test','https://example.org',D)[1]['state'],'confirmed')
+    def test_matching_split_status_label(self):
+        p=html_page('<h1>AI 그림 공모전</h1><p>접수 상태</p><p>취소</p>'.encode())
+        self.assertEqual(inspect_detail(p,'AI 그림 공모전','test','https://example.org',D)[1]['state'],'cancelled')
+    def test_partial_zero_does_not_claim_success(self):
+        with tempfile.TemporaryDirectory() as td:
+            path=Path(td)/'data.json';old=sample();atomic_write(path,old)
+            partial={'name':'test','ok':True,'count':0,'confirmed':0,'status':'partial','error':'detail inaccessible'}
+            fixed=dt.datetime.fromisoformat(T)
+            with patch('radar.pipeline.SOURCES',[('test','https://example.org','x')]),patch('radar.pipeline.collect',return_value=(partial,[])),patch('radar.pipeline.now',return_value=fixed):
+                main(path)
+            self.assertEqual(json.loads(path.read_text())['last_success'],old['last_success'])
+    def test_crawl_delay_is_respected(self):
+        c=Client('https://example.org')
+        with patch.object(c,'_read',return_value=(b'User-agent: *\nCrawl-delay: 5\nRequest-rate: 1/10\n','utf-8','https://example.org/robots.txt')):
+            c.policy()
+        self.assertEqual(c.pacing,10)
+    def test_conflict_resolved_by_primary_update(self):
+        a=row(title='대한민국 AI 이미지 창작 대회')
+        secondary=row(id='alternate',title=a['title'],url='https://example.net/b',deadline='2026-12-25')
+        primary=row(title=a['title'],deadline='2026-12-25')
+        x=merge([a],found=[secondary,primary])[0][0]
+        self.assertEqual(x['deadline'],'2026-12-25')
+        self.assertEqual(x['freshness'],'confirmed')
 if __name__=='__main__':unittest.main()
