@@ -10,3 +10,6 @@ SITES=[
     Source('올콘','https://www.all-con.co.kr/',r'/view/contest/\d+'),
     Source('씽굿','https://www.thinkcontest.com/thinkgood/index.do',r'/thinkgood/user/contest/view\.do\?'),
 ]
+
+from .domestic import DOMESTIC
+SITES += DOMESTIC
