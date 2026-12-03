@@ -298,3 +298,25 @@ test('portfolio backup survives old backup and restores after clearing local dat
  await page.evaluate(()=>localStorage.clear());await page.reload();page.once('dialog',d=>d.accept());await page.locator('#restorefile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});await expect(page.locator('#toast')).toContainText('백업 복원을 완료');
  await nav(page,'report').click();await expect(page.locator('#portlist')).toContainText('내 프로젝트');
 });
+
+test('alert center read state, saved filters, private task and digest',async({page})=>{
+ const feed={version:1,updated:payload.updated,health:{configured:1,accessible:1,extracted:1,failed:[]},events:[{id:'public-new',kind:'new',title:items[0].title,detail:'신규 공고',at:payload.updated,item_id:items[0].id},{id:'public-change',kind:'changed',title:items[1].title,detail:'마감 변경',at:payload.updated,item_id:items[1].id}]};
+ await page.route('**/alerts.json',r=>r.fulfill({json:feed}));
+ await init(page);
+ await page.locator('#cards .card').first().getByRole('button',{name:'관심 등록',exact:true}).click();
+ await nav(page,'alerts').click();await expect(page.locator('#alertlist')).toContainText('신규 공고');await expect(page.locator('#alertlist')).toContainText('마감 변경');
+ await page.locator('#alertsaved').check();await expect(page.locator('#alertlist')).not.toContainText('마감 변경');
+ await expect(page.locator('#alertlist')).toContainText('관심 공고 마감');
+ await page.locator('#alertreadall').click();await page.locator('#alertunread').check();await expect(page.locator('#alertlist')).toContainText('표시할 알림이 없습니다');
+ await page.locator('#alertunread').uncheck();await page.reload();await expect(page.locator('#alertsaved')).toBeChecked();await expect(page.locator('#alerttotal')).toContainText('읽지 않음 0');
+ page.once('dialog',d=>d.accept());let download=page.waitForEvent('download');await page.locator('#alertdigest').click();let body=fs.readFileSync(await (await download).path(),'utf8');expect(body).toContain('개인 알림 브리핑');expect(body).not.toContain('마감 변경');
+ await nav(page,'saved').click();await page.locator('#savedprojects').click();await page.locator('#projectlist').getByRole('button',{name:'프로젝트 시작'}).click();
+ await page.getByLabel('작업 기한',{exact:true}).first().fill('2026-12-02');await page.getByLabel('작업 기한',{exact:true}).first().dispatchEvent('change');await page.locator('#close').click();
+ await nav(page,'alerts').click();await expect(page.locator('#alertlist')).toContainText('2026-12-02 · 지연');
+});
+test('feed failure leaves local reminders and last successful feed visible',async({page})=>{
+ let fail=false;const feed={version:1,updated:payload.updated,health:{configured:1,accessible:1,extracted:1,failed:[]},events:[{id:'health',kind:'source',title:'수집처 검사',detail:'접근 복구',at:payload.updated,item_id:''}]};
+ await page.route('**/alerts.json',r=>fail?r.fulfill({status:503,body:'unavailable'}):r.fulfill({json:feed}));
+ await init(page);await nav(page,'alerts').click();await expect(page.locator('#alertlist')).toContainText('접근 복구');
+ fail=true;await page.locator('#alertrefresh').click();await expect(page.locator('#alerthealth')).toContainText('공개 알림을 불러오지 못했습니다');await expect(page.locator('#alertlist')).toContainText('접근 복구');
+});
