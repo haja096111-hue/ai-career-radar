@@ -19,9 +19,9 @@ def dedup_key(x):
     if '미래 직업' in title and '평생교육' in title:return 'busan-career-video-2026'
     title=re.sub(r'^\s*\[[^\]]+\]\s*','',title)
     return re.sub(r'[\W_]+','',title.lower())+'|'+x['deadline']
-def main():
+def main(path=None):
     selftest()
-    t=now().isoformat(timespec='seconds');today=t[:10];path=Path(__file__).resolve().parents[1]/'site'/'data.json'
+    t=now().isoformat(timespec='seconds');today=t[:10];path=Path(path) if path is not None else Path(__file__).resolve().parents[1]/'site'/'data.json'
     old=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     previous={x['id']:x for x in old.get('items',[]) if x.get('verified') is True}
     rows={};results=[]
@@ -34,7 +34,8 @@ def main():
             results.append(result)
             for x in found:
                 rows.setdefault(x['id'],x)
-    if not any(x['ok'] for x in results):
+    all_failed=not any(x['ok'] for x in results)
+    if all_failed:
         # Preserve last known good records on complete upstream outage.
         rows={**previous,**rows}
     unique={}
@@ -44,7 +45,8 @@ def main():
     rows={x['id']:x for x in unique.values()}
     # Do not keep stale results after a failed source check. Verified manual entries expire automatically.
     for k,x in rows.items():
-        x['first_seen']=previous.get(k,{}).get('first_seen',t);x['last_seen']=t
+        x['first_seen']=previous.get(k,{}).get('first_seen',t)
+        x['last_seen']=previous.get(k,{}).get('last_seen',t) if all_failed and k in previous else t
     data=dict(items=sorted(rows.values(),key=lambda x:(x['deadline'],x['title'])),updated=t,last_success=t if any(x['ok'] for x in results) else old.get('last_success'),added=sum(k not in previous for k in rows),results=results,sources=[dict(name=n,url=url) for n,url,_ in SOURCES])
     validate_dataset(data)
     atomic_write(path,data)
