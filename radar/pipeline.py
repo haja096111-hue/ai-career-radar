@@ -8,6 +8,7 @@ from .source_types import descriptor
 from .parser import Page, parse_detail, now, ident
 from .identity import dedup_key
 from .adapter import collect
+from .global_collector import collect_global
 from .archive import reconcile, sources_of
 from .schema import validate_dataset, atomic_write
 
@@ -46,23 +47,30 @@ def main(path=None,recovery_path=None):
     seeds=[dict(x,id=ident(x['title']),verified=True,prize='',verification='수동 공고 확인 2026-12-03',first_seen='2026-12-03T00:00:00+09:00',last_seen='2026-12-03T00:00:00+09:00') for x in SEEDS] if production else []
     recovery=recovery+seeds
     known=known_items(previous+recovery,today)
-    found=[];results=[];observations={}
+    found=[];results=[];observations={};global_reviews=[]
     specs=[descriptor(s) for s in SOURCES]
     def run(spec):
-        try:return collect(spec,today,known)
+        try:return (collect_global if spec.global_kind else collect)(spec,today,known)
         except Exception as exc:return ({'name':spec.name,'ok':False,'count':0,'status':'failed','error':str(exc)[:180]},[])
     with ThreadPoolExecutor(max_workers=5) as pool:
         for result,rows in pool.map(run,specs):
             obs=result.get('observations',{})
             observations.update(obs)
-            result={k:v for k,v in result.items() if k!='observations'}
+            global_reviews.extend(result.get('review_candidates',[]))
+            result={k:v for k,v in result.items() if k not in ('observations','review_candidates')}
             results.append(result);found.extend(rows)
     items,added,restored=reconcile(previous,recovery,found,observations,t,today)
     counts={s:sum(x['status']==s for x in items) for s in ('open','upcoming','closed','cancelled','closed_explicit','restricted')}
     counts['unconfirmed']=sum(x.get('freshness')!='confirmed' for x in items if x['status']=='open')
     data=dict(schema_version=2,items=items,updated=t,last_success=t if any(x.get('confirmed',x['count'])>0 or x.get('status')=='no_matching' for x in results) else old.get('last_success'),added=added,restored=restored,counts=counts,results=results,sources=[dict(name=s.name,url=s.url,kind=s.kind,group=s.group) for s in specs])
-    registry=ROOT/'radar/domestic_candidates.json'
-    if registry.exists():data['source_candidates']=json.loads(registry.read_text(encoding='utf-8'))
+    data['source_candidates']=[]
+    for registry in (ROOT/'radar/domestic_candidates.json',ROOT/'radar/global_candidates.json'):
+        if registry.exists():data['source_candidates'].extend(json.loads(registry.read_text(encoding='utf-8')))
+    data['global_reviews']=global_reviews
+    # Fail closed if an existing canonical or alias ID would disappear.
+    expected={a for x in previous for a in [x['id'],*x.get('alias_ids',[])]}
+    actual={a for x in items for a in [x['id'],*x.get('alias_ids',[])]}
+    if not expected<=actual:raise ValueError('historical identity loss; refusing to publish')
     validate_dataset(data)
     atomic_write(path,data)
     print(f'{len(items)} archived; {counts["open"]} open ({counts["unconfirmed"]} recheck pending); {added} new; {restored} restored; {sum(r["ok"] for r in results)}/{len(results)} sources accessible')
