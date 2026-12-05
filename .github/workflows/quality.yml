@@ -33,12 +33,15 @@ jobs:
           node --check site/assets/career-reviewed.js
           node --check site/assets/projects.js
           node --check site/assets/portfolio.js
-          node --test tests/career.test.cjs tests/projects.test.cjs tests/portfolio.test.cjs
+          node --check site/assets/alerts.js
+          node --test tests/career.test.cjs tests/projects.test.cjs tests/portfolio.test.cjs tests/alerts.test.cjs
       - name: Audit current production catalog
         run: |
           git fetch origin main
           git show origin/main:site/data.json > /tmp/production-data.json
           node tests/career-audit.cjs /tmp/production-data.json
+          python -m radar.alerts /tmp/production-data.json /tmp/production-data.json
+          python -c "import json,xml.etree.ElementTree as E; a=json.load(open('site/alerts.json')); assert a['version']==1; assert len(E.parse('site/feed.xml').findall('./channel/item'))==len(a['events'])"
       - name: Install browser tests
         run: npm install --no-audit --no-fund
       - name: Install Chromium
