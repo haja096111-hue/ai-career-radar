@@ -311,6 +311,8 @@ test('alert center read state, saved filters, private task and digest',async({pa
  await page.locator('#alertunread').uncheck();await page.reload();await expect(page.locator('#alertsaved')).toBeChecked();await expect(page.locator('#alerttotal')).toContainText('읽지 않음 0');
  page.once('dialog',d=>d.accept());let download=page.waitForEvent('download');await page.locator('#alertdigest').click();let body=fs.readFileSync(await (await download).path(),'utf8');expect(body).toContain('개인 알림 브리핑');expect(body).not.toContain('마감 변경');
  await nav(page,'saved').click();await page.locator('#savedprojects').click();await page.locator('#projectlist').getByRole('button',{name:'프로젝트 시작'}).click();
+ await page.getByRole('button',{name:'기본 작업 템플릿 적용',exact:true}).click();
+ await expect(page.getByLabel('작업 기한',{exact:true})).toHaveCount(6);
  await page.getByLabel('작업 기한',{exact:true}).first().fill('2026-12-02');await page.getByLabel('작업 기한',{exact:true}).first().dispatchEvent('change');await page.locator('#close').click();
  await nav(page,'alerts').click();await expect(page.locator('#alertlist')).toContainText('2026-12-02 · 지연');
 });
