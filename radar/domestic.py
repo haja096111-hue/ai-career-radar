@@ -11,7 +11,7 @@ DOMESTIC=[
  Source('서울시 공모전','https://mediahub.seoul.go.kr/competition/competitionListAjax.do',r'^/gongmo/\d+(?:\?|$)',max_pages=2,max_details=8,known_limit=4,broad=True,group='지자체'),
  Source('경기도 통합공모','https://www.gg.go.kr/gongmo/bbs/board.do?bsIdx=923&menuId=4433',r'/gongmo/bbs/boardView\.do\?.*bIdx=',max_pages=2,max_details=8,known_limit=4,broad=True,group='지자체'),
  Source('부산시 통합공지','https://www.busan.go.kr/nbnews',r'^/nbnews/\d+(?:\?|$)',max_pages=2,max_details=8,known_limit=4,broad=True,group='지자체'),
- Source('부산정보산업진흥원','https://www.bipa.kr/board/business',r'/board/business/view\?.*seq=',max_pages=2,max_details=8,known_limit=4,group='지자체'),
+ Source('부산정보산업진흥원','https://bipa.kr/board/business/list',r'/board/business/view\?.*seq=',max_pages=2,max_details=8,known_limit=4,group='지자체'),
  Source('공공데이터포털','https://www.data.go.kr/main/selectDivNoticeDataListView.do',r'/main/selectNotice\.do\?.*|/main/selectDivNoticeDataView\.do\?.*',max_pages=1,max_details=8,known_limit=4,group='정부·공공기관'),
  Source('전국민 AI 경진대회','https://aichallenge4all.or.kr/competitions',r'^/competitions/[^/?]+(?:\?|$)',max_pages=1,max_details=8,known_limit=4,render_js=True,group='정부·공공기관'),
  Source('국토안전관리원 공모전','https://bigtori.kalis.or.kr/contest/list',r'^/contest/(?!list(?:/|$))[\w-]+/?(?:\?|$)',max_pages=1,max_details=8,known_limit=4,seed_links=(('https://bigtori.kalis.or.kr/contest/ai-idea-contest','국토안전관리원 AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전'),),broad=True,group='정부·공공기관'),
@@ -36,5 +36,5 @@ DOMESTIC += [
 ]
 
 DOMESTIC += [
- Source('AICE 자격시험','https://aice.study/front/main',r'^/board/notice/detail/\d+/?(?:\?|$)',max_pages=1,max_details=10,known_limit=4,discovery_urls=('https://aice.study/certi/examSchedule',),broad=True,render_js=True,group='자격증 공식기관'),
+ Source('AICE 자격시험','https://aice.study/board/notice/list',r'^/board/notice/detail/\d+/?(?:\?|$)',max_pages=1,max_details=10,known_limit=4,discovery_urls=('https://aice.study/certi/examSchedule',),seed_links=(('https://aice.study/board/notice/detail/14641','2026년 AICE 정기시험(Professional) 일정 변경 및 필독 안내'),),broad=True,render_js=True,group='자격증 공식기관'),
 ]
