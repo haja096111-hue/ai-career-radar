@@ -3,6 +3,8 @@ import re,time
 from urllib.parse import urlsplit,urljoin,urlunsplit
 from .network import Client,origin,PolicyError,failure
 from .source_types import html_page
+from .render import render_html
+from .adapter import structured_links
 from .identity import canonical_url
 from .global_parser import inspect_global,AI,EVENT,clean
 from .apart_parser import inspect_apart
@@ -35,6 +37,7 @@ def get_rules(spec,url,page,client):
     if spec.global_kind=='devpost':target=url.rstrip('/')+'/rules'
     elif spec.global_kind=='driven':target=url.rstrip('/')+'/rules/'
     elif spec.global_kind=='aicrowd':target=url.rstrip('/')+'/challenge_rules'
+    elif spec.name=='Kaggle':target=url.rstrip('/')+'/rules'
     else:
         target=None
         for href,label in page.links:
@@ -63,9 +66,12 @@ def collect_global(spec,today,known=(),client_factory=Client):
         raw,enc,actual=client.get(spec.url)
         listed=True
         page=html_page(raw,enc)
-        for href,title in page.links:
+        for href,title in page.links+list(structured_links(page.structured)):
             # Devpost list is specifically the AI category; other platforms may not label AI in titles.
             add(actual,href,title)
+        if spec.render_js and not any(not prior for _,prior in candidates.values()):
+            raw,enc,actual=render_html(actual,client);page=html_page(raw,enc)
+            for href,title in page.links+list(structured_links(page.structured)):add(actual,href,title)
     except Exception as exc:errors.append('listing: '+str(exc)[:160])
     selected=list(candidates.items())[:spec.max_details]
     for url,(hint,prior) in selected:

@@ -21,6 +21,8 @@ def dedup_key(x):
     if 'ai불씨' in norm:return 'ai-bulssi-2026'
     if '미래직업' in norm and '평생교육' in norm:return 'busan-career-video-2026'
     if 'vividreplay' in norm:return 'vivid-replay-2026'
+    if '제5회' in norm and 'kwater' in norm and 'ai경진대회' in norm:return 'kwater-5-'+x['deadline']
+    if 'aladdinx' in norm and 'ai창업경진대회' in norm:return 'aladdinx-'+x['deadline']
     return norm+'|'+x['deadline']
 def overlaps(a,b):
     return a['start']<=b['deadline'] and b['start']<=a['deadline']

@@ -3,8 +3,9 @@ import re, datetime as dt
 from .config import AI, EVENT, BAD_TITLE, PUBLIC, SOLO, RESTRICT, REGION, LOCAL
 from .parser import ident, cat, dates, inspect_detail
 from .identity import normalize_title
+from .eligibility import clean_evidence,restriction_reason
 
-AI_WORD=re.compile(AI.pattern+r'|ChatGPT|챗GPT|생성형\s*인공지능|인공\s*지능|AI\s*에이전트',re.I)
+AI_WORD=re.compile(AI.pattern+r'|AICE|ChatGPT|챗GPT|생성형\s*인공지능|인공\s*지능|AI\s*에이전트',re.I)
 CONTEST=re.compile(EVENT.pattern+r'|공모(?:\s|$)|경진\s*대회|해커톤|contest|competition',re.I)
 EXCLUDED=re.compile(BAD_TITLE.pattern+r'|연습용|연습\s*대회|공모전\s*개최\s*문의|참가\s*후기|수상\s*후보작|국민\s*심사|당첨자|댓글\s*이벤트|설문\s*이벤트|수요\s*조사|테스트\s*(?:대회|태스크)',re.I)
 CLOSED=re.compile(r'조기\s*(?:종료|마감)|선착\s*마감|접수\s*(?:마감\s*완료|종료\s*안내|종료되었습니다)')
@@ -77,12 +78,12 @@ def eligibility_text(lines):
                 else:break
         s=s.strip()
         if s:sections.append(s[:350])
-    return ' / '.join(dict.fromkeys(sections))
+    return clean_evidence(' / '.join(dict.fromkeys(sections)))
 def professional_only(text):
     return bool(re.search(r'(?:전문가|전문\s*인력|전문\s*자격\s*보유자)\s*(?:누구나|만|한정|대상|참여\s*가능|참가\s*가능)',text) and not re.search(r'일반인|전\s*국민|대한민국\s*국민|국민\s*누구나|자격\s*제한\s*없음',text))
 def labelled_eligibility(lines):
     text=eligibility_text(lines)
-    if professional_only(text):return None
+    if professional_only(text) or restriction_reason(text):return None
     if not text or RESTRICT.search(text) or AGE_OR_GROUP.search(text):return None
     general=bool(re.search(r'누구나|제한\s*없음|전\s*국민|대한민국\s*국민|일반인|일반\s*개발자|성인|직장인',text))
     if not general:return None
@@ -101,10 +102,11 @@ def inspect_domestic(page,title,source,url,today):
     if not scope:return None,{'state':'unparsed','reason':'matching detail title not found'}
     body=' '.join(scope[1:])
     if CLOSED.search(' '.join(scope[:8])):return None,{'state':'closed_explicit','reason':'early closure in notice header'}
+    if restriction_reason(eligibility_text(scope)):return None,{'state':'restricted','reason':restriction_reason(eligibility_text(scope))}
     if professional_only(eligibility_text(scope)):return None,{'state':'restricted','reason':'전문가 대상 참가 자격 — 일반인 참여 근거 없음'}
     if PROHIBIT.search(body):return None,{'state':'restricted','reason':'AI restrictions in notice'}
     if not AI_WORD.search(title) and not ALLOW_AI.search(body):return None,{'state':'unparsed','reason':'AI use not explicitly evidenced'}
-    if not SUBMIT.search(body):return None,{'state':'unparsed','reason':'no evaluated submission evidence'}
+    if not SUBMIT.search(body) and not (cat(title)=='자격증' and re.search(r'시험\s*(?:일정|일시|응시)|응시료|검정',body)):return None,{'state':'unparsed','reason':'no evaluated submission evidence'}
     period=labelled_period(scope)
     eligible=labelled_eligibility(scope)
     if not period or not eligible:return None,{'state':'unparsed','reason':'application window or general individual eligibility not evidenced'}
