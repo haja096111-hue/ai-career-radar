@@ -2,6 +2,7 @@
 from copy import deepcopy
 import datetime as dt
 from .identity import canonical_url, same_event, distinct_id
+from .eligibility import item_restriction
 
 TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence','scope','online','korean_eligibility','eligibility_evidence','online_evidence','deadline_original','deadline_at','start_at','rules_url','start_precision','verification_method','reviewed_at','review_expires_at','notice_details','notice_attachments','prize_total')
 TERMINAL={'cancelled','closed_explicit','restricted'}
@@ -58,6 +59,11 @@ def ingest_previous(rows,row,t,today,recovered=False):
     base=rows[k];merge_aliases(base,x);combine_sources(base,x)
     base['first_seen']=min(base['first_seen'],x['first_seen'])
     base['last_seen']=max(base['last_seen'],x['last_seen'])
+    # Preserve the secondary record's history rather than only its ID.
+    for h in x.get('history',[]):
+        if h not in base['history']:base['history'].append(h)
+    if x['id']!=base['id']:event(base,t,'merged_alias',{'id':x['id']})
+    base['history'].sort(key=lambda h:h['at'])
     if recovered:event(base,t,'recovered_alias',{'id':x['id']})
 def reconcile(previous,recovery,found,observations,t,today):
     rows={}
@@ -138,6 +144,9 @@ def reconcile(previous,recovery,found,observations,t,today):
             base['freshness']='conflict'
         elif k not in primary_seen:
             base['freshness']='unconfirmed'
+        reason=item_restriction(base)
+        if reason and base.get('status') not in TERMINAL and status_at(base,today,t) in ('open','upcoming'):
+            base['status']='restricted';event(base,t,'eligibility_review',{'reason':reason})
         base['status']=status_at(base,today,t)
         if base['status']!=before:event(base,t,'status_changed',{'from':before,'to':base['status']})
     # A reused title ID must not alias a different live canonical record.

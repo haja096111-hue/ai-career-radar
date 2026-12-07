@@ -55,7 +55,7 @@ jobs:
       - name: Real browser dynamic DOM and policy test
         run: PYTHONPATH=. python tests/render_check.py
       - name: Live source integration without publishing
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/dev/phase02-collector' || startsWith(github.ref, 'refs/heads/dev/phase03-') || startsWith(github.ref, 'refs/heads/dev/phase04-') || startsWith(github.ref, 'refs/heads/dev/phase05-'))
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/dev/phase02-collector' || startsWith(github.ref, 'refs/heads/dev/phase03-') || startsWith(github.ref, 'refs/heads/dev/phase04-') || startsWith(github.ref, 'refs/heads/dev/phase05-') || startsWith(github.ref, 'refs/heads/dev/phase11-'))
         run: PYTHONPATH=. python tests/live_check.py
       - name: Save test report
         if: always()

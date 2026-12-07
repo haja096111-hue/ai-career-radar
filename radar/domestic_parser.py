@@ -3,17 +3,18 @@ import re, datetime as dt
 from .config import AI, EVENT, BAD_TITLE, PUBLIC, SOLO, RESTRICT, REGION, LOCAL
 from .parser import ident, cat, dates, inspect_detail
 from .identity import normalize_title
+from .eligibility import clean_evidence,restriction_reason
 
-AI_WORD=re.compile(AI.pattern+r'|ChatGPT|챗GPT|생성형\s*인공지능|인공\s*지능|AI\s*에이전트',re.I)
-CONTEST=re.compile(EVENT.pattern+r'|공모(?:\s|$)|경진\s*대회|해커톤|contest|competition',re.I)
+AI_WORD=re.compile(AI.pattern+r'|AICE|ChatGPT|챗GPT|생성형\s*인공지능|인공\s*지능|AI\s*에이전트',re.I)
+CONTEST=re.compile(EVENT.pattern+r'|AICE.{0,30}(?:정기시험|자격시험|시험\s*접수)|지원\s*사업|공모(?:\s|$)|경진\s*대회|해커톤|contest|competition',re.I)
 EXCLUDED=re.compile(BAD_TITLE.pattern+r'|연습용|연습\s*대회|공모전\s*개최\s*문의|참가\s*후기|수상\s*후보작|국민\s*심사|당첨자|댓글\s*이벤트|설문\s*이벤트|수요\s*조사|테스트\s*(?:대회|태스크)',re.I)
 CLOSED=re.compile(r'조기\s*(?:종료|마감)|선착\s*마감|접수\s*(?:마감\s*완료|종료\s*안내|종료되었습니다)')
 ALLOW_AI=re.compile(r'(?:AI|인공지능|생성형\s*AI|ChatGPT|챗GPT).{0,30}(?:활용|사용|기반|개발|제작|모델|기술|도구|허용|가능)',re.I)
 PROHIBIT=re.compile(r'(?:AI|인공지능|생성형\s*AI).{0,28}(?:사용\s*금지|활용\s*금지|사용\s*불가|활용\s*불가|출품\s*불가|심사\s*제외)|AI\s*기반\s*이미지.{0,20}제외',re.I)
 SUBMIT=re.compile(r'제출|출품|작품|기획안|기획서|제안서|프로토타입|모델\s*개발|리더보드|알고리즘|서비스\s*개발|영상\s*제작|아이디어\s*공모|결과물',re.I)
 AGE_OR_GROUP=re.compile(r'만\s*\d+\s*세\s*(?:이하|미만)|\d+\s*[~～-]\s*\d+\s*세|(?:청년|청소년|학생|재학생|대학(?:원)?생|임직원|예비창업자|취업준비생|구직자|창업기업|기업|외국인)\s*(?:만|한정|대상|필수)|(?:팀\s*필수|팀으로만|팀\s*단위로만|개인\s*(?:참가|응모)\s*불가)|(?:2|3|4|5|두|세|네)\s*(?:명|인)\s*이상')
-LABEL=re.compile(r'^\s*(?:[○●■□◆▶※·\-]|\d+[.)])?\s*(?:[\[(])?\s*(?:참가\s*(?:자격|대상|형태)|응모\s*(?:자격|대상)|공모\s*(?:대상|자격)|신청\s*(?:대상|자격)|모집\s*(?:대상|자격)|지원\s*(?:대상|자격)|출품\s*자격|대회\s*참가자격|참여\s*대상|대상)\s*(?:[\])])?\s*[:：]?\s*(.*)$')
-PERIOD=re.compile(r'^\s*(?:[○●■□◆▶※·\-]|\d+[.)])?\s*(?:[\[(])?\s*(?:참가\s*신청\s*(?:기간|일정)|참가\s*접수\s*(?:기간|일정)|접수\s*(?:기간|일정|일)|응모\s*기간|신청\s*기간|모집\s*기간|공모\s*기간|출품\s*기간|참가\s*신청|참가자\s*모집)\s*(?:[\])])?\s*[:：]?\s*(.*)$')
+LABEL=re.compile(r'^\s*(?:[○●■□◆▶※·\-]|\d+[.)])?\s*(?:[\[(])?\s*(?:참가\s*(?:자격|대상|형태)|응모\s*(?:자격|대상)|공모\s*(?:대상|자격)|신청\s*(?:대상|자격)|모집\s*(?:대상|자격)|지원\s*(?:대상|자격)|출품\s*자격|대회\s*참가자격|참여\s*대상|응시\s*(?:자격|대상)|대상)\s*(?:[\])])?\s*[:：]?\s*(.*)$')
+PERIOD=re.compile(r'^\s*(?:[○●■□◆▶※·\-]|\d+[.)])?\s*(?:[\[(])?\s*(?:참가\s*신청\s*(?:기간|일정)|참가\s*접수\s*(?:기간|일정)|접수\s*(?:기간|일정|일)|응모\s*기간|신청\s*기간|모집\s*기간|공모\s*기간|출품\s*기간|참가\s*신청|참가자\s*모집|시험\s*접수\s*(?:기간|일정)|접수\s*일정)\s*(?:[\])])?\s*[:：]?\s*(.*)$')
 STOP=re.compile(r'^\s*(?:[○●■□◆▶※·\-]|\d+[.)])?\s*(?:[\[(])?\s*(?:주최|주관|운영|문의|시상|상금|공모\s*(?:주제|분야|내용)|대회\s*(?:주제|일정|소개|규칙)|접수\s*(?:방법|기간|일정)|참가\s*방법|제출\s*(?:방법|서류|형식)|심사|유의사항|신청\s*(?:방법|기간)|[관련추천인기]\s*공모전)')
 DATE=re.compile(r'(20\d{2})\s*(?:[.\-/년])\s*(\d{1,2})\s*(?:[.\-/월])\s*(\d{1,2})\s*(?:일|\.)?')
 PAIR=re.compile(r'(?:\s*\([^)]{1,8}\))?\s*(?:(?:오전|오후)?\s*\d{1,2}(?::\d{2}|시(?:\s*\d{1,2}분)?))?\s*(?:~|～|–|—|부터| - )\s*(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*(?:일|\.)?')
@@ -77,12 +78,12 @@ def eligibility_text(lines):
                 else:break
         s=s.strip()
         if s:sections.append(s[:350])
-    return ' / '.join(dict.fromkeys(sections))
+    return clean_evidence(' / '.join(dict.fromkeys(sections)))
 def professional_only(text):
     return bool(re.search(r'(?:전문가|전문\s*인력|전문\s*자격\s*보유자)\s*(?:누구나|만|한정|대상|참여\s*가능|참가\s*가능)',text) and not re.search(r'일반인|전\s*국민|대한민국\s*국민|국민\s*누구나|자격\s*제한\s*없음',text))
 def labelled_eligibility(lines):
     text=eligibility_text(lines)
-    if professional_only(text):return None
+    if professional_only(text) or restriction_reason(text):return None
     if not text or RESTRICT.search(text) or AGE_OR_GROUP.search(text):return None
     general=bool(re.search(r'누구나|제한\s*없음|전\s*국민|대한민국\s*국민|일반인|일반\s*개발자|성인|직장인',text))
     if not general:return None
@@ -101,10 +102,11 @@ def inspect_domestic(page,title,source,url,today):
     if not scope:return None,{'state':'unparsed','reason':'matching detail title not found'}
     body=' '.join(scope[1:])
     if CLOSED.search(' '.join(scope[:8])):return None,{'state':'closed_explicit','reason':'early closure in notice header'}
+    if restriction_reason(eligibility_text(scope)):return None,{'state':'restricted','reason':restriction_reason(eligibility_text(scope))}
     if professional_only(eligibility_text(scope)):return None,{'state':'restricted','reason':'전문가 대상 참가 자격 — 일반인 참여 근거 없음'}
     if PROHIBIT.search(body):return None,{'state':'restricted','reason':'AI restrictions in notice'}
     if not AI_WORD.search(title) and not ALLOW_AI.search(body):return None,{'state':'unparsed','reason':'AI use not explicitly evidenced'}
-    if not SUBMIT.search(body):return None,{'state':'unparsed','reason':'no evaluated submission evidence'}
+    if not SUBMIT.search(body) and not (cat(title)=='자격증' and re.search(r'시험\s*(?:일정|일시|응시)|응시료|검정',body)):return None,{'state':'unparsed','reason':'no evaluated submission evidence'}
     period=labelled_period(scope)
     eligible=labelled_eligibility(scope)
     if not period or not eligible:return None,{'state':'unparsed','reason':'application window or general individual eligibility not evidenced'}

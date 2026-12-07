@@ -2,6 +2,7 @@
 import datetime as dt, hashlib, re, json
 from html.parser import HTMLParser
 from .config import *
+from .eligibility import clean_evidence,restriction_reason
 KST=dt.timezone(dt.timedelta(hours=9))
 class Page(HTMLParser):
     def __init__(self):
@@ -42,13 +43,14 @@ class Page(HTMLParser):
 def now():return dt.datetime.now(KST)
 def ident(t):return hashlib.sha256(re.sub(r'[\W_]+','',t.lower()).encode()).hexdigest()[:24]
 def cat(t):
+    if re.search(r'자격시험|자격증|AICE',t,re.I):return '자격증'
+    if re.search(r'지원\s*사업',t):return '지원사업'
     if re.search(r'해커톤|hackathon|아이디어톤',t,re.I):return '해커톤'
     if re.search(r'영상|숏폼|영화|애니메이션|UCC',t,re.I):return 'AI 영상·숏폼'
     if re.search(r'이미지|그림|일러스트|디자인|포스터|사진|웹툰',t):return 'AI 이미지·디자인'
     if re.search(r'음악|작곡|콘텐츠|소설|글쓰기',t):return 'AI 음악·콘텐츠'
     if re.search(r'개발|데이터|코딩|모델|서비스|알고리즘',t):return 'AI 개발·데이터'
-    if '자격' in t:return '자격증'
-    if '지원사업' in t:return '지원사업'
+
     return '공모전'
 def dates(lines):
     for i,line in enumerate(lines):
@@ -72,7 +74,8 @@ def eligibility(lines):
             section.append(l)
         v=' '.join(section).strip(' :-')
         if v:vals.append(v[:350])
-    text=' / '.join(dict.fromkeys(vals))[:800]
+    text=clean_evidence(' / '.join(dict.fromkeys(vals)))[:800]
+    if restriction_reason(text):return None
     if not PUBLIC.search(text) or not SOLO.search(text) or RESTRICT.search(text):return None
     if re.search(r'교육청.{0,60}(?:산하기관|소속)|학교\s*소속\s*구성원|(?:기관|학교|회사)\s*소속\s*(?:구성원|직원)',text):return None
     # Site-wide navigation is not evidence of open eligibility.
