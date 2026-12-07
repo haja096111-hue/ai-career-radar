@@ -34,3 +34,7 @@ DOMESTIC += [
 DOMESTIC += [
  Source('기업마당 AI 지원사업','https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do',r'/sii/siia/selectSIIA200Detail\.do\?.*pblancId=',max_pages=2,max_details=10,known_limit=4,broad=True,render_js=True,group='정부·공공기관'),
 ]
+
+DOMESTIC += [
+ Source('AICE 자격시험','https://aice.study/front/main',r'^/board/notice/detail/\d+/?(?:\?|$)',max_pages=1,max_details=10,known_limit=4,discovery_urls=('https://aice.study/certi/examSchedule',),broad=True,render_js=True,group='자격증 공식기관'),
+]
