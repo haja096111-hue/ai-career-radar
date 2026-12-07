@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ['site/data.json']
+    paths-ignore: ['site/data.json','site/alerts.json','site/feed.xml']
 permissions:
   contents: write
   pages: write
@@ -27,6 +27,9 @@ jobs:
       reviewed_sha: ${{ steps.fingerprint.outputs.reviewed_sha }}
       projects_sha: ${{ steps.fingerprint.outputs.projects_sha }}
       portfolio_sha: ${{ steps.fingerprint.outputs.portfolio_sha }}
+      alerts_sha: ${{ steps.fingerprint.outputs.alerts_sha }}
+      feed_sha: ${{ steps.fingerprint.outputs.feed_sha }}
+      rss_sha: ${{ steps.fingerprint.outputs.rss_sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,7 +40,7 @@ jobs:
           node-version: '22'
       - name: Career evaluation tests and pre-collection audit
         run: |
-          node --test tests/career.test.cjs tests/projects.test.cjs tests/portfolio.test.cjs
+          node --test tests/career.test.cjs tests/projects.test.cjs tests/portfolio.test.cjs tests/alerts.test.cjs
           cp site/data.json /tmp/radar-before.json
           node tests/career-audit.cjs /tmp/radar-before.json
       - name: Verify collector and existing data
@@ -51,11 +54,13 @@ jobs:
         run: python -c "import json; from radar.schema import validate_dataset; validate_dataset(json.load(open('site/data.json', encoding='utf-8')))"
       - name: Audit every collected record and historical ID
         run: node tests/career-audit.cjs site/data.json /tmp/radar-before.json
+      - name: Generate public notifications and RSS
+        run: python -m radar.alerts /tmp/radar-before.json site/data.json
       - name: Save collected data
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data.json
+          git add site/data.json site/alerts.json site/feed.xml
           git diff --cached --quiet || (git commit -m 'Refresh radar data' && git push)
       - name: Fingerprint release artifacts
         id: fingerprint
@@ -98,4 +103,7 @@ jobs:
           REVIEWED_SHA: ${{ needs.collect.outputs.reviewed_sha }}
           PROJECTS_SHA: ${{ needs.collect.outputs.projects_sha }}
           PORTFOLIO_SHA: ${{ needs.collect.outputs.portfolio_sha }}
+          ALERTS_SHA: ${{ needs.collect.outputs.alerts_sha }}
+          FEED_SHA: ${{ needs.collect.outputs.feed_sha }}
+          RSS_SHA: ${{ needs.collect.outputs.rss_sha }}
         run: python3 -m radar.verify_live
