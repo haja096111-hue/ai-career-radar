@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-07T16:55:46+09:00",
+  "updated": "2026-12-08T19:51:55+09:00",
   "health": {
-    "at": "2026-12-07T16:55:46+09:00",
-    "last_success": "2026-12-07T16:55:46+09:00",
+    "at": "2026-12-08T19:51:55+09:00",
+    "last_success": "2026-12-08T19:51:55+09:00",
     "configured": 41,
     "accessible": 28,
     "extracted": 7,
@@ -24,6 +24,96 @@
     ]
   },
   "events": [
+    {
+      "id": "e24e84cb3029166d2ed041f1f4469fa5",
+      "kind": "changed",
+      "title": "Threat Intelligence & Threat Modelling Hackathon",
+      "detail": "모집 상태: open → closed",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://apartresearch.com/sprints/threat-intelligence-threat-modelling-2026",
+      "item_id": "dcb23d068541a1f41189c886"
+    },
+    {
+      "id": "e3a161da4b3e1796ea4851d22c7ea40e",
+      "kind": "changed",
+      "title": "세종사이버대 AI학과 '일상의 편리를 위한 AI 서비스 개발' 공모전",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://www.ai-lounge.co.kr/support/273",
+      "item_id": "0bc0322465549e9b6b349941"
+    },
+    {
+      "id": "216418fedeecf90711ba7b00f88888f6",
+      "kind": "deadline",
+      "title": "세종사이버대 AI학과 '일상의 편리를 위한 AI 서비스 개발' 공모전",
+      "detail": "D-3 · 2026-12-11",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://www.ai-lounge.co.kr/support/273",
+      "item_id": "0bc0322465549e9b6b349941"
+    },
+    {
+      "id": "f55148faf281466543e03532fcbcd5ff",
+      "kind": "new",
+      "title": "AI 게임 해커톤 2026, 로블록스·마인크래프트로 우리 동네 축제 만들기",
+      "detail": "신규 발견 · 2026-12-12",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38616",
+      "item_id": "b43b084bf6a262335e5607e6"
+    },
+    {
+      "id": "d4387a8d411ac5893e25c51b7c36186b",
+      "kind": "changed",
+      "title": "[총상금 2천만원] 비비드 RE: PLAY 6개 IP로 만드는 AI 영상 공모전",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://www.ai-lounge.co.kr/support/1193",
+      "item_id": "1497cd0c668084f95f67db02"
+    },
+    {
+      "id": "187013a941336988aa05a62209e7036b",
+      "kind": "deadline",
+      "title": "상상초월 무비대작전! · 제1회 RAYPLE AI 콘텐츠 공모전",
+      "detail": "D-7 · 2026-12-15",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38545",
+      "item_id": "a9b3f28d6108da419a153b49"
+    },
+    {
+      "id": "dddf669f3213aa100a370b9301a3feb2",
+      "kind": "deadline",
+      "title": "칼로클립 AI 숏폼 공모전",
+      "detail": "D-7 · 2026-12-15",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611260042",
+      "item_id": "a2f5bf8bf35d683a363d31a5"
+    },
+    {
+      "id": "9686098924b90fa023100d73f045a928",
+      "kind": "changed",
+      "title": "세종사이버대학교 전국민 AI 공모전 「AI 불씨」",
+      "detail": "상금:  → 총상금 1,500만 원",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
+      "item_id": "6a1aa9373405379996d74369"
+    },
+    {
+      "id": "5af299a6cc3a2d9fa020d81108278d7c",
+      "kind": "changed",
+      "title": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전",
+      "detail": "상금:  → 총상금 210만 원, 1등 100만 원",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+      "item_id": "fa22887fc93f4fe3ecb6debf"
+    },
+    {
+      "id": "1ba8a7dfee88ab2c0dda6d659296932e",
+      "kind": "changed",
+      "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
+      "detail": "상금:  → 총 상금 1천만원이하",
+      "at": "2026-12-08T19:51:55+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+      "item_id": "5bf77c9afa8c9a33b2a04719"
+    },
     {
       "id": "55e0895b10bf4aa07ab759cc58491ad6",
       "kind": "changed",
