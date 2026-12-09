@@ -14,6 +14,8 @@ class EligibilityConditionsTests(unittest.TestCase):
         self.assertTrue(restriction_reason('일반인, 대학생, 기타 / 1순위 중부대학교 재학생 - 2순위 금산 청년'))
         self.assertTrue(restriction_reason('누구나 / 팀당 3~5명'))
         self.assertFalse(restriction_reason('대한민국 국민 누구나, 개인 또는 최대 4인 팀'))
+        self.assertFalse(restriction_reason('누구나 / 팀 구성 3인 이하'))
+        self.assertFalse(restriction_reason('누구나 / 팀당 4명 이내'))
     def test_both_parsers_reject_narrower_conditions(self):
         title='AI 영상 공모전'
         html='<h1>'+title+'</h1><p>접수기간: 2026.12.01 ~ 2026.12.20</p><p>참가자격: 제한 없음 / 사학연금 가입 고객(재직 교직원 및 연금수급자)</p><p>AI 영상 작품 제출</p>'
