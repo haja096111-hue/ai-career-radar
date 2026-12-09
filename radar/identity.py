@@ -20,7 +20,8 @@ def dedup_key(x):
     title=x['title']; norm=normalize_title(title)
     if 'ai불씨' in norm:return 'ai-bulssi-2026'
     if '미래직업' in norm and '평생교육' in norm:return 'busan-career-video-2026'
-    if 'vividreplay' in norm:return 'vivid-replay-2026'
+    if ('vividreplay' in norm or '비비드replay' in norm) and 'ai영상' in norm:return 'vivid-replay-'+x['start'][:4]
+    if re.fullmatch(r'(?:ybm)?(?:수능영어)?부스터ai영상공모전',norm) and x['start']=='2026-11-26' and x['deadline']=='2026-12-20':return 'ybm-booster-video-2026'
     if '제5회' in norm and 'kwater' in norm and 'ai경진대회' in norm:return 'kwater-5-'+x['deadline']
     if 'aladdinx' in norm and 'ai창업경진대회' in norm:return 'aladdinx-'+x['deadline']
     return norm+'|'+x['deadline']

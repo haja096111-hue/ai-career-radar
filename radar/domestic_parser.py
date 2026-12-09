@@ -39,7 +39,7 @@ def matched_scope(page,title):
     for i in positions:
         block=[]
         for l in lines[i:i+180]:
-            if len(block)>1 and re.match(r'^(?:관련|추천|인기|다른|최근 본)\s*(?:공모전|대회|활동)',l):break
+            if len(block)>1 and re.match(r'^(?:관련|추천|인기|다른|최근 본)\s*(?:공모전|대회|활동)|^(?:합격\s*자소서|자기소개서\s*(?:예시|첨삭|작성)|합격\s*후기|추천\s*채용|채용\s*정보|커뮤니티\s*인기글)',l):break
             block.append(l)
         blocks.append(block)
     return max(blocks,key=lambda b:sum(bool(PERIOD.match(l) or LABEL.match(l)) for l in b))
@@ -105,13 +105,13 @@ def inspect_domestic(page,title,source,url,today):
     if restriction_reason(eligibility_text(scope)):return None,{'state':'restricted','reason':restriction_reason(eligibility_text(scope))}
     if professional_only(eligibility_text(scope)):return None,{'state':'restricted','reason':'전문가 대상 참가 자격 — 일반인 참여 근거 없음'}
     if PROHIBIT.search(body):return None,{'state':'restricted','reason':'AI restrictions in notice'}
-    if not AI_WORD.search(title) and not ALLOW_AI.search(body):return None,{'state':'unparsed','reason':'AI use not explicitly evidenced'}
+    ai_line=next((l for l in scope[1:] if ALLOW_AI.search(l) and (SUBMIT.search(l) or re.search(r'^(?:공모|출품|응모|작품|제출|대회)\s*(?:주제|분야|내용|조건|요건|방법|형식)',l)) and not re.search(r'자기소개서|자소서|졸업논문|직무역량|합격\s*후기',l)),None)
+    if not AI_WORD.search(title) and not ai_line:return None,{'state':'unparsed','reason':'AI use not evidenced in the actual submission or contest theme'}
     if not SUBMIT.search(body) and not (cat(title)=='자격증' and re.search(r'시험\s*(?:일정|일시|응시)|응시료|검정',body)):return None,{'state':'unparsed','reason':'no evaluated submission evidence'}
     period=labelled_period(scope)
     eligible=labelled_eligibility(scope)
     if not period or not eligible:return None,{'state':'unparsed','reason':'application window or general individual eligibility not evidenced'}
-    ai_match=AI_WORD.search(title) or ALLOW_AI.search(body)
-    ai_evidence=title[:220] if AI_WORD.search(title) else body[max(0,ai_match.start()-24):ai_match.end()+40].strip()
+    ai_evidence=title[:220] if AI_WORD.search(title) else ai_line[:220]
     prize=next((l[:150] for l in scope if re.search(r'총\s*(?:상금|시상금)|시상\s*규모|상품권|기프티콘',l) and re.search(r'\d',l)),'')
     region='부울경 언급' if REGION.search(title+' '+eligible) else '전국·지역 제한 미기재'
     row=dict(id=ident(title),title=title,source=source,url=url,start=period[0],deadline=period[1],eligibility=eligible,region=region,category=cat(title),description='',prize=prize,verified=True,ai_evidence=ai_evidence,application_evidence=period[2])
