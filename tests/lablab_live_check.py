@@ -10,7 +10,7 @@ import json
 s=next(x for x in GLOBAL if x.name=='lablab.build')
 t=now().isoformat(timespec='seconds')
 p=Path('site/data.json');before=p.read_bytes();old=json.loads(before)
-raw,enc,actual=Client(s.url,budget=30).get(s.url)
+raw,enc,actual=Client(s.url,budget=30).get(s.url,limit=6000000)
 page=html_page(raw,enc)
 links={event_url(s,actual,h) for h,label in page.links}-{None}
 assert links,'no live event links'
