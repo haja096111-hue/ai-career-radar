@@ -43,6 +43,11 @@ def validate_dataset(data):
         if date(item['start'],'start')>date(item['deadline'],'deadline'):
             raise ValueError('start after deadline')
         http_url(item['url'],'item.url')
+        if item.get('evidence_origin') is not None:
+            e=item['evidence_origin']
+            if not isinstance(e,dict) or e.get('method')!='matched_notice':raise ValueError('invalid evidence provenance')
+            http_url(e.get('url'),'evidence origin')
+            if not all(isinstance(item.get(k),str) and item[k].strip() for k in ('ai_evidence','application_evidence')):raise ValueError('missing evidence with provenance')
         if 'notice_details' in item:
             from .details import LABELS
             details=item['notice_details']

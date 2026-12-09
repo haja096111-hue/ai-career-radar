@@ -114,5 +114,5 @@ def inspect_domestic(page,title,source,url,today):
     ai_evidence=title[:220] if AI_WORD.search(title) else ai_line[:220]
     prize=next((l[:150] for l in scope if re.search(r'총\s*(?:상금|시상금)|시상\s*규모|상품권|기프티콘',l) and re.search(r'\d',l)),'')
     region='부울경 언급' if REGION.search(title+' '+eligible) else '전국·지역 제한 미기재'
-    row=dict(id=ident(title),title=title,source=source,url=url,start=period[0],deadline=period[1],eligibility=eligible,region=region,category=cat(title),description='',prize=prize,verified=True,ai_evidence=ai_evidence,application_evidence=period[2])
+    row=dict(id=ident(title),title=title,source=source,url=url,start=period[0],deadline=period[1],eligibility=eligible,region=region,category=cat(title),description='',prize=prize,verified=True,ai_evidence=ai_evidence,application_evidence=period[2],evidence_origin={'url':url,'method':'matched_notice'})
     return row,{'state':'confirmed'}
