@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "updated": "2026-12-10T07:59:24+09:00",
+  "updated": "2026-12-10T08:48:16+09:00",
   "health": {
-    "at": "2026-12-10T07:59:24+09:00",
-    "last_success": "2026-12-10T07:59:24+09:00",
+    "at": "2026-12-10T08:48:16+09:00",
+    "last_success": "2026-12-10T08:48:16+09:00",
     "configured": 41,
-    "accessible": 27,
+    "accessible": 28,
     "extracted": 6,
     "failed": [
       "씽굿",
@@ -14,7 +14,6 @@
       "부산시 통합공지",
       "공공데이터포털",
       "전국민 AI 경진대회",
-      "경남 빅데이터 허브",
       "충남청년포털",
       "대전 공공디자인 공모전",
       "광주정보문화산업진흥원",
@@ -25,6 +24,42 @@
     ]
   },
   "events": [
+    {
+      "id": "c102d5a95e9c0f58438a627d330edca2",
+      "kind": "changed",
+      "title": "서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전",
+      "detail": "참가 조건: 대학생, 직장인/일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감 → 대학(원)생, 일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감 / 원문 확인 상태: unconfirmed → confirmed / 공고 세부 근거 변경",
+      "at": "2026-12-10T08:48:16+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+      "item_id": "f989602fea3679cd17d9c294"
+    },
+    {
+      "id": "7f2c16600c64f4a22f4659cf52c988f3",
+      "kind": "changed",
+      "title": "제1회 Cliip Ai 웹툰 영상화 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-10T08:48:16+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38224",
+      "item_id": "e05980aa58ebbd54ccdaa901"
+    },
+    {
+      "id": "a4a8786da92f88e7dc91657ad5eb193a",
+      "kind": "source",
+      "title": "경기도 통합공모",
+      "detail": "수집 실패 또는 접근 제한 · layout_unknown",
+      "at": "2026-12-10T08:48:16+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "59ea3bd6fa281bbcaa239e3c1ebdac94",
+      "kind": "source",
+      "title": "경남 빅데이터 허브",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-10T08:48:16+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "03146f10f8c3604c8f2949e61da04804",
       "kind": "changed",
