@@ -1,0 +1,35 @@
+name: Youth policy API preflight
+on:
+  push:
+    branches: ['dev/youth-policy-api']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Official API security and regression tests
+        run: python -m unittest discover -s tests -p 'test_official_api.py' -v
+      - name: Live Youth Policy source check (counts only)
+        env:
+          YOUTH_POLICY_API_KEY: ${{ secrets.YOUTH_POLICY_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          from radar.official_api import manifest,probe
+          from radar.official_runtime import candidates
+          from radar.official_collect import dryrun
+          spec=next(s for s in manifest()['services'] if s['id']=='04')
+          state,rows=probe(spec)
+          print('YOUTH POLICY LIVE',json.dumps({'state':state,'rows':len(rows),'review_candidates':len(candidates(spec,rows))},ensure_ascii=False))
+          print('PRESERVATION',json.dumps(dryrun([])))
+          if state!='ok' or not rows:raise SystemExit('Live data not confirmed; do not merge')
+          PY

@@ -44,6 +44,24 @@
       "license": "check_document"
     },
     {
+      "id": "04",
+      "name": "온통청년 청년정책",
+      "url": "https://www.youthcenter.go.kr/go/ythip/getPlcy",
+      "secret": "YOUTH_POLICY_API_KEY",
+      "param": "apiKeyNm",
+      "params": {
+        "pageNum": 1,
+        "pageSize": 20,
+        "pageType": "1",
+        "rtnType": "json"
+      },
+      "role": "discovery",
+      "doc": "https://www.youthcenter.go.kr/cmnFooter/openapiIntro/oaiDoc",
+      "license": "review_links_only",
+      "approved_on": "2026-12-09",
+      "expires_on": "2027-12-09"
+    },
+    {
       "id": "06",
       "name": "충남 공모전 공지사항",
       "url": "https://www.chungnam.go.kr/cnbbs/openApiContestNoticeList.do",
@@ -273,11 +291,6 @@
     }
   ],
   "pending": [
-    {
-      "id": "04",
-      "name": "온통청년",
-      "reason": "approval_pending"
-    },
     {
       "id": "05",
       "name": "잡아바",

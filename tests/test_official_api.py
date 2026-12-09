@@ -3,8 +3,8 @@ from unittest.mock import patch
 from radar.official_api import manifest,endpoint,decode,probe
 class OfficialAPITests(unittest.TestCase):
     def test_registry(self):
-        r=manifest();self.assertEqual(len(r['services']),19);self.assertEqual({x['id'] for x in r['pending']},{'04','05'})
-        self.assertEqual(len({x['id'] for x in r['services']}),19)
+        r=manifest();self.assertEqual(len(r['services']),20);self.assertEqual({x['id'] for x in r['pending']},{'05'})
+        self.assertEqual(len({x['id'] for x in r['services']}),20)
         for s in r['services']:
             if s['id']!='01':endpoint(s['url'])
     def test_error_overrides_rows(self):
@@ -105,3 +105,29 @@ class KaggleTransportTests(unittest.TestCase):
         with patch.dict('os.environ',{},clear=True),patch('radar.official_api.build_opener') as opener:
             self.assertEqual(kaggle(),('missing_secret',[]))
             opener.assert_not_called()
+
+class YouthPolicyTests(unittest.TestCase):
+    def test_missing_key(self):
+        s=next(x for x in manifest()['services'] if x['id']=='04')
+        with patch.dict('os.environ',{},clear=True),patch('radar.official_api.fetch') as f:
+            self.assertEqual(probe(s),('missing_secret',[]));f.assert_not_called()
+    def test_schema_error_and_bounded_dedup(self):
+        from radar.official_api import youth_rows
+        self.assertEqual(youth_rows(b'{"resultCode":401,"result":{"youthPolicyList":[]}}'),('provider_error_401',[]))
+        self.assertEqual(youth_rows(b'{"resultCode":200,"result":{}}'),('schema_review',[]))
+        s=next(x for x in manifest()['services'] if x['id']=='04')
+        body=b'{"resultCode":200,"result":{"youthPolicyList":[{"plcyNo":"20250623005400111114","plcyNm":"AI course"}]}}'
+        with patch.dict('os.environ',{'YOUTH_POLICY_API_KEY':'test-only'},clear=True),patch('radar.official_api.fetch',return_value=body) as f:
+            self.assertEqual(len(probe(s)[1]),1);self.assertEqual(f.call_count,5)
+    def test_review_only_and_safe_link(self):
+        from radar.official_collect import map_rows
+        from radar.official_runtime import candidates,safe_notice,verify_candidates
+        s=next(x for x in manifest()['services'] if x['id']=='04')
+        row={'plcyNo':'20250623005400111114','plcyNm':'청년 자격증 지원','aplyUrlAddr':'https://evil.example'}
+        c=candidates(s,[row,row]);self.assertEqual(len(c),1);self.assertEqual(c[0]['status'],'review')
+        self.assertFalse(map_rows(s,[row],'2026-12-09')[0])
+        self.assertEqual(verify_candidates({'candidates':c},'2026-12-09')[2],0)
+        self.assertFalse(safe_notice(c[0]['url']+'?key=x','04'))
+        self.assertEqual(candidates(s,[dict(row,plcyNo='../invalid')]),[])
+        with patch.dict('os.environ',{'YOUTH_POLICY_API_KEY':'test-only'},clear=True):
+            self.assertEqual(candidates(s,[dict(row,plcyNm='AI test-only')]),[])

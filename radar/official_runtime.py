@@ -12,6 +12,7 @@ from .network import Client
 from .source_types import html_page
 from .details import enrich_notice
 MAPPINGS={
+ '04':('plcyNm','plcyNo','https://www.youthcenter.go.kr/',{'www.youthcenter.go.kr'}),
  '02':('biz_pbanc_nm','detl_pg_url','https://www.k-startup.go.kr/',{'k-startup.go.kr','www.k-startup.go.kr'}),
  '08':('bizNm','hopgUrlAddr','https://www.busan.go.kr/',{'busan.go.kr','www.busan.go.kr','young.busan.go.kr','busanyouth.net','www.busanyouth.net'}),
  '09':('pblancNm','pblancUrl','https://www.bizinfo.go.kr/',{'www.bizinfo.go.kr','bizinfo.go.kr'}),
@@ -27,6 +28,8 @@ DIRECT={'01','02','08','10','11'}
 # Official published exam-plan notice, not an API success or an extracted exam schedule.
 REFERENCE_LINKS=[{'source':'Q-Net','title':'2027년도 국가기술자격검정 시행계획 공고','url':'https://www.q-net.or.kr/man004.do?ARTL_SEQ=5283125&BOARD_ID=Q001&gSite=Q&id=man00402&notiType=10','reason':'공식 시행계획 원문 · 종목별 접수일 및 응시자격은 원문 확인'}]
 def safe_notice(url,source):
+    if source=='04':
+        return url if not sensitive(unquote(url)) and re.fullmatch(r'https://www\.youthcenter\.go\.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/[0-9]{10,40}',url) else ''
     if source=='01':
         try:
             p=urlsplit(url)
@@ -49,11 +52,19 @@ def candidates(spec,rows):
             slug=row.get('ref','');title=row.get('title','')
             if not isinstance(slug,str) or not re.fullmatch(r'[a-zA-Z0-9_-]+',slug):continue
             url='https://www.kaggle.com/competitions/'+slug
+        elif sid=='04':
+            title=row.get('plcyNm','');policy_id=row.get('plcyNo','')
+            if not isinstance(policy_id,str) or not re.fullmatch(r'[0-9]{10,40}',policy_id):continue
+            if sensitive(policy_id):continue
+            url='https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/'+policy_id
         elif sid in MAPPINGS:
             tk,uk,_,_=MAPPINGS[sid];title=row.get(tk,'');url=row.get(uk,'')
         else:continue
         if not isinstance(title,str) or not isinstance(url,str) or not title.strip() or len(title)>220 or sensitive(title):continue
-        if EXCLUDED.search(title) or (sid!='01' and not AI_WORD.search(title)):continue
+        if EXCLUDED.search(title):continue
+        if sid=='04':
+            if not (AI_WORD.search(title) or re.search(r'자격증|취업|창업|교육|직무|역량|디지털|공모전|IT',title,re.I)):continue
+        elif sid!='01' and not AI_WORD.search(title):continue
         url=safe_notice(url,sid)
         if not url:continue
         key=canonical_url(url)
@@ -64,11 +75,14 @@ def candidates(spec,rows):
     return out
 def validate_report(report):
     if not isinstance(report,dict) or not isinstance(report.get('results'),list) or not isinstance(report.get('candidates'),list):raise ValueError('invalid API report')
-    if len(report['results'])!=19 or len({x['id'] for x in report['results']})!=19:raise ValueError('API source mismatch')
+    from .official_api import manifest
+    ids={x['id'] for x in manifest()['services']}
+    actual={x['id'] for x in report['results']}
+    if actual not in (ids,ids-{'04'}) or len(report['results'])!=len(actual):raise ValueError('API source mismatch')
     dt.datetime.fromisoformat(report['checked_at'])
     for x in report['results']:
         if not all(type(x.get(k)) is int and x[k]>=0 for k in ('rows','review','accepted')):raise ValueError('invalid API counts')
-    if len(report['candidates'])>190:raise ValueError('candidate limit exceeded')
+    if len(report['candidates'])>200:raise ValueError('candidate limit exceeded')
     for x in report['candidates']:
         if x.get('status')!='review' or not safe_notice(x['url'],x['id']) or not isinstance(x.get('title'),str) or len(x['title'])>220:raise ValueError('invalid review candidate')
     return report
@@ -106,4 +120,4 @@ def public_report(report,old=None,verified=(),checked=0):
     prior.update({canonical_url(x['url']):x for x in report['candidates']})
     for x in verified:prior.pop(canonical_url(x['url']),None)
     return {'reference_links':REFERENCE_LINKS,'checked_at':report['checked_at'],'results':[{k:x[k] for k in ('id','name','role','state','rows','review')} for x in report['results']],
-            'pending':report['pending'],'candidates':list(prior.values())[:190],'verified_count':len(verified),'detail_checked':checked}
+            'pending':report['pending'],'candidates':list(prior.values())[:200],'verified_count':len(verified),'detail_checked':checked}
