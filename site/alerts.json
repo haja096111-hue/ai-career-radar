@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-09T14:12:53+09:00",
+  "updated": "2026-12-09T16:44:21+09:00",
   "health": {
-    "at": "2026-12-09T14:12:53+09:00",
-    "last_success": "2026-12-09T14:12:53+09:00",
+    "at": "2026-12-09T16:44:21+09:00",
+    "last_success": "2026-12-09T16:44:21+09:00",
     "configured": 41,
     "accessible": 28,
     "extracted": 7,
@@ -24,6 +24,42 @@
     ]
   },
   "events": [
+    {
+      "id": "c55ebf0526281352762fd15491dfc131",
+      "kind": "changed",
+      "title": "제1회 Cliip Ai 웹툰 영상화 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-09T16:44:21+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38224",
+      "item_id": "e05980aa58ebbd54ccdaa901"
+    },
+    {
+      "id": "5ecf36511293c0457e43328ed9957fae",
+      "kind": "new",
+      "title": "생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
+      "detail": "신규 발견 · 2026-12-09",
+      "at": "2026-12-09T16:44:21+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38609",
+      "item_id": "411bcb05eb39e2cfde2a7816"
+    },
+    {
+      "id": "7f5ee355eb043c988900975968163da3",
+      "kind": "deadline",
+      "title": "생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
+      "detail": "D-0 · 2026-12-09",
+      "at": "2026-12-09T16:44:21+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38609",
+      "item_id": "411bcb05eb39e2cfde2a7816"
+    },
+    {
+      "id": "0703e2ce8354ca316c61941a72cf114c",
+      "kind": "changed",
+      "title": "2026년 전남광주통합특별시 아름다운 특별시 숲 사진 공모전",
+      "detail": "모집 상태: open → restricted / 원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-09T16:44:21+09:00",
+      "url": "https://linkareer.com/activity/370126",
+      "item_id": "c7bb14bce38af93ca538d8ba"
+    },
     {
       "id": "01aa77a556b93c6042492fd385e6340b",
       "kind": "changed",
