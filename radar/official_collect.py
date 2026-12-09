@@ -25,7 +25,7 @@ HOSTS={'02':{'k-startup.go.kr','www.k-startup.go.kr'},
        '08':{'busan.go.kr','www.busan.go.kr','young.busan.go.kr','busanyouth.net','www.busanyouth.net'}}
 HARD_LIMIT=re.compile(r'사업자등록|사업자\s*등록|법인|중소기업|창업기업|기업\s*대표|예비창업자|재학생|청년|소속|재직|거주|연령|만\s*\d+\s*세|팀\s*필수|제외|제한\s*대상')
 def sensitive(s):
-    return any(os.environ.get(k) and os.environ[k] in s for k in ('DATA_GO_KR_SERVICE_KEY','BIZINFO_API_KEY','KAGGLE_API_TOKEN'))
+    return any(os.environ.get(k) and os.environ[k] in s for k in ('DATA_GO_KR_SERVICE_KEY','BIZINFO_API_KEY','KAGGLE_API_TOKEN','YOUTH_POLICY_API_KEY'))
 def textval(row,key):
     v=row.get(key,'')
     if not isinstance(v,str):return ''

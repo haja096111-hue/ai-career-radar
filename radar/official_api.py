@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
 MAX_BYTES=2_000_000
-HOSTS={'apis.data.go.kr','openapi.q-net.or.kr','c.q-net.or.kr','www.chungnam.go.kr','www.bizinfo.go.kr'}
+HOSTS={'apis.data.go.kr','openapi.q-net.or.kr','c.q-net.or.kr','www.chungnam.go.kr','www.bizinfo.go.kr','www.youthcenter.go.kr'}
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
 
@@ -104,12 +104,34 @@ def kaggle():
     if not isinstance(rows,list) or not all(isinstance(x,dict) and isinstance(x.get('ref'),str) and isinstance(x.get('title'),str) for x in rows):return 'schema_review',[]
     return ('ok' if rows else 'empty'),rows[:20]
 
+def youth_rows(raw):
+    obj=json.loads(raw)
+    if not isinstance(obj,dict):return 'schema_review',[]
+    code=str(obj.get('resultCode',''))
+    if code not in ('200','0','00','0000','SUCCESS'):
+        return 'provider_error_'+(code if re.fullmatch(r'[0-9]{1,5}',code) else 'unknown'),[]
+    result=obj.get('result')
+    rows=result.get('youthPolicyList') if isinstance(result,dict) else None
+    if not isinstance(rows,list) or not all(isinstance(x,dict) and isinstance(x.get('plcyNo'),str) and isinstance(x.get('plcyNm'),str) for x in rows):return 'schema_review',[]
+    return ('ok' if rows else 'empty'),rows
+
+def youth(spec,key):
+    # Bounded read-only first-page searches, no assumptions about application eligibility.
+    unique={}
+    for keyword in ('AI','자격증','취업','창업','교육'):
+        query=dict(spec,params=dict(spec['params'],plcyNm=keyword))
+        state,rows=youth_rows(fetch(query,key))
+        if state not in ('ok','empty'):return state,[]
+        for row in rows[:20]:unique[row['plcyNo']]=row
+    return ('ok' if unique else 'empty'),list(unique.values())
+
 def probe(spec):
     if spec['role']=='spec_pending':return 'spec_pending',[]
     key=os.environ.get(spec['secret'],'') if spec['secret'] else ''
     if spec['secret'] and not key:return 'missing_secret',[]
     try:
         if spec['id']=='01':return kaggle()
+        if spec['id']=='04':return youth(spec,key)
         return decode(fetch(spec,key),spec['id'])
     except HTTPError as exc:return 'http_'+str(exc.code),[]
     except URLError as exc:
@@ -127,7 +149,7 @@ def report():
         for spec,(state,rows) in zip(registry['services'],pool.map(probe,registry['services'])):
             # Field names only, restricted to identifier syntax. Never dump payloads.
             fields=sorted({k for row in rows[:5] for k in row if isinstance(k,str) and re.fullmatch(r'[a-zA-Z_][a-zA-Z0-9_]{0,70}',k)})
-            secrets=[os.environ.get(n,'') for n in ('DATA_GO_KR_SERVICE_KEY','BIZINFO_API_KEY','KAGGLE_API_TOKEN')]
+            secrets=[os.environ.get(n,'') for n in ('DATA_GO_KR_SERVICE_KEY','BIZINFO_API_KEY','KAGGLE_API_TOKEN','YOUTH_POLICY_API_KEY')]
             fields=[f for f in fields if not any(s and s in f for s in secrets)]
             from .official_collect import map_rows
             from .official_runtime import candidates
