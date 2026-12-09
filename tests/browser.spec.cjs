@@ -322,3 +322,11 @@ test('feed failure leaves local reminders and last successful feed visible',asyn
  await init(page);await nav(page,'alerts').click();await expect(page.locator('#alertlist')).toContainText('접근 복구');
  fail=true;await page.locator('#alertrefresh').click();await expect(page.locator('#alerthealth')).toContainText('공개 알림을 불러오지 못했습니다');await expect(page.locator('#alertlist')).toContainText('접근 복구');
 });
+
+test('official API status and review links are separate from verified notices',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,official_apis:{checked_at:'2026-12-03T09:00:00+09:00',results:[{id:'02',name:'K-Startup',state:'ok',rows:20,role:'opportunity',review:20}],pending:[{id:'04',name:'온통청년'}],candidates:[{id:'02',title:'AI 검토 후보',url:'https://www.k-startup.go.kr/view?pbancSn=123',source:'K-Startup',reason:'참가 자격 미확인'}],verified_count:0,detail_checked:0}}}));
+ await page.goto('/#sources');await expect(page.locator('#officialsummary')).toContainText('실제 응답 1/1개');
+ await expect(page.locator('#officialgrid')).toContainText('온통청년');await expect(page.locator('#officialreviews')).toContainText('AI 검토 후보');
+ await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(2);await expect(page.locator('#cards')).not.toContainText('AI 검토 후보');
+});

@@ -1,0 +1,107 @@
+import unittest
+from unittest.mock import patch
+from radar.official_api import manifest,endpoint,decode,probe
+class OfficialAPITests(unittest.TestCase):
+    def test_registry(self):
+        r=manifest();self.assertEqual(len(r['services']),19);self.assertEqual({x['id'] for x in r['pending']},{'04','05'})
+        self.assertEqual(len({x['id'] for x in r['services']}),19)
+        for s in r['services']:
+            if s['id']!='01':endpoint(s['url'])
+    def test_error_overrides_rows(self):
+        self.assertEqual(decode(b'{"response":{"header":{"resultCode":"30"},"body":{"items":[{"title":"x"}]}}}','02'),('provider_error_30',[]))
+    def test_json_xml(self):
+        self.assertEqual(decode(b'{"data":[{"title":"x"}]}','02'),('ok',[{'title':'x'}]))
+        self.assertEqual(decode(b'<response><header><resultCode>00</resultCode></header><body><items><item><title>x</title></item></items></body></response>','03'),('ok',[{'title':'x'}]))
+    def test_empty_and_unknown(self):
+        self.assertEqual(decode(b'{"data":[]}','02'),('empty',[]))
+        with self.assertRaises(ValueError):decode(b'<html>Access denied</html>','02')
+        with self.assertRaises(ValueError):decode(b'<!DOCTYPE x><x/>','02')
+    def test_transport_safety(self):
+        for url in ['http://apis.data.go.kr/a','https://evil.example/a','https://apis.data.go.kr/a?serviceKey=x','https://user@apis.data.go.kr/a']:
+            with self.assertRaises(ValueError):endpoint(url)
+    def test_missing_key_no_request(self):
+        with patch.dict('os.environ',{},clear=True),patch('radar.official_api.fetch') as fetch:
+            self.assertEqual(probe(manifest()['services'][1]),('missing_secret',[]));fetch.assert_not_called()
+    def test_pending_no_request(self):
+        s=next(s for s in manifest()['services'] if s['id']=='19')
+        with patch('radar.official_api.fetch') as fetch:
+            self.assertEqual(probe(s),('spec_pending',[]));fetch.assert_not_called()
+
+class OfficialMapperTests(unittest.TestCase):
+    def fixture(self):
+        s=next(x for x in manifest()['services'] if x['id']=='02')
+        r={'biz_pbanc_nm':'AI 개발 지원사업','detl_pg_url':'https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?pbancSn=123','pbanc_rcpt_bgng_dt':'20261201','pbanc_rcpt_end_dt':'20261231','aply_trgt_ctnt':'국민 누구나, 개인 신청 가능','supt_regin':'전국','rcrt_prgs_yn':'Y'}
+        return s,r
+    def test_mapper_and_restrictions(self):
+        from radar.official_collect import map_row
+        s,r=self.fixture()
+        self.assertEqual(map_row(s,r,'2026-12-09')['category'],'지원사업')
+        for change in [{'aply_trgt_ctnt':'대학생만'},{'biz_trgt_age':'만 39세 이하'},{'aply_excl_trgt_ctnt':'기업 제외 등 별도 확인'},{'detl_pg_url':'https://evil.example/a?pbancSn=1'},{'detl_pg_url':'https://www.k-startup.go.kr/a?serviceKey=secret'},{'pbanc_rcpt_end_dt':'20261231235959'},{'pbanc_rcpt_end_dt':'20261208'},{'rcrt_prgs_yn':'N'}]:
+            self.assertIsNone(map_row(s,dict(r,**change),'2026-12-09'),change)
+    def test_reference_and_license_not_published(self):
+        from radar.official_collect import map_rows
+        _,r=self.fixture()
+        for id in ['03','09','13','17','19','20','21']:
+            s=next(s for s in manifest()['services'] if s['id']==id)
+            self.assertFalse(map_rows(s,[r],'2026-12-09')[0])
+    def test_real_snapshot_dryrun_does_not_write(self):
+        from radar.official_collect import dryrun,map_row
+        s,r=self.fixture()
+        a=dryrun([map_row(s,r,'2026-12-09')])
+        self.assertEqual(a['missing_ids'],0)
+
+class OfficialRuntimeTests(unittest.TestCase):
+    def test_candidates_safe_and_not_automatically_verified(self):
+        from radar.official_runtime import candidates,safe_notice
+        spec=next(x for x in manifest()['services'] if x['id']=='10')
+        r={'subject':'AI 기술 지원사업 공고','viewUrl':'https://www.msit.go.kr/view.do?id=123'}
+        c=candidates(spec,[r,r]);self.assertEqual(len(c),1);self.assertEqual(c[0]['status'],'review')
+        for url in ['https://evil.example/view?id=123','https://www.msit.go.kr/view?serviceKey=hidden','https://www.msit.go.kr/view?url=https://evil.example']:
+            self.assertFalse(safe_notice(url,'10'))
+    def test_reference_never_candidate(self):
+        from radar.official_runtime import candidates
+        spec=next(x for x in manifest()['services'] if x['id']=='20')
+        self.assertEqual(candidates(spec,[{'title':'AI 연구','url':'https://www.msit.go.kr/view?id=123'}]),[])
+
+    def test_direct_detail_checks_require_evidence(self):
+        from radar.official_runtime import verify_candidates
+        class Fake:
+            def __init__(self,*args,**kwargs):pass
+            def get(self,url):
+                return ('<h1>AI 제조 공모전</h1><p>접수기간: 2026.12.01 ~ 2026.12.31</p><p>참가자격: 국민 누구나, 개인 참가</p><p>AI 기술 활용 결과물 제출</p>'.encode(),'utf-8',url)
+        x={'id':'10','title':'AI 제조 공모전','url':'https://www.msit.go.kr/view?id=123','source':'과기정통부','status':'review'}
+        found,obs,checked=verify_candidates({'candidates':[x]},'2026-12-09',Fake)
+        self.assertEqual(checked,1);self.assertEqual(len(found),1);self.assertEqual(found[0]['verified'],True)
+        class Restricted(Fake):
+            def get(self,url):
+                raw,enc,u=super().get(url)
+                return raw.decode().replace('국민 누구나, 개인 참가','대학생만').encode(),enc,u
+        self.assertFalse(verify_candidates({'candidates':[x]},'2026-12-09',Restricted)[0])
+
+class KaggleTransportTests(unittest.TestCase):
+    def test_read_only_sdk_endpoint_and_no_secret_in_url(self):
+        import json
+        from radar.official_api import kaggle,KAGGLE_LIST
+        with patch.dict('os.environ',{'KAGGLE_API_TOKEN':'test-token'},clear=True),patch('radar.official_api.build_opener') as opener:
+            response=opener.return_value.open.return_value.__enter__.return_value
+            response.read.return_value=b'{"competitions":[{"ref":"ai-competition","title":"AI competition"}]}'
+            state,rows=kaggle()
+            self.assertEqual((state,len(rows)),('ok',1))
+            req=opener.return_value.open.call_args.args[0]
+            self.assertEqual(req.full_url,KAGGLE_LIST)
+            self.assertEqual(req.get_method(),'POST')
+            self.assertEqual(req.get_header('Authorization'),'Bearer test-token')
+            self.assertEqual(json.loads(req.data)['pageSize'],20)
+    def test_error_not_false_success(self):
+        from radar.official_api import kaggle
+        with patch.dict('os.environ',{'KAGGLE_API_TOKEN':'test-token'},clear=True),patch('radar.official_api.build_opener') as opener:
+            response=opener.return_value.open.return_value.__enter__.return_value
+            response.read.return_value=b'{"code":401,"message":"denied"}'
+            self.assertEqual(kaggle(),('http_401',[]))
+            response.read.return_value=b'{"unrecognized":[]}'
+            self.assertEqual(kaggle(),('schema_review',[]))
+    def test_no_key_no_network(self):
+        from radar.official_api import kaggle
+        with patch.dict('os.environ',{},clear=True),patch('radar.official_api.build_opener') as opener:
+            self.assertEqual(kaggle(),('missing_secret',[]))
+            opener.assert_not_called()

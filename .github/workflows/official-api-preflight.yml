@@ -1,0 +1,38 @@
+name: Phase 12 Official API preflight
+on:
+  push:
+    branches: ['dev/phase12-official-api']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase12-api-preflight
+  cancel-in-progress: true
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/dev/phase12-official-api'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Security and parser tests
+        run: python -m unittest discover -s tests -p 'test_official_api.py' -v
+      - name: Real API calls (sanitized counts only)
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+          BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: python -m radar.official_api
+      - name: Verify actual original notices and historical preservation (no credentials)
+        run: PYTHONPATH=. python tests/official_live_check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-api-preflight
+          path: official-api-preflight.json
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "id": "01",
+      "name": "Kaggle",
+      "url": "https://api.kaggle.com/v1/competitions.CompetitionApiService/ListCompetitions",
+      "secret": "KAGGLE_API_TOKEN",
+      "param": "",
+      "params": {
+        "pageSize": 20
+      },
+      "role": "discovery",
+      "doc": "https://github.com/Kaggle/kaggle-sdk-python/blob/main/kagglesdk/competitions/services/competition_api_service.py",
+      "license": "provider_terms_review"
+    },
+    {
+      "id": "02",
+      "name": "K-Startup",
+      "url": "https://apis.data.go.kr/B552735/kisedKstartupService02/getAnnouncementInformation02",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "page": 1,
+        "perPage": 20,
+        "returnType": "json",
+        "cond[rcrt_prgs_yn::EQ]": "Y"
+      },
+      "role": "opportunity",
+      "doc": "https://www.data.go.kr/data/15125364/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "03",
+      "name": "Q-Net 시험정보",
+      "url": "https://openapi.q-net.or.kr/api/service/rest/InquiryTestInformationNTQSVC/getJMList",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "jmCd": "1320"
+      },
+      "role": "reference",
+      "doc": "https://www.data.go.kr/data/15003029/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "06",
+      "name": "충남 공모전 공지사항",
+      "url": "https://www.chungnam.go.kr/cnbbs/openApiContestNoticeList.do",
+      "secret": "",
+      "param": "",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20
+      },
+      "role": "discovery",
+      "doc": "https://www.data.go.kr/data/15096617/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "07",
+      "name": "충남 공모일정",
+      "url": "https://www.chungnam.go.kr/cnbbs/openApiMainFxList.do",
+      "secret": "",
+      "param": "",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20
+      },
+      "role": "reference",
+      "doc": "https://www.data.go.kr/data/15096616/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "08",
+      "name": "부산 청년지원",
+      "url": "https://apis.data.go.kr/6260000/YouthSupProgService/getYouthSupProg",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20,
+        "resultType": "json"
+      },
+      "role": "opportunity",
+      "doc": "https://www.data.go.kr/data/15163604/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "09",
+      "name": "기업마당 공공데이터",
+      "url": "https://apis.data.go.kr/1421000/bizinfo/pblancBsnsService",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20,
+        "dataType": "json"
+      },
+      "role": "discovery",
+      "doc": "https://www.data.go.kr/data/15157820/openapi.do",
+      "license": "KOGL-3"
+    },
+    {
+      "id": "10",
+      "name": "과기정통부 사업공고",
+      "url": "https://apis.data.go.kr/1721000/msitannouncementinfo/businessAnnouncMentList",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "ServiceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20,
+        "returnType": "json"
+      },
+      "role": "discovery",
+      "doc": "https://www.data.go.kr/data/15074634/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "11",
+      "name": "중기부 사업공고",
+      "url": "https://apis.data.go.kr/1421000/mssBizService_v2/getbizList_v2",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20
+      },
+      "role": "discovery",
+      "doc": "https://www.data.go.kr/data/15113297/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "12",
+      "name": "국고보조금",
+      "url": "https://apis.data.go.kr/1051000/MoefOpenAPI2025/T_OPD_ASBS_PBNS_UNITY",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20,
+        "resultType": "json",
+        "bsnsyear": "CURRENT_YEAR"
+      },
+      "role": "discovery",
+      "doc": "https://www.data.go.kr/data/15156853/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "13",
+      "name": "국가자격 계열",
+      "url": "https://openapi.q-net.or.kr/api/service/rest/InquirySeriesSVC/getRule",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "ServiceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20
+      },
+      "role": "reference",
+      "doc": "https://www.data.go.kr/data/15064868/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "14",
+      "name": "국가자격 관심자격",
+      "url": "https://openapi.q-net.or.kr/api/service/rest/InquiryAttenQualSVC/getList",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "ServiceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20
+      },
+      "role": "reference",
+      "doc": "https://www.data.go.kr/data/15064547/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "15",
+      "name": "기능경기 관련 정보",
+      "url": "https://openapi.q-net.or.kr/api/service/rest/InquirySkillCmpSVC/getList",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "ServiceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20
+      },
+      "role": "reference",
+      "doc": "https://www.data.go.kr/data/15064898/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "16",
+      "name": "기업마당 직접",
+      "url": "https://www.bizinfo.go.kr/uss/rss/bizinfoApi.do",
+      "secret": "BIZINFO_API_KEY",
+      "param": "crtfcKey",
+      "params": {
+        "dataType": "rss",
+        "searchCnt": 20
+      },
+      "role": "discovery",
+      "doc": "https://www.bizinfo.go.kr/apiDetail.do?id=bizinfoApi",
+      "license": "provider_terms_review"
+    },
+    {
+      "id": "17",
+      "name": "행사정보",
+      "url": "https://apis.data.go.kr/B554618/bizinfo/eventService",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20,
+        "dataType": "json"
+      },
+      "role": "discovery",
+      "doc": "https://www.data.go.kr/data/15160998/openapi.do",
+      "license": "KOGL-3"
+    },
+    {
+      "id": "18",
+      "name": "사회적기업진흥원",
+      "url": "https://apis.data.go.kr/B552745/pmPbancService/pmPbancList",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20
+      },
+      "role": "discovery",
+      "doc": "https://www.data.go.kr/data/15165134/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "19",
+      "name": "일학습병행 신기술",
+      "url": "https://apis.data.go.kr/B490007/compUnit",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {},
+      "role": "spec_pending",
+      "doc": "https://www.data.go.kr/data/15114413/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "20",
+      "name": "NCS 기준정보",
+      "url": "https://apis.data.go.kr/B490007/hrdkapi/NCS001",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20
+      },
+      "role": "reference",
+      "doc": "https://www.data.go.kr/data/15128213/openapi.do",
+      "license": "check_document"
+    },
+    {
+      "id": "21",
+      "name": "과정평가형 시험기준",
+      "url": "https://c.q-net.or.kr/openapi/ExamStd/cosejmlist.do",
+      "secret": "DATA_GO_KR_SERVICE_KEY",
+      "param": "serviceKey",
+      "params": {
+        "pageNo": 1,
+        "numOfRows": 20,
+        "type": "json"
+      },
+      "role": "reference",
+      "doc": "https://www.data.go.kr/data/15150358/openapi.do",
+      "license": "check_document"
+    }
+  ],
+  "pending": [
+    {
+      "id": "04",
+      "name": "온통청년",
+      "reason": "approval_pending"
+    },
+    {
+      "id": "05",
+      "name": "잡아바",
+      "reason": "individual_and_ip_pending"
+    }
+  ]
+}
