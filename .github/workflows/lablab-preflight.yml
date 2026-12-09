@@ -1,0 +1,21 @@
+name: Phase 15 official lablab preflight
+on:
+  push:
+    branches: ['dev/phase15-lablab-official']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/dev/phase15-lablab-official'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_lablab_source.py' -v
+      - run: PYTHONPATH=. python tests/lablab_live_check.py
