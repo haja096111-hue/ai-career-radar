@@ -1,0 +1,39 @@
+name: Q-Net transport preflight
+on:
+  push:
+    branches: ['dev/qnet-transport-recovery']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/dev/qnet-transport-recovery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scoped retry regression tests
+        run: python -m unittest discover -s tests -p 'test_*api*.py' -v
+      - name: Credential-free DNS, TCP and TLS diagnostics
+        run: PYTHONPATH=. python tests/qnet_network_check.py
+      - name: Official public schedule fallback (reference only)
+        run: PYTHONPATH=. python tests/qnet_schedule_check.py
+      - name: Real legacy Q-Net calls (states and counts only)
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+        run: |
+          python - <<'PY'
+          from radar.official_api import manifest,probe
+          from concurrent.futures import ThreadPoolExecutor
+          specs=[s for s in manifest()['services'] if s['id'] in ('03','13','14','15')]
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              results=list(pool.map(probe,specs))
+          for s,(state,rows) in zip(specs,results):
+              print(s['id'],state,'rows',len(rows),flush=True)
+          assert len(results)==4 and all(state in ('ok','empty') for state,rows in results), 'Q-Net transport remains unresolved'
+          PY
