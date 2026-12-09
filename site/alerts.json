@@ -1,22 +1,25 @@
 {
   "version": 1,
-  "updated": "2026-12-09T17:14:34+09:00",
+  "updated": "2026-12-09T20:10:38+09:00",
   "health": {
-    "at": "2026-12-09T17:14:34+09:00",
-    "last_success": "2026-12-09T17:14:34+09:00",
+    "at": "2026-12-09T20:10:38+09:00",
+    "last_success": "2026-12-09T20:10:38+09:00",
     "configured": 41,
-    "accessible": 28,
+    "accessible": 25,
     "extracted": 6,
     "failed": [
       "씽굿",
       "DACON",
+      "소통24 공모전",
       "경기도 통합공모",
       "부산시 통합공지",
       "공공데이터포털",
       "전국민 AI 경진대회",
+      "경남 빅데이터 허브",
       "충남청년포털",
       "대전 공공디자인 공모전",
       "광주정보문화산업진흥원",
+      "기업마당 AI 지원사업",
       "Devpost AI",
       "Zindi",
       "EvalAI",
@@ -24,6 +27,96 @@
     ]
   },
   "events": [
+    {
+      "id": "5228bf6668efc0a30a955792fdaa6e7e",
+      "kind": "changed",
+      "title": "서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전",
+      "detail": "참가 조건: 대학생, 직장인/일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감 → 대학(원)생, 일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감 / 원문 확인 상태: unconfirmed → confirmed / 공고 세부 근거 변경",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+      "item_id": "f989602fea3679cd17d9c294"
+    },
+    {
+      "id": "ffd4b8bf16624d291fb1104524f826a2",
+      "kind": "changed",
+      "title": "제1회 Cliip Ai 웹툰 영상화 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38224",
+      "item_id": "e05980aa58ebbd54ccdaa901"
+    },
+    {
+      "id": "475ddb6ec151dc4f51fce8dc0bcd5657",
+      "kind": "changed",
+      "title": "【서울특별시】 2027 서울국제정원박람회 작가정원 작품공모",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://modu.go.kr/front/epilogue/epilogueBbsViewPage.do?bbs_id=f2754a2aa7aa4ad0863cc1cf7ae424f1&searchkey=&searchtxt=&miv_pageNo=",
+      "item_id": "42bc3a17bb877b88c44d6eaf"
+    },
+    {
+      "id": "172f28579c56d652e67085518a78c3b5",
+      "kind": "changed",
+      "title": "생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38609",
+      "item_id": "411bcb05eb39e2cfde2a7816"
+    },
+    {
+      "id": "6082f620a53e142dd16b4cbf59f31d6a",
+      "kind": "changed",
+      "title": "2026 AI 플레이 콘텐츠 제작 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/37931",
+      "item_id": "fed8d0c973b90dc9a5c6dc56"
+    },
+    {
+      "id": "df726402655fb4b4693373094c23eab1",
+      "kind": "source",
+      "title": "소통24 공모전",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "94322a3b82233ea279a92b9b72d8f3ec",
+      "kind": "source",
+      "title": "경기도 통합공모",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "e7b0726487948643571cf881935c4321",
+      "kind": "source",
+      "title": "공공데이터포털",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "537a41acecc503f549bfeb09e7075cbe",
+      "kind": "source",
+      "title": "경남 빅데이터 허브",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "ebd17d6be1d27558ee969f1ce0e103de",
+      "kind": "source",
+      "title": "기업마당 AI 지원사업",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-09T20:10:38+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "02ffae114cd614563eb295889bd83efa",
       "kind": "changed",
