@@ -83,6 +83,7 @@ function renderOfficial(){
  s.textContent=(stale?'이전 수집 기록 · 재확인 필요 · ':'')+'실제 응답 '+good.length+'/'+o.results.length+'개 · 응답 행 '+raw+'건 · 원문 검증 공고 '+(o.verified_count||0)+'건 · 확인 '+o.checked_at;
  for(const x of o.results){let n=el('div',null,'sourceitem'),status=x.state==='ok'?'데이터 응답 성공':x.state==='empty'?'정상 빈 응답':x.state==='spec_pending'?'상세 명세 확인 필요':x.state==='missing_secret'?'인증키 미등록':'호출 오류 · '+x.state;n.append(el('strong',status,good.includes(x)?'':'fail'),el('h3',x.name),el('small','원본 응답 '+x.rows+'건 · '+(x.role==='reference'?'참고 데이터':'공고 탐색/검증 대상')));g.append(n)}
  for(const x of o.pending||[]){let n=el('div',null,'sourceitem');n.append(el('strong','신청/조건 확인 대기'),el('h3',x.name));g.append(n)}
+ if(o.verification_outcomes){const count=o.verification_outcomes;s.textContent+=' · 원문 확인 '+(o.detail_checked||0)+'건 · 접근 미확인 '+(count.access_unconfirmed||0)+'건 · 조건/근거 재검토 '+((count.evidence_missing||0)+(count.title_missing||0)+(count.date_conflict||0))+'건';}
  const youth=(o.candidates||[]).filter(x=>x.id==='04');if(youth.length)renderYouthMatch(r,youth,stale);
  for(const x of (o.candidates||[]).filter(x=>x.id!=='04')){let n=el('div',null,'sourceitem');n.append(link(x.title+' ↗',x.url),el('small',x.source),el('small',x.reason));r.append(n)}
  if(!r.children.length)r.append(el('p','현재 확보된 원문 링크 후보가 없습니다.','note'))

@@ -153,3 +153,43 @@ class YouthExpansionTests(unittest.TestCase):
             self.assertEqual(probe({'id':'03'})[0],'ok');self.assertEqual(f.call_count,2)
         with patch('radar.official_api.probe_once',return_value=('timeout',[])) as f:
             self.assertEqual(probe({'id':'04'})[0],'timeout');self.assertEqual(f.call_count,1)
+
+class EvidenceGateTests(unittest.TestCase):
+    def row(self,id='10',suffix='123',title='AI 제조 공모전'):
+        host={'10':'www.msit.go.kr','11':'www.mss.go.kr','02':'www.k-startup.go.kr'}[id]
+        return {'id':id,'title':title,'url':'https://'+host+'/view?id='+suffix,'source':'test','status':'review'}
+    def test_fair_bounded_queue_and_generic_contest(self):
+        from radar.official_runtime import verification_queue,candidates
+        rows=[self.row(suffix=str(i)) for i in range(10)]+[self.row('11'),self.row('02')]
+        queue=list(verification_queue(rows))
+        self.assertEqual([x['id'] for x in queue[:3]],['10','11','02'])
+        self.assertEqual(len(queue),6)
+        spec=next(x for x in manifest()['services'] if x['id']=='10')
+        self.assertEqual(len(candidates(spec,[{'subject':'전국 아이디어 공모전','viewUrl':'https://www.msit.go.kr/view?id=123'}])),1)
+    def test_expired_conflicting_and_redirect_are_not_promoted(self):
+        from radar.official_runtime import verify_candidates
+        row=self.row()
+        class Fake:
+            def __init__(self,*a,**kw):pass
+            def get(self,url):
+                return ('<h1>AI 제조 공모전</h1><p>접수기간: 2026.12.01 ~ 2026.12.31</p><p>참가자격: 국민 누구나, 개인 참가</p><p>AI 기술 활용 결과물 제출</p>'.encode(),'utf-8',url)
+        for kind in ('expired','conflict','redirect','valid'):
+            class Variant(Fake):
+                def get(self,url):
+                    raw,enc,u=super().get(url)
+                    if kind=='conflict':raw+=b'<p>'+('접수기간: 2026.12.01 ~ 2026.12.20').encode()+b'</p>'
+                    if kind=='redirect':u='https://www.msit.go.kr/view?id=999'
+                    return raw,enc,u
+            audit={};found,_,checked=verify_candidates({'candidates':[row]},'2027-01-01' if kind=='expired' else '2026-12-10',Variant,audit)
+            self.assertEqual(checked,1)
+            self.assertEqual(len(found),int(kind=='valid'))
+            self.assertEqual(next(iter(audit.values())),{'expired':'closed','conflict':'date_conflict','redirect':'redirect_review','valid':'verified'}[kind])
+    def test_youth_original_is_review_only(self):
+        from radar.official_runtime import verify_candidates
+        x={'id':'04','title':'청년 자격증 지원사업','url':'https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261101005400214673','source':'온통청년','status':'review','conditions':{'period':'rolling','extra_review':True}}
+        class Fake:
+            def __init__(self,*a,**kw):pass
+            def get(self,url):
+                return ('<h1>청년 자격증 지원사업</h1><p>신청기간: 2026.12.01 ~ 2026.12.31</p><p>지원대상: 국민 누구나, 개인 신청</p>'.encode(),'utf-8',url)
+        audit={};found,_,checked=verify_candidates({'candidates':[x]},'2026-12-10',Fake,audit)
+        self.assertEqual((found,checked),([],1));self.assertEqual(next(iter(audit.values())),'policy_conditions_found')
