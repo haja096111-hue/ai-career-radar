@@ -46,6 +46,9 @@ jobs:
         run: PYTHONPATH=. python tests/phase13_audit.py
       - name: Build normalized SQLite from actual catalog
         run: python -m radar.catalog_db /tmp/production-data.json /tmp/radar-catalog.sqlite3
+      - name: Actual YBM official notice and historical ID gate
+        if: startsWith(github.ref, 'refs/heads/dev/phase13-ybm')
+        run: PYTHONPATH=. python tests/ybm_live_check.py
       - name: Install browser tests
         run: npm install --no-audit --no-fund
       - name: Install Chromium
