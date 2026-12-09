@@ -154,6 +154,6 @@ def inspect_detail(page,title,source,url,today):
         m=LABEL.match(line)
         if m:
             value=m.group(1) or (scope[i+1] if i+1<len(scope) else '')
-            if RESTRICT.search(value) or re.search(r'학교\s*소속\s*구성원|교육청.{0,60}(?:산하기관|소속)',value):
+            if restriction_reason(value) or RESTRICT.search(value) or re.search(r'학교\s*소속\s*구성원|교육청.{0,60}(?:산하기관|소속)',value):
                 return None,{'state':'restricted','reason':value[:200]}
     return None,{'state':'unparsed','reason':'eligibility or submission requirements not confirmed'}

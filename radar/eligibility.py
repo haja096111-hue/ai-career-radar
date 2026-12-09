@@ -6,8 +6,20 @@ GENERAL=re.compile(r'국민\s*누구나|전\s*국민|대한민국\s*국민|일�
 def clean_evidence(s):
     # Related cards on contest portals must not contribute eligibility or dates.
     return re.split(r'(?:▶\s*)?접수\s*\d{1,2}[.]\d{1,2}\s*[~～]\s*\d{1,2}[.]\d{1,2}\s*심사|(?:관련|추천|인기|다른|최근 본)\s*(?:공모전|대회|활동)',s or '',maxsplit=1)[0].strip()
+# Explicit narrower conditions override a generic listing badge.
+CONDITION_RULES=(
+ (re.compile(r'사학연금\s*(?:가입\s*고객|가입자|가입\s*교직원)|(?:재직\s*교직원|연금\s*수급자)\s*(?:대상|한정|만)'), '사학연금 가입·재직·수급 요건 확인 필요'),
+ (re.compile(r'(?:\d\s*순위|[일이삼]\s*순위)\s*[^/\n]{0,60}(?:재학생|청년|지역\s*주민|거주자)'), '재학·지역·연령 우선선발 조건 확인 필요'),
+ (re.compile(r'(?:팀당|팀\s*구성|팀원\s*수|팀\s*인원)\s*[:：]?\s*(?:[2-9]|두|세|네)\s*(?:[~～\-]\s*[2-9]\s*)?(?:명|인)(?!\s*(?:이하|이내|미만))'), '최소 팀원 요건 확인 필요'),
+)
+def conditional_reason(text):
+    text=clean_evidence(text)
+    for pattern,reason in CONDITION_RULES:
+        if pattern.search(text):return reason
+    return ''
 def restriction_reason(text):
     text=clean_evidence(text)
+    if conditional_reason(text):return conditional_reason(text)
     if NO_GENERAL.search(text):return '명시된 연령·소속·개인 참가 또는 이수 요건 확인 필요'
     # Generic portal badges must not override a narrower actual eligibility sentence.
     for section in text.split(' / '):
@@ -17,4 +29,5 @@ def restriction_reason(text):
     return ''
 def item_restriction(row):
     if row.get('scope')=='global':return ''
-    return restriction_reason(row.get('eligibility','')) or restriction_reason((row.get('notice_details') or {}).get('eligibility',{}).get('text',''))
+    details=row.get('notice_details') or {}
+    return restriction_reason(row.get('eligibility','')) or restriction_reason(details.get('eligibility',{}).get('text','')) or conditional_reason(details.get('team',{}).get('text',''))

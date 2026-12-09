@@ -43,6 +43,7 @@ def validate_dataset(data):
         if date(item['start'],'start')>date(item['deadline'],'deadline'):
             raise ValueError('start after deadline')
         http_url(item['url'],'item.url')
+        if 'eligibility_condition' in item and (not isinstance(item['eligibility_condition'],str) or not item['eligibility_condition'].strip()):raise ValueError('invalid eligibility condition')
         if item.get('evidence_origin') is not None:
             e=item['evidence_origin']
             if not isinstance(e,dict) or e.get('method')!='matched_notice':raise ValueError('invalid evidence provenance')
