@@ -30,7 +30,7 @@ for s in PHASE14_BOARDS:
         if result['status'] not in ('ok','no_matching','partial'):failures.append(s.name)
         found.extend(rows);observations.update(result.get('observations',{}))
     except Exception as exc:
-        print(s.name,'FAILED',type(exc).__name__,flush=True)
+        print(s.name,'FAILED',type(exc).__name__,str(exc)[:160],flush=True)
         failures.append(s.name)
 items,added,_=reconcile(old['items'],[],found,observations,t,t[:10])
 validate_dataset(dict(old,items=items))

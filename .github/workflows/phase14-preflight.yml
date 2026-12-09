@@ -19,5 +19,7 @@ jobs:
           python-version: '3.12'
       - name: Source URL and bounds regression
         run: python -m unittest discover -s tests -p 'test_phase14_boards.py' -v
+      - name: Inspect actual Gangwon listing structure (read-only)
+        run: PYTHONPATH=. python tests/gangwon_structure_check.py
       - name: Real official listings, details and historical preservation
         run: PYTHONPATH=. python tests/phase14_live_check.py
