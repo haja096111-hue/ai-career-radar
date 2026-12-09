@@ -38,3 +38,11 @@ DOMESTIC += [
 DOMESTIC += [
  Source('AICE 자격시험','https://aice.study/board/notice/list',r'^/board/notice/detail/\d+/?(?:\?|$)',max_pages=1,max_details=10,known_limit=4,discovery_urls=('https://aice.study/certi/examSchedule',),seed_links=(('https://aice.study/board/notice/detail/14641','2026년 AICE 정기시험(Professional) 일정 변경 및 필독 안내'),),broad=True,render_js=True,group='자격증 공식기관'),
 ]
+
+# PHASE 14 first increment: verified public listing/detail URL structures.
+# No seed records; active eligibility, AI and application evidence gates are unchanged.
+PHASE14_BOARDS=[
+ Source('인천시 공식 공모전','https://www.incheon.go.kr/IC020901',r'^/IC020901/viewPssrpGuidance\?(?:[^&]+&)*pssrpSn=[1-9]\d*(?:&|$)',max_pages=2,max_details=6,known_limit=3,broad=True,group='지자체'),
+ Source('강원도 공식 고시공고','https://state.gwd.go.kr/portal/bulletin/notification',r'^/portal/bulletin/notification\?(?:[^&]+&)*articleSeq=[1-9]\d*(?:&|$)',max_pages=2,max_details=6,known_limit=3,broad=True,group='지자체'),
+]
+DOMESTIC += PHASE14_BOARDS
