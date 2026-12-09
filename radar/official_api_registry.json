@@ -4,12 +4,14 @@
     {
       "id": "01",
       "name": "Kaggle",
-      "url": "https://www.kaggle.com/competitions",
+      "url": "https://api.kaggle.com/v1/competitions.CompetitionApiService/ListCompetitions",
       "secret": "KAGGLE_API_TOKEN",
       "param": "",
-      "params": {},
+      "params": {
+        "pageSize": 20
+      },
       "role": "discovery",
-      "doc": "https://github.com/Kaggle/kaggle-cli/blob/main/docs/competitions.md",
+      "doc": "https://github.com/Kaggle/kaggle-sdk-python/blob/main/kagglesdk/competitions/services/competition_api_service.py",
       "license": "provider_terms_review"
     },
     {

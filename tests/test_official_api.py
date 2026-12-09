@@ -77,3 +77,31 @@ class OfficialRuntimeTests(unittest.TestCase):
                 raw,enc,u=super().get(url)
                 return raw.decode().replace('국민 누구나, 개인 참가','대학생만').encode(),enc,u
         self.assertFalse(verify_candidates({'candidates':[x]},'2026-12-09',Restricted)[0])
+
+class KaggleTransportTests(unittest.TestCase):
+    def test_read_only_sdk_endpoint_and_no_secret_in_url(self):
+        import json
+        from radar.official_api import kaggle,KAGGLE_LIST
+        with patch.dict('os.environ',{'KAGGLE_API_TOKEN':'test-token'},clear=True),patch('radar.official_api.build_opener') as opener:
+            response=opener.return_value.open.return_value.__enter__.return_value
+            response.read.return_value=b'{"competitions":[{"ref":"ai-competition","title":"AI competition"}]}'
+            state,rows=kaggle()
+            self.assertEqual((state,len(rows)),('ok',1))
+            req=opener.return_value.open.call_args.args[0]
+            self.assertEqual(req.full_url,KAGGLE_LIST)
+            self.assertEqual(req.get_method(),'POST')
+            self.assertEqual(req.get_header('Authorization'),'Bearer test-token')
+            self.assertEqual(json.loads(req.data)['pageSize'],20)
+    def test_error_not_false_success(self):
+        from radar.official_api import kaggle
+        with patch.dict('os.environ',{'KAGGLE_API_TOKEN':'test-token'},clear=True),patch('radar.official_api.build_opener') as opener:
+            response=opener.return_value.open.return_value.__enter__.return_value
+            response.read.return_value=b'{"code":401,"message":"denied"}'
+            self.assertEqual(kaggle(),('http_401',[]))
+            response.read.return_value=b'{"unrecognized":[]}'
+            self.assertEqual(kaggle(),('schema_review',[]))
+    def test_no_key_no_network(self):
+        from radar.official_api import kaggle
+        with patch.dict('os.environ',{},clear=True),patch('radar.official_api.build_opener') as opener:
+            self.assertEqual(kaggle(),('missing_secret',[]))
+            opener.assert_not_called()

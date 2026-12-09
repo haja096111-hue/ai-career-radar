@@ -2,7 +2,7 @@
 No secret, raw body, URL query, exception text, or PII is printed or persisted.
 Reference records and unverified notices must not enter the public catalog.
 """
-import csv, datetime as dt, io, json, os, re, subprocess
+import datetime as dt, json, os, re
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -86,24 +86,23 @@ def decode(raw,source):
         if not re.search(rb'"data"\s*:\s*\[\s*\]|"items"\s*:\s*\[\s*\]|<resultCode>0{1,4}</resultCode>|"resultCode"\s*:\s*"?0{1,4}"?',raw):return 'schema_review',[]
     return ('ok' if rows else 'empty'),rows
 
+KAGGLE_LIST='https://api.kaggle.com/v1/competitions.CompetitionApiService/ListCompetitions'
 def kaggle():
-    if not os.environ.get('KAGGLE_API_TOKEN'):return 'missing_secret',[]
-    # Do not inherit other repository secrets into the external CLI process.
-    env={k:v for k,v in os.environ.items() if k in ('PATH','HOME','LANG','LC_ALL','KAGGLE_API_TOKEN','SYSTEMROOT')}
-    p=subprocess.run(['kaggle','competitions','list','--csv'],env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=45,check=False)
-    if p.returncode:
-        msg=(p.stderr+p.stdout).lower()
-        if re.search(rb'401|unauthorized|invalid.{0,20}token|authentication required|invalid credentials',msg):return 'cli_auth_error',[]
-        if re.search(rb'403|forbidden',msg):return 'cli_forbidden',[]
-        if re.search(rb'certificate|ssl|tls',msg):return 'cli_tls_error',[]
-        if re.search(rb'unrecognized arguments|invalid choice',msg):return 'cli_arguments_error',[]
-        if re.search(rb'modulenotfound|importerror|attributeerror',msg):return 'cli_dependency_error',[]
-        return 'cli_error',[]
-    if len(p.stdout)>MAX_BYTES:return 'oversized',[]
-    reader=csv.DictReader(io.StringIO(p.stdout.decode('utf-8-sig')))
-    if not reader.fieldnames or 'ref' not in reader.fieldnames:return 'schema_review',[]
-    rows=list(reader)
-    return ('ok' if rows else 'empty'),rows
+    token=os.environ.get('KAGGLE_API_TOKEN','').strip()
+    if not token:return 'missing_secret',[]
+    # Official SDK uses this read-only POST endpoint and BearerAuth.
+    # No subprocess, dependency drift, credential in URL, or redirect.
+    req=Request(KAGGLE_LIST,data=b'{"pageSize":20}',method='POST',
+        headers={'Authorization':'Bearer '+token,'Content-Type':'application/json','Accept':'application/json','User-Agent':'AI-Career-Radar'})
+    with build_opener(NoRedirect()).open(req,timeout=20) as response:
+        raw=response.read(MAX_BYTES+1)
+    if len(raw)>MAX_BYTES:return 'oversized',[]
+    obj=json.loads(raw)
+    if not isinstance(obj,dict):return 'schema_review',[]
+    if isinstance(obj.get('code'),int) and obj['code']>=400:return 'http_'+str(obj['code']),[]
+    rows=obj.get('competitions')
+    if not isinstance(rows,list) or not all(isinstance(x,dict) and isinstance(x.get('ref'),str) and isinstance(x.get('title'),str) for x in rows):return 'schema_review',[]
+    return ('ok' if rows else 'empty'),rows[:20]
 
 def probe(spec):
     if spec['role']=='spec_pending':return 'spec_pending',[]
@@ -119,7 +118,6 @@ def probe(spec):
         if isinstance(reason,(TimeoutError,socket.timeout)):return 'timeout',[]
         if isinstance(reason,socket.gaierror):return 'dns_error',[]
         return 'network_error',[]
-    except subprocess.TimeoutExpired:return 'timeout',[]
     except Exception as exc:return 'error_'+type(exc).__name__,[]
 
 def report():
