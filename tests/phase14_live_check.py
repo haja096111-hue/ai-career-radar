@@ -18,13 +18,23 @@ for s in PHASE14_BOARDS:
     try:
         raw,enc,url=Client(s.url,budget=35).get(s.url)
         page=html_page(raw,enc)
-        links={safe_link(url,h,s,True) for h,label in page.links}-{None}
+        pairs=page.links
+        if s.name=='강원도 공식 고시공고':
+            from radar.gangwon_board import gangwon_links
+            pairs=pairs+gangwon_links(raw,enc)
+        links={safe_link(url,h,s,True) for h,label in pairs}-{None}
         assert links,'no actual detail links'
         # Verify a real linked page is accessible, not merely an indexed address.
         detail=sorted(links)[0]
         raw,enc,actual=Client(s.url,budget=35).get(detail)
         assert safe_link(s.url,actual,s,True),'unexpected detail redirect'
-        assert html_page(raw,enc).lines(),'empty detail'
+        detail_page=html_page(raw,enc)
+        assert detail_page.lines(),'empty detail'
+        if s.name=='강원도 공식 고시공고':
+            from radar.identity import normalize_title
+            titles=[normalize_title(label) for h,label in pairs if safe_link(url,h,s,True)==detail]
+            body=normalize_title(' '.join(detail_page.lines()))
+            assert any(len(title)>=8 and title in body for title in titles),'detail title mismatch'
         result,rows=collect(s,t[:10])
         print(s.name,'detail_links',len(links),'status',result['status'],'accepted',len(rows),flush=True)
         if result['status'] not in ('ok','no_matching','partial'):failures.append(s.name)

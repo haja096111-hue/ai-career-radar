@@ -101,6 +101,9 @@ def collect(spec,today,known=(),client_factory=Client):
                 accept={'html':'text/html,application/xhtml+xml','json':'application/json','rss':'application/rss+xml,application/atom+xml,application/xml,text/xml'}.get(spec.kind,'*/*')
                 raw,enc,actual=client.get(url,accept)
                 links,next_links,page=list_links(raw,enc,spec,actual)
+                if name=='강원도 공식 고시공고':
+                    from .gangwon_board import gangwon_links
+                    links=links+gangwon_links(raw,enc)
                 listed=True
                 if page:
                     structured=list(structured_links(getattr(page,'structured',[])))
