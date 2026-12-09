@@ -1,16 +1,15 @@
 {
   "version": 1,
-  "updated": "2026-12-09T20:10:38+09:00",
+  "updated": "2026-12-10T07:59:24+09:00",
   "health": {
-    "at": "2026-12-09T20:10:38+09:00",
-    "last_success": "2026-12-09T20:10:38+09:00",
+    "at": "2026-12-10T07:59:24+09:00",
+    "last_success": "2026-12-10T07:59:24+09:00",
     "configured": 41,
-    "accessible": 25,
+    "accessible": 27,
     "extracted": 6,
     "failed": [
       "씽굿",
       "DACON",
-      "소통24 공모전",
       "경기도 통합공모",
       "부산시 통합공지",
       "공공데이터포털",
@@ -19,7 +18,6 @@
       "충남청년포털",
       "대전 공공디자인 공모전",
       "광주정보문화산업진흥원",
-      "기업마당 AI 지원사업",
       "Devpost AI",
       "Zindi",
       "EvalAI",
@@ -27,6 +25,141 @@
     ]
   },
   "events": [
+    {
+      "id": "03146f10f8c3604c8f2949e61da04804",
+      "kind": "changed",
+      "title": "서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전",
+      "detail": "참가 조건: 대학(원)생, 일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감 → 대학생, 직장인/일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감 / 원문 확인 상태: confirmed → unconfirmed / 공고 세부 근거 변경",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+      "item_id": "f989602fea3679cd17d9c294"
+    },
+    {
+      "id": "37a36db3537e19f912f5df63570df5b1",
+      "kind": "changed",
+      "title": "제1회 Cliip Ai 웹툰 영상화 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38224",
+      "item_id": "e05980aa58ebbd54ccdaa901"
+    },
+    {
+      "id": "23fc89bf9a0c033ec9219072a1866632",
+      "kind": "changed",
+      "title": "【서울특별시】 2027 서울국제정원박람회 작가정원 작품공모",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://modu.go.kr/front/epilogue/epilogueBbsViewPage.do?bbs_id=f2754a2aa7aa4ad0863cc1cf7ae424f1&searchkey=&searchtxt=&miv_pageNo=",
+      "item_id": "42bc3a17bb877b88c44d6eaf"
+    },
+    {
+      "id": "03a5c2ca163cd8849917aae5b47abb79",
+      "kind": "deadline",
+      "title": "2026 춘천MBC AI영상 공모전",
+      "detail": "D-0 · 2026-12-10",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38057",
+      "item_id": "6531ec13e2d35cf8c4963a96"
+    },
+    {
+      "id": "50a757c70b09b0c3765c68e5eebaa4fa",
+      "kind": "deadline",
+      "title": "AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전",
+      "detail": "D-0 · 2026-12-10",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38508",
+      "item_id": "6ce827cf0b9e567ae6c23e24"
+    },
+    {
+      "id": "cd919e95e472f72dc997e8e5801c50db",
+      "kind": "changed",
+      "title": "세종사이버대 AI학과 '일상의 편리를 위한 AI 서비스 개발' 공모전",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://www.ai-lounge.co.kr/support/273",
+      "item_id": "0bc0322465549e9b6b349941"
+    },
+    {
+      "id": "8c5c58477e977a810039959502efb0fa",
+      "kind": "deadline",
+      "title": "세종사이버대 AI학과 '일상의 편리를 위한 AI 서비스 개발' 공모전",
+      "detail": "D-1 · 2026-12-11",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://www.ai-lounge.co.kr/support/273",
+      "item_id": "0bc0322465549e9b6b349941"
+    },
+    {
+      "id": "a914a8ae2703bbe12870607b57d291f8",
+      "kind": "deadline",
+      "title": "2026 사회연대경제 AI뮤직비디오(영상) 공모전",
+      "detail": "D-3 · 2026-12-13",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+      "item_id": "26a656fa16b3753906d52e9e"
+    },
+    {
+      "id": "96afc4ca4b3a00c9eee7b4be0f028b1e",
+      "kind": "deadline",
+      "title": "VIVID RE: PLAY - 총상금 2천만원 AI 영상 창작 공모전",
+      "detail": "D-3 · 2026-12-13",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38031",
+      "item_id": "45bfc4ca6c033391cb3b32c3"
+    },
+    {
+      "id": "275721b31c72be50d1ff35c6c8a5d0b3",
+      "kind": "deadline",
+      "title": "🎵 2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지",
+      "detail": "D-3 · 2026-12-13",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+      "item_id": "80f861bfb2e2d01f40a8ed62"
+    },
+    {
+      "id": "6d98d0b69c08375df6452531ef4a7e1e",
+      "kind": "changed",
+      "title": "세종사이버대학교 전국민 AI 공모전 'AI 불씨'",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
+      "item_id": "6a1aa9373405379996d74369"
+    },
+    {
+      "id": "40cbbdb7b774b5fc03b365166cee47dd",
+      "kind": "changed",
+      "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
+      "detail": "모집 상태: upcoming → open",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+      "item_id": "5bf77c9afa8c9a33b2a04719"
+    },
+    {
+      "id": "b04e311867a38f82cff32671edbe150e",
+      "kind": "source",
+      "title": "소통24 공모전",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "aaeb1b2abb39c8a124f79935531eea4d",
+      "kind": "source",
+      "title": "공공데이터포털",
+      "detail": "수집 실패 또는 접근 제한 · layout_unknown",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "a2968fdc74342fac438762bc64e233e1",
+      "kind": "source",
+      "title": "기업마당 AI 지원사업",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-10T07:59:24+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "5228bf6668efc0a30a955792fdaa6e7e",
       "kind": "changed",
