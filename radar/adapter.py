@@ -135,11 +135,11 @@ def collect(spec,today,known=(),client_factory=Client):
                 inspector=inspect_domestic if spec.broad else inspect_detail
                 if name=='YBM 공식 공모전':
                     from .ybm_notice import inspect as inspector
-                row,obs=inspector(page,parse_title,name,url,today)
+                row,obs=inspector(page,parse_title,name,actual if name=='YBM 공식 공모전' else url,today)
                 if spec.render_js and obs['state']=='unparsed':
                     raw,enc,actual=render_html(actual,client)
                     page=html_page(raw,enc)
-                    row,obs=inspector(page,parse_title,name,url,today)
+                    row,obs=inspector(page,parse_title,name,actual if name=='YBM 공식 공모전' else url,today)
                     rendered+=1
                 observations[key]=obs
                 if row:
