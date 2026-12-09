@@ -1,0 +1,23 @@
+name: Phase 14 official boards preflight
+on:
+  push:
+    branches: ['dev/phase14-official-boards']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/dev/phase14-official-boards'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source URL and bounds regression
+        run: python -m unittest discover -s tests -p 'test_phase14_boards.py' -v
+      - name: Real official listings, details and historical preservation
+        run: PYTHONPATH=. python tests/phase14_live_check.py
