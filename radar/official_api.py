@@ -115,17 +115,24 @@ def youth_rows(raw):
     if not isinstance(rows,list) or not all(isinstance(x,dict) and isinstance(x.get('plcyNo'),str) and isinstance(x.get('plcyNm'),str) for x in rows):return 'schema_review',[]
     return ('ok' if rows else 'empty'),rows
 
+YOUTH_QUERIES=('AI','자격증','취업','창업','교육','재직자','직무','응시료','훈련','일학습')
 def youth(spec,key):
-    # Bounded read-only first-page searches, no assumptions about application eligibility.
+    # 15 bounded calls, no unbounded pagination. Interleave lists so the first
+    # keyword cannot consume the entire review budget. Failure preserves prior.
+    batches=[]
+    for page,keywords in ((1,YOUTH_QUERIES),(2,YOUTH_QUERIES[:5])):
+        for keyword in keywords:
+            query=dict(spec,params=dict(spec['params'],plcyNm=keyword,pageNum=page))
+            state,rows=youth_rows(fetch(query,key))
+            if state not in ('ok','empty'):return state,[]
+            batches.append(rows[:20])
     unique={}
-    for keyword in ('AI','자격증','취업','창업','교육'):
-        query=dict(spec,params=dict(spec['params'],plcyNm=keyword))
-        state,rows=youth_rows(fetch(query,key))
-        if state not in ('ok','empty'):return state,[]
-        for row in rows[:20]:unique[row['plcyNo']]=row
+    for i in range(20):
+        for batch in batches:
+            if i<len(batch):unique.setdefault(batch[i]['plcyNo'],batch[i])
     return ('ok' if unique else 'empty'),list(unique.values())
 
-def probe(spec):
+def probe_once(spec):
     if spec['role']=='spec_pending':return 'spec_pending',[]
     key=os.environ.get(spec['secret'],'') if spec['secret'] else ''
     if spec['secret'] and not key:return 'missing_secret',[]
@@ -141,6 +148,13 @@ def probe(spec):
         if isinstance(reason,socket.gaierror):return 'dns_error',[]
         return 'network_error',[]
     except Exception as exc:return 'error_'+type(exc).__name__,[]
+
+def probe(spec):
+    state,rows=probe_once(spec)
+    # Retry transient timeouts once only for the affected Q-Net sources.
+    if state=='timeout' and spec['id'] in ('03','13','14','15'):
+        state,rows=probe_once(spec)
+    return state,rows
 
 def report():
     registry=manifest();results=[];found=[];discovered=[]

@@ -118,7 +118,7 @@ class YouthPolicyTests(unittest.TestCase):
         s=next(x for x in manifest()['services'] if x['id']=='04')
         body=b'{"resultCode":200,"result":{"youthPolicyList":[{"plcyNo":"20250623005400111114","plcyNm":"AI course"}]}}'
         with patch.dict('os.environ',{'YOUTH_POLICY_API_KEY':'test-only'},clear=True),patch('radar.official_api.fetch',return_value=body) as f:
-            self.assertEqual(len(probe(s)[1]),1);self.assertEqual(f.call_count,5)
+            self.assertEqual(len(probe(s)[1]),1);self.assertEqual(f.call_count,15)
     def test_review_only_and_safe_link(self):
         from radar.official_collect import map_rows
         from radar.official_runtime import candidates,safe_notice,verify_candidates
@@ -131,3 +131,25 @@ class YouthPolicyTests(unittest.TestCase):
         self.assertEqual(candidates(s,[dict(row,plcyNo='../invalid')]),[])
         with patch.dict('os.environ',{'YOUTH_POLICY_API_KEY':'test-only'},clear=True):
             self.assertEqual(candidates(s,[dict(row,plcyNm='AI test-only')]),[])
+
+class YouthExpansionTests(unittest.TestCase):
+    def test_round_robin_and_paging(self):
+        import json
+        s=next(x for x in manifest()['services'] if x['id']=='04')
+        def fake(spec,key):
+            i=spec['params']['pageNum'];name=spec['params']['plcyNm']
+            return json.dumps({'resultCode':200,'result':{'youthPolicyList':[{'plcyNo':name+str(i)+str(j),'plcyNm':name} for j in range(20)]}}).encode()
+        with patch.dict('os.environ',{'YOUTH_POLICY_API_KEY':'test-only'},clear=True),patch('radar.official_api.fetch',side_effect=fake):
+            state,rows=probe(s);self.assertEqual(state,'ok');self.assertEqual(len(rows),300);self.assertEqual(len({x['plcyNm'] for x in rows[:15]}),10)
+    def test_condition_safety(self):
+        from radar.youth_match import conditions,valid_conditions
+        x=conditions({'sprtTrgtAgeLmtYn':'Y','sprtTrgtMinAge':'19','sprtTrgtMaxAge':'34','jobCd':'0013001','schoolCd':'0049010','zipCd':'26000,26290','aplyPrdSeCd':'0057001','aplyYmd':'20261201 ~ 20261231','operInstPicNm':'PRIVATE','addAplyQlfcCndCn':'PRIVATE'})
+        self.assertEqual(x['age'],[19,34]);self.assertEqual(x['period'],'dated');self.assertTrue(valid_conditions(x));self.assertNotIn('PRIVATE',str(x))
+        self.assertEqual(conditions({'sprtTrgtMinAge':'19','sprtTrgtMaxAge':'34','jobCd':'bogus','aplyPrdSeCd':'0057001','aplyYmd':'20261301 ~ 20261231'}),{'extra_review':True})
+        self.assertFalse(valid_conditions(dict(x,secret='bad')))
+    def test_qnet_retry_only_on_timeout(self):
+        from radar.official_api import probe
+        with patch('radar.official_api.probe_once',side_effect=[('timeout',[]),('ok',[{}])]) as f:
+            self.assertEqual(probe({'id':'03'})[0],'ok');self.assertEqual(f.call_count,2)
+        with patch('radar.official_api.probe_once',return_value=('timeout',[])) as f:
+            self.assertEqual(probe({'id':'04'})[0],'timeout');self.assertEqual(f.call_count,1)
