@@ -38,3 +38,6 @@ DOMESTIC += [
 DOMESTIC += [
  Source('AICE 자격시험','https://aice.study/board/notice/list',r'^/board/notice/detail/\d+/?(?:\?|$)',max_pages=1,max_details=10,known_limit=4,discovery_urls=('https://aice.study/certi/examSchedule',),seed_links=(('https://aice.study/board/notice/detail/14641','2026년 AICE 정기시험(Professional) 일정 변경 및 필독 안내'),),broad=True,render_js=True,group='자격증 공식기관'),
 ]
+
+# Phase 13: recheck the existing YBM contest against its actual organizer, not a new discovery network.
+DOMESTIC += [Source('YBM 공식 공모전','https://www.ybmbooksam.com/html/event/booster_ai_2027/index.html?eventSeq=10116',r'^/html/event/booster_ai_2027/index\.html\?eventSeq=10116$',max_pages=1,max_details=1,known_limit=1,seed_links=(('https://www.ybmbooksam.com/html/event/booster_ai_2027/index.html?eventSeq=10116','YBM 부스터 AI영상 공모전'),),group='기업·공식 주최기관')]

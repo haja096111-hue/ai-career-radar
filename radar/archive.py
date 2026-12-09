@@ -93,6 +93,10 @@ def reconcile(previous,recovery,found,observations,t,today):
         prev_src=sm.get(key,{})
         sm[key]={**prev_src,'url':x['url'],'source':x['source'],'last_seen':t,'last_checked':t,'state':'confirmed','start':x['start'],'deadline':x['deadline']}
         base['source_urls']=list(sm.values())
+        from .ybm_notice import can_promote
+        if canonical_url(base['url'])!=key and can_promote(base,x):
+            event(base,t,'primary_source_promoted',{'from':base['url'],'to':x['url']})
+            base['url']=x['url'];base['source']=x['source'];conflicts.discard(k)
         # Prefer primary source data, or the first confirmed source if the primary was absent.
         primary=canonical_url(base['url'])==key
         if not primary and (x['start']!=base['start'] or x['deadline']!=base['deadline']):

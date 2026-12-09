@@ -133,15 +133,17 @@ def collect(spec,today,known=(),client_factory=Client):
                 heads=[h.strip() for h in page.head if relevant(h,spec) and (normalize_title(title) in normalize_title(h) or normalize_title(h) in normalize_title(title))]
                 parse_title=min(heads,key=len)[:220] if heads else title
                 inspector=inspect_domestic if spec.broad else inspect_detail
-                row,obs=inspector(page,parse_title,name,url,today)
+                if name=='YBM 공식 공모전':
+                    from .ybm_notice import inspect as inspector
+                row,obs=inspector(page,parse_title,name,actual if name=='YBM 공식 공모전' else url,today)
                 if spec.render_js and obs['state']=='unparsed':
                     raw,enc,actual=render_html(actual,client)
                     page=html_page(raw,enc)
-                    row,obs=inspector(page,parse_title,name,url,today)
+                    row,obs=inspector(page,parse_title,name,actual if name=='YBM 공식 공모전' else url,today)
                     rendered+=1
                 observations[key]=obs
                 if row:
-                    rows.append(enrich_notice(row,page,url))
+                    rows.append(row if name=='YBM 공식 공모전' else enrich_notice(row,page,url))
             except Exception as exc:
                 observations[key]=failure(exc)
                 errors.append('detail: '+str(exc)[:140])
