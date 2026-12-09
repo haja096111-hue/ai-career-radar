@@ -4,7 +4,7 @@ import datetime as dt
 from .identity import canonical_url, same_event, distinct_id
 from .eligibility import item_restriction
 
-TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence','scope','online','korean_eligibility','eligibility_evidence','online_evidence','deadline_original','deadline_at','start_at','rules_url','start_precision','verification_method','reviewed_at','review_expires_at','notice_details','notice_attachments','prize_total')
+TRACK=('title','start','deadline','eligibility','prize','description','category','region','verified','ai_evidence','application_evidence','scope','online','korean_eligibility','eligibility_evidence','online_evidence','deadline_original','deadline_at','start_at','rules_url','start_precision','verification_method','reviewed_at','review_expires_at','notice_details','notice_attachments','prize_total','evidence_origin')
 TERMINAL={'cancelled','closed_explicit','restricted'}
 def status_at(row,today,asof=None):
     if row.get('status') in TERMINAL:return row['status']
@@ -100,6 +100,13 @@ def reconcile(previous,recovery,found,observations,t,today):
         if primary:primary_seen.add(k)
         if primary or (k not in seen and k not in conflicts and base.get('status') not in TERMINAL):
             changes={}
+            # Never pair a new interval or eligibility with old provenance.
+            changed_evidence=any(x.get(f)!=base.get(f) for f in ('title','start','deadline','eligibility'))
+            if changed_evidence and not x.get('evidence_origin') and base.get('evidence_origin'):
+                changes['evidence_origin']={'from':base.pop('evidence_origin'),'to':None}
+                for f in ('ai_evidence','application_evidence'):
+                    if not x.get(f) and base.get(f):
+                        changes[f]={'from':base.pop(f),'to':None}
             for field in TRACK:
                 val=x.get(field)
                 if field in ('notice_details','notice_attachments','prize_total','deadline_at') and base.get('scope')!='global' and field=='deadline_at' and not primary:continue

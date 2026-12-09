@@ -71,6 +71,15 @@ jobs:
         run: python -c "import json; from radar.schema import validate_dataset; validate_dataset(json.load(open('site/data.json', encoding='utf-8')))"
       - name: Audit every collected record and historical ID
         run: node tests/career-audit.cjs site/data.json /tmp/radar-before.json
+      - name: Build and audit normalized SQLite catalog
+        run: python -m radar.catalog_db site/data.json /tmp/radar-catalog.sqlite3
+      - name: Save validated database artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-catalog-sqlite
+          path: /tmp/radar-catalog.sqlite3
+          if-no-files-found: error
+          retention-days: 7
       - name: Generate public notifications and RSS
         run: python -m radar.alerts /tmp/radar-before.json site/data.json
       - name: Save collected data

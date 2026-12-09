@@ -52,7 +52,7 @@ def cat(t):
     if re.search(r'개발|데이터|코딩|모델|서비스|알고리즘',t):return 'AI 개발·데이터'
 
     return '공모전'
-def dates(lines):
+def dates_with_evidence(lines):
     for i,line in enumerate(lines):
         if not re.search(r'접수\s*(?:기간|일정)|응모\s*기간|신청\s*기간|모집\s*기간|공모\s*기간|출품\s*기간|접수\s*20\d{2}',line):continue
         m=RANGE.search(' '.join(lines[i:i+3]))
@@ -60,9 +60,24 @@ def dates(lines):
         y,mo,d,ey,em,ed=m.groups()
         try:
             a=dt.date(int(y),int(mo),int(d));b=dt.date(int(ey or (int(y)+(int(em)<int(mo)))),int(em),int(ed))
-            if a<=b and (b-a).days<=370:return a.isoformat(),b.isoformat()
+            if a<=b and (b-a).days<=370:return a.isoformat(),b.isoformat(),' '.join(lines[i:i+3])[:400]
         except ValueError:pass
     return None
+def dates(lines):
+    v=dates_with_evidence(lines)
+    return v[:2] if v else None
+def notice_scope(page,title):
+    from .identity import normalize_title
+    norm=normalize_title(title)
+    blocks=[]
+    for i,line in enumerate(page.lines()):
+        if norm!=normalize_title(line):continue
+        block=[]
+        for s in page.lines()[i:i+180]:
+            if block and re.match(r'^(?:관련|추천|인기|다른|최근 본)\s*(?:공모전|대회|활동)|^(?:합격\s*자소서|자기소개서\s*(?:예시|첨삭|작성)|합격\s*후기|추천\s*채용|채용\s*정보)',s):break
+            block.append(s)
+        blocks.append(block)
+    return max(blocks,key=lambda b:(bool(dates(b)),bool(eligibility(b)),len(b)),default=[])
 def eligibility(lines):
     vals=[]
     for i,line in enumerate(lines):
@@ -91,14 +106,15 @@ def eligibility(lines):
 def parse_detail(page,title,source,url,today):
     title=title.strip()
     if not (AI.search(title) and EVENT.search(title)) or BAD_TITLE.search(title):return None
-    lines=page.lines()
+    lines=notice_scope(page,title)
+    if not lines:return None
     if re.search(r'AI\s*(?:사용|활용|생성)\s*(?:금지|불가)|생성형\s*AI.{0,35}(?:출품\s*불가|심사에서 제외)', ' '.join(lines)):return None
-    period=dates(lines); eligible=eligibility(lines)
+    period=dates_with_evidence(lines); eligible=eligibility(lines)
     if not period or not eligible or not period[0]<=today<=period[1]:return None
     if re.search(r'접수\s*(?:취소|종료\s*안내)|공모전\s*취소',title):return None
     region='부울경 언급' if REGION.search(title+' '+eligible) else '전국·지역 제한 미기재'
     prize=next((x[:120] for x in lines if re.match(r'^(?:총\s*상금|시상\s*규모|1등\s*상금)',x) and re.search(r'\d',x)),'')
-    return dict(id=ident(title),title=title,source=source,url=url,start=period[0],deadline=period[1],eligibility=eligible,region=region,category=cat(title),description='',prize=prize,verified=True)
+    return dict(id=ident(title),title=title,source=source,url=url,start=period[0],deadline=period[1],eligibility=eligible,region=region,category=cat(title),description='',prize=prize,verified=True,ai_evidence=lines[0][:220],application_evidence=period[2],evidence_origin={'url':url,'method':'matched_notice'})
 
 def inspect_detail(page,title,source,url,today):
     """Lifecycle-aware detail validation. Explicit status must come from a matching notice."""
@@ -126,7 +142,7 @@ def inspect_detail(page,title,source,url,today):
         m=re.fullmatch(r'(?:접수\s*상태|공모\s*상태|대회\s*상태)\s*[:：]?\s*(취소|접수\s*종료|마감|중단)',line)
         if m:
             return None,{'state':'cancelled' if m.group(1) in ('취소','중단') else 'closed_explicit','reason':line}
-    period=dates(lines)
+    period=dates(notice_scope(page,title))
     if not period:
         return None,{'state':'unparsed','reason':'application period not confirmed'}
     row=parse_detail(page,title,source,url,period[0])

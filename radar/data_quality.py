@@ -38,4 +38,6 @@ def audit_quality(items,previous=()):
       'quality_hold_count':sum(bool(x.get('quality_hold')) for x in items),
       'date_conflict_count':sum(x.get('freshness')=='conflict' for x in items),
       'missing_ai_evidence_count':sum(not x.get('ai_evidence') for x in items),
-      'missing_application_evidence_count':sum(not x.get('application_evidence') for x in items)}
+      'missing_application_evidence_count':sum(not x.get('application_evidence') for x in items),
+      'matched_notice_evidence_count':sum(bool(x.get('evidence_origin')) for x in items),
+      'active_missing_evidence_count':sum(x.get('status') in ('open','upcoming') and not (x.get('ai_evidence') and x.get('application_evidence')) for x in items)}
