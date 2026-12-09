@@ -21,6 +21,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*api*.py' -v
       - name: Credential-free DNS, TCP and TLS diagnostics
         run: PYTHONPATH=. python tests/qnet_network_check.py
+      - name: Official public schedule fallback (reference only)
+        run: PYTHONPATH=. python tests/qnet_schedule_check.py
       - name: Real legacy Q-Net calls (states and counts only)
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
