@@ -12,7 +12,7 @@ jobs:
   probe:
     if: github.ref == 'refs/heads/dev/phase12-official-api'
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +30,8 @@ jobs:
           BIZINFO_API_KEY: ${{ secrets.BIZINFO_API_KEY }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: python -m radar.official_api
+      - name: Verify actual original notices and historical preservation (no credentials)
+        run: PYTHONPATH=. python tests/official_live_check.py
       - uses: actions/upload-artifact@v4
         with:
           name: official-api-preflight

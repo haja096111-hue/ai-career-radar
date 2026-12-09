@@ -62,3 +62,18 @@ class OfficialRuntimeTests(unittest.TestCase):
         from radar.official_runtime import candidates
         spec=next(x for x in manifest()['services'] if x['id']=='20')
         self.assertEqual(candidates(spec,[{'title':'AI 연구','url':'https://www.msit.go.kr/view?id=123'}]),[])
+
+    def test_direct_detail_checks_require_evidence(self):
+        from radar.official_runtime import verify_candidates
+        class Fake:
+            def __init__(self,*args,**kwargs):pass
+            def get(self,url):
+                return ('<h1>AI 제조 공모전</h1><p>접수기간: 2026.12.01 ~ 2026.12.31</p><p>참가자격: 국민 누구나, 개인 참가</p><p>AI 기술 활용 결과물 제출</p>'.encode(),'utf-8',url)
+        x={'id':'10','title':'AI 제조 공모전','url':'https://www.msit.go.kr/view?id=123','source':'과기정통부','status':'review'}
+        found,obs,checked=verify_candidates({'candidates':[x]},'2026-12-09',Fake)
+        self.assertEqual(checked,1);self.assertEqual(len(found),1);self.assertEqual(found[0]['verified'],True)
+        class Restricted(Fake):
+            def get(self,url):
+                raw,enc,u=super().get(url)
+                return raw.decode().replace('국민 누구나, 개인 참가','대학생만').encode(),enc,u
+        self.assertFalse(verify_candidates({'candidates':[x]},'2026-12-09',Restricted)[0])

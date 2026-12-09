@@ -67,11 +67,15 @@ def main(path=None,recovery_path=None):
     api_path=os.environ.get('RADAR_OFFICIAL_REPORT') if production else None
     if api_path:
         from .official_runtime import validate_report,verify_candidates,public_report
-        report=validate_report(json.loads(Path(api_path).read_text(encoding='utf-8')))
-        verified,api_obs,checked=verify_candidates(report,today)
-        observations.update(api_obs);found.extend(verified)
-        official=public_report(report,official,verified,checked)
-        print('Official API candidates:',len(official['candidates']),'detail checked:',checked,'verified notices:',len(verified),flush=True)
+        try:
+            report=validate_report(json.loads(Path(api_path).read_text(encoding='utf-8')))
+            verified,api_obs,checked=verify_candidates(report,today)
+            candidate_report=public_report(report,official,verified,checked)
+            observations.update(api_obs);found.extend(verified);official=candidate_report
+            print('Official API candidates:',len(official['candidates']),'detail checked:',checked,'verified notices:',len(verified),flush=True)
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            print('Official API handoff unavailable:',type(exc).__name__,'; preserving prior report',flush=True)
+            if official is not None:official=dict(official,stale=True)
     items,added,restored=reconcile(previous,recovery,found,observations,t,today)
     counts={s:sum(x['status']==s for x in items) for s in ('open','upcoming','closed','cancelled','closed_explicit','restricted')}
     counts['unconfirmed']=sum(x.get('freshness')!='confirmed' for x in items if x['status']=='open')

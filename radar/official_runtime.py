@@ -23,7 +23,7 @@ MAPPINGS={
 }
 # Only directly evidenced official public notices are eligible for automated checks;
 # license-limited and unreviewed sources remain link-only.
-DIRECT={'02','08','10','11'}
+DIRECT={'01','02','08','10','11'}
 def safe_notice(url,source):
     if source=='01':
         try:
@@ -66,6 +66,7 @@ def validate_report(report):
     dt.datetime.fromisoformat(report['checked_at'])
     for x in report['results']:
         if not all(type(x.get(k)) is int and x[k]>=0 for k in ('rows','review','accepted')):raise ValueError('invalid API counts')
+    if len(report['candidates'])>190:raise ValueError('candidate limit exceeded')
     for x in report['candidates']:
         if x.get('status')!='review' or not safe_notice(x['url'],x['id']) or not isinstance(x.get('title'),str) or len(x['title'])>220:raise ValueError('invalid review candidate')
     return report
@@ -77,9 +78,21 @@ def verify_candidates(report,today,client_factory=Client):
         try:
             raw,enc,_=client_factory(x['url'],budget=15,attempts=1).get(x['url'])
             page=html_page(raw,enc)
-            row,obs=inspect_domestic(page,x['title'],x['source']+' 공식 API',x['url'],today)
-            observations[canonical_url(x['url'])]=obs
-            if row:found.append(enrich_notice(row,page,x['url']))
+            if x['id']=='01':
+                from .global_sources import GLOBAL
+                from .global_collector import get_rules
+                from .global_parser import inspect_global
+                spec=next(s for s in GLOBAL if s.name=='Kaggle')
+                rules,rules_url=get_rules(spec,x['url'],page,client_factory(x['url'],budget=15,attempts=1))
+                row,reason=inspect_global(page,rules,x['title'],'Kaggle',x['url'],today)
+                if row:row['rules_url']=rules_url
+                obs={'state':'confirmed'} if row else {'state':'unparsed','reason':reason}
+            else:
+                row,obs=inspect_domestic(page,x['title'],x['source']+' 공식 API',x['url'],today)
+            # Do not override a successful existing source observation with a failed API candidate.
+            if row:
+                observations[canonical_url(x['url'])]=obs
+                found.append(enrich_notice(row,page,x['url']))
         except Exception:continue
     return found,observations,checked
 def public_report(report,old=None,verified=(),checked=0):
