@@ -49,3 +49,16 @@ class OfficialMapperTests(unittest.TestCase):
         s,r=self.fixture()
         a=dryrun([map_row(s,r,'2026-12-09')])
         self.assertEqual(a['missing_ids'],0)
+
+class OfficialRuntimeTests(unittest.TestCase):
+    def test_candidates_safe_and_not_automatically_verified(self):
+        from radar.official_runtime import candidates,safe_notice
+        spec=next(x for x in manifest()['services'] if x['id']=='10')
+        r={'subject':'AI 기술 지원사업 공고','viewUrl':'https://www.msit.go.kr/view.do?id=123'}
+        c=candidates(spec,[r,r]);self.assertEqual(len(c),1);self.assertEqual(c[0]['status'],'review')
+        for url in ['https://evil.example/view?id=123','https://www.msit.go.kr/view?serviceKey=hidden','https://www.msit.go.kr/view?url=https://evil.example']:
+            self.assertFalse(safe_notice(url,'10'))
+    def test_reference_never_candidate(self):
+        from radar.official_runtime import candidates
+        spec=next(x for x in manifest()['services'] if x['id']=='20')
+        self.assertEqual(candidates(spec,[{'title':'AI 연구','url':'https://www.msit.go.kr/view?id=123'}]),[])

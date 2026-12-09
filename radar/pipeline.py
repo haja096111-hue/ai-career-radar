@@ -1,5 +1,5 @@
 """Incremental collection orchestration. Never overwrite a catalog with a single discovery list."""
-import json, datetime as dt
+import json, os, datetime as dt
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from .config import SEEDS
@@ -63,10 +63,20 @@ def main(path=None,recovery_path=None):
             global_reviews.extend(result.get('review_candidates',[]))
             result={k:v for k,v in result.items() if k not in ('observations','review_candidates')}
             results.append(result);found.extend(rows)
+    official=old.get('official_apis')
+    api_path=os.environ.get('RADAR_OFFICIAL_REPORT') if production else None
+    if api_path:
+        from .official_runtime import validate_report,verify_candidates,public_report
+        report=validate_report(json.loads(Path(api_path).read_text(encoding='utf-8')))
+        verified,api_obs,checked=verify_candidates(report,today)
+        observations.update(api_obs);found.extend(verified)
+        official=public_report(report,official,verified,checked)
+        print('Official API candidates:',len(official['candidates']),'detail checked:',checked,'verified notices:',len(verified),flush=True)
     items,added,restored=reconcile(previous,recovery,found,observations,t,today)
     counts={s:sum(x['status']==s for x in items) for s in ('open','upcoming','closed','cancelled','closed_explicit','restricted')}
     counts['unconfirmed']=sum(x.get('freshness')!='confirmed' for x in items if x['status']=='open')
     data=dict(schema_version=2,items=items,updated=t,last_success=t if any(x.get('confirmed',x['count'])>0 or x.get('status')=='no_matching' for x in results) else old.get('last_success'),added=added,restored=restored,counts=counts,results=results,sources=[dict(name=s.name,url=s.url,kind=s.kind,group=s.group) for s in specs])
+    if official is not None:data['official_apis']=official
     data['source_candidates']=[]
     for registry in (ROOT/'radar/domestic_candidates.json',ROOT/'radar/global_candidates.json'):
         if registry.exists():data['source_candidates'].extend(json.loads(registry.read_text(encoding='utf-8')))

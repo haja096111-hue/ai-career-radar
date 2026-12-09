@@ -123,7 +123,7 @@ def probe(spec):
     except Exception as exc:return 'error_'+type(exc).__name__,[]
 
 def report():
-    registry=manifest();results=[];found=[]
+    registry=manifest();results=[];found=[];discovered=[]
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=3) as pool:
         for spec,(state,rows) in zip(registry['services'],pool.map(probe,registry['services'])):
@@ -132,6 +132,8 @@ def report():
             secrets=[os.environ.get(n,'') for n in ('DATA_GO_KR_SERVICE_KEY','BIZINFO_API_KEY','KAGGLE_API_TOKEN')]
             fields=[f for f in fields if not any(s and s in f for s in secrets)]
             from .official_collect import map_rows
+            from .official_runtime import candidates
+            discovered.extend(candidates(spec,rows) if state=='ok' else [])
             accepted,review=map_rows(spec,rows,dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()) if state=='ok' else ([],0)
             found.extend(accepted)
             result={'id':spec['id'],'name':spec['name'],'role':spec['role'],'state':state,'rows':len(rows),'fields':fields,'accepted':len(accepted),'review':review}
@@ -140,8 +142,9 @@ def report():
     from .official_collect import dryrun
     audit=dryrun(found)
     print('API catalog dry-run:',json.dumps(audit),flush=True)
-    out={'catalog_audit':audit,'checked_at':dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='seconds'),'results':results,'pending':registry['pending']}
+    out={'candidates':discovered,'catalog_audit':audit,'checked_at':dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='seconds'),'results':results,'pending':registry['pending']}
     (ROOT/'official-api-preflight.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('API candidate links:',len(discovered),flush=True)
     print('API preflight summary:',json.dumps({s:sum(r['state']==s for r in results) for s in sorted({r['state'] for r in results})}))
     return out
 
