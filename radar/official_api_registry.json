@@ -193,7 +193,7 @@
       "secret": "BIZINFO_API_KEY",
       "param": "crtfcKey",
       "params": {
-        "dataType": "json",
+        "dataType": "rss",
         "searchCnt": 20
       },
       "role": "discovery",

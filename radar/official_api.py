@@ -6,7 +6,8 @@ import csv, datetime as dt, io, json, os, re, subprocess
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
+import ssl, socket
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -79,6 +80,7 @@ def decode(raw,source):
     if errors:return 'provider_error_'+errors[0],[]
     if not recognized:raise ValueError('response structure unknown')
     rows=max(groups,key=len,default=[])
+    if rows and all(set(r)=={'item'} and isinstance(r['item'],dict) for r in rows):rows=[r['item'] for r in rows]
     if not rows and not isinstance(obj,list):
         # An empty container is not proof of authentication unless an explicit normal code or data array exists.
         if not re.search(rb'"data"\s*:\s*\[\s*\]|"items"\s*:\s*\[\s*\]|<resultCode>0{1,4}</resultCode>|"resultCode"\s*:\s*"?0{1,4}"?',raw):return 'schema_review',[]
@@ -89,7 +91,14 @@ def kaggle():
     # Do not inherit other repository secrets into the external CLI process.
     env={k:v for k,v in os.environ.items() if k in ('PATH','HOME','LANG','LC_ALL','KAGGLE_API_TOKEN','SYSTEMROOT')}
     p=subprocess.run(['kaggle','competitions','list','--csv'],env=env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=45,check=False)
-    if p.returncode:return 'cli_error',[]
+    if p.returncode:
+        msg=(p.stderr+p.stdout).lower()
+        if re.search(rb'401|unauthorized|invalid.{0,20}token|authentication required|invalid credentials',msg):return 'cli_auth_error',[]
+        if re.search(rb'403|forbidden',msg):return 'cli_forbidden',[]
+        if re.search(rb'certificate|ssl|tls',msg):return 'cli_tls_error',[]
+        if re.search(rb'unrecognized arguments|invalid choice',msg):return 'cli_arguments_error',[]
+        if re.search(rb'modulenotfound|importerror|attributeerror',msg):return 'cli_dependency_error',[]
+        return 'cli_error',[]
     if len(p.stdout)>MAX_BYTES:return 'oversized',[]
     reader=csv.DictReader(io.StringIO(p.stdout.decode('utf-8-sig')))
     if not reader.fieldnames or 'ref' not in reader.fieldnames:return 'schema_review',[]
@@ -104,11 +113,17 @@ def probe(spec):
         if spec['id']=='01':return kaggle()
         return decode(fetch(spec,key),spec['id'])
     except HTTPError as exc:return 'http_'+str(exc.code),[]
+    except URLError as exc:
+        reason=exc.reason
+        if isinstance(reason,ssl.SSLError):return 'tls_error',[]
+        if isinstance(reason,(TimeoutError,socket.timeout)):return 'timeout',[]
+        if isinstance(reason,socket.gaierror):return 'dns_error',[]
+        return 'network_error',[]
     except subprocess.TimeoutExpired:return 'timeout',[]
     except Exception as exc:return 'error_'+type(exc).__name__,[]
 
 def report():
-    registry=manifest();results=[]
+    registry=manifest();results=[];found=[]
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=3) as pool:
         for spec,(state,rows) in zip(registry['services'],pool.map(probe,registry['services'])):
@@ -116,10 +131,16 @@ def report():
             fields=sorted({k for row in rows[:5] for k in row if isinstance(k,str) and re.fullmatch(r'[a-zA-Z_][a-zA-Z0-9_]{0,70}',k)})
             secrets=[os.environ.get(n,'') for n in ('DATA_GO_KR_SERVICE_KEY','BIZINFO_API_KEY','KAGGLE_API_TOKEN')]
             fields=[f for f in fields if not any(s and s in f for s in secrets)]
-            result={'id':spec['id'],'name':spec['name'],'role':spec['role'],'state':state,'rows':len(rows),'fields':fields}
+            from .official_collect import map_rows
+            accepted,review=map_rows(spec,rows,dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()) if state=='ok' else ([],0)
+            found.extend(accepted)
+            result={'id':spec['id'],'name':spec['name'],'role':spec['role'],'state':state,'rows':len(rows),'fields':fields,'accepted':len(accepted),'review':review}
             results.append(result)
             print(spec['id'],state,'rows',len(rows),flush=True)
-    out={'checked_at':dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='seconds'),'results':results,'pending':registry['pending']}
+    from .official_collect import dryrun
+    audit=dryrun(found)
+    print('API catalog dry-run:',json.dumps(audit),flush=True)
+    out={'catalog_audit':audit,'checked_at':dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec='seconds'),'results':results,'pending':registry['pending']}
     (ROOT/'official-api-preflight.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('API preflight summary:',json.dumps({s:sum(r['state']==s for r in results) for s in sorted({r['state'] for r in results})}))
     return out
