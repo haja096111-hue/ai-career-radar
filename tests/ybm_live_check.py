@@ -9,7 +9,7 @@ from radar.data_quality import audit_quality
 from radar.parser import now
 from radar.schema import validate_dataset
 t=now().isoformat(timespec='seconds')
-raw,enc,actual=Client(URL,budget=35,attempts=1).get(URL)
+raw,enc,actual=Client(URL,budget=35,attempts=2).get(URL)
 row,obs=inspect(html_page(raw,enc),TITLE,SOURCE,actual,t[:10])
 assert row is not None,obs
 d=json.loads(Path('/tmp/production-data.json').read_text())
