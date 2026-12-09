@@ -70,7 +70,7 @@ function renderYouthMatch(root,rows,stale){
  const region=choice('거주 광역지역',[['','거주 지역 (선택)'],['11','서울'],['26','부산'],['27','대구'],['28','인천'],['29','광주'],['30','대전'],['31','울산'],['36','세종'],['41','경기'],['51','강원'],['43','충북'],['44','충남'],['52','전북'],['46','전남'],['47','경북'],['48','경남'],['50','제주']]);
  const results=el('div',null,'sourcegrid');results.id='youthmatchresults';const controls=el('div',null,'sourcegrid');controls.append(age,job,school,region);panel.append(controls,results);root.append(panel);
  function update(){let n=age.value===''?null:Number(age.value);if(n!==null&&(!Number.isInteger(n)||n<0||n>120))n=null;let p={age:n,jobCd:job.value,schoolCd:school.value,region:region.value};results.replaceChildren();
-  for(const row of rows){let m=youthScreen(row.conditions,p,today()),card=el('div',null,'sourceitem');card.append(link(row.title+' ↗',row.url),el('strong',stale||row.reason?.startsWith('이전 API')?'이전 정보 · 재확인 필요':m.label),el('small','조건 비교: '+(m.known.join(' · ')||'확인된 조건 없음')),el('small','주의: '+[...m.conflict,...m.unknown].join(' · ')));results.append(card)}
+  for(const row of rows){let m=youthScreen(row.conditions,p,today()),card=el('div',null,'sourceitem');card.append(link(row.title+' ↗',row.url),el('strong',stale||row.reason?.startsWith('이전 API')?'이전 정보 · 재확인 필요':row.detail_status==='closed'?'원문 접수 종료 · 신청 불가':row.detail_status==='restricted'?'원문 참가 제한 · 확인 필요':row.detail_status==='date_conflict'?'접수기간 충돌 · 확인 필요':m.label),el('small','조건 비교: '+(m.known.join(' · ')||'확인된 조건 없음')),el('small','주의: '+[...m.conflict,...m.unknown].join(' · ')),el('small',row.reason||'공식 원문 재확인 필요'));results.append(card)}
  }
  for(const x of [age,job,school,region])x.addEventListener('change',update);age.addEventListener('input',update);update();
 }

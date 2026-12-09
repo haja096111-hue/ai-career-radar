@@ -193,3 +193,17 @@ class EvidenceGateTests(unittest.TestCase):
                 return ('<h1>청년 자격증 지원사업</h1><p>신청기간: 2026.12.01 ~ 2026.12.31</p><p>지원대상: 국민 누구나, 개인 신청</p>'.encode(),'utf-8',url)
         audit={};found,_,checked=verify_candidates({'candidates':[x]},'2026-12-10',Fake,audit)
         self.assertEqual((found,checked),([],1));self.assertEqual(next(iter(audit.values())),'policy_conditions_found')
+
+    def test_detail_state_expires_on_outage(self):
+        from radar.official_runtime import public_report
+        rows=[{'id':x['id'],'name':x['name'],'role':x['role'],'state':'ok','rows':1,'review':0,'accepted':0} for x in manifest()['services']]
+        x=self.row()
+        report={'results':rows,'candidates':[x],'checked_at':'2026-12-10T08:00:00+09:00','pending':[]}
+        from radar.identity import canonical_url
+        prev=public_report(report,checked=1,audit={canonical_url(x['url']):'closed'})
+        self.assertEqual(prev['candidates'][0]['detail_status'],'closed')
+        report['candidates']=[]
+        next(r for r in rows if r['id']=='10')['state']='timeout'
+        current=public_report(report,old=prev)
+        self.assertNotIn('detail_status',current['candidates'][0])
+        self.assertIn('이전 API',current['candidates'][0]['reason'])

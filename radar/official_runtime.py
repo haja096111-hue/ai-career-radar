@@ -164,7 +164,7 @@ def verify_candidates(report,today,client_factory=Client,audit=None):
 def public_report(report,old=None,verified=(),checked=0,audit=None):
     validate_report(report)
     # Reuse pending discoveries on an outage; never call old rows fresh or eligible.
-    prior={canonical_url(x['url']):dict(x,reason='이전 API 후보 · 원문 재확인 필요') for x in (old or {}).get('candidates',[]) if x.get('id') and safe_notice(x.get('url',''),x['id'])}
+    prior={canonical_url(x['url']):dict({k:v for k,v in x.items() if k!='detail_status'},reason='이전 API 후보 · 원문 재확인 필요') for x in (old or {}).get('candidates',[]) if x.get('id') and safe_notice(x.get('url',''),x['id'])}
     successful={x['id'] for x in report['results'] if x['state'] in ('ok','empty')}
     prior={k:x for k,x in prior.items() if x['id'] not in successful}
     prior.update({canonical_url(x['url']):x for x in report['candidates']})
@@ -172,7 +172,7 @@ def public_report(report,old=None,verified=(),checked=0,audit=None):
     # Never carry forward a stale positive detail result.
     labels={'redirect_review':'원문 주소 변경 · 재확인 필요','title_missing':'원문 제목 일치 미확인','closed':'원문 접수 종료 확인','date_conflict':'복수 접수기간 · 원문 확인 필요','policy_conditions_found':'정책 원문 신청기간·대상 문구 확인 · 개인 자격 별도 확인','policy_title_found':'정책 원문 제목 확인 · 신청조건 미확인','restricted':'원문 참가 제한 확인','evidence_missing':'원문 접수기간·참가자격·AI 근거 부족','access_unconfirmed':'원문 접근 미확인','unconfirmed':'원문 검증 미완료'}
     for k,state in (audit or {}).items():
-        if k in prior and state in labels:prior[k]=dict(prior[k],reason=labels[state])
+        if k in prior and state in labels:prior[k]=dict(prior[k],reason=labels[state],detail_status=state)
     from collections import Counter
     return {'reference_links':REFERENCE_LINKS,'checked_at':report['checked_at'],'results':[{k:x[k] for k in ('id','name','role','state','rows','review')} for x in report['results']],
             'pending':report['pending'],'candidates':list(prior.values())[:250],'verified_count':len(verified),'detail_checked':checked,'verification_outcomes':dict(Counter((audit or {}).values()))}
