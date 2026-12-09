@@ -30,10 +30,19 @@ def fetch(spec,key):
     if spec['param']:params[spec['param']]=key
     url=endpoint(spec['url'])+'?'+urlencode(params)
     req=Request(url,headers={'Accept':'application/json, application/xml, text/xml','User-Agent':'AI-Career-Radar'})
-    with build_opener(NoRedirect()).open(req,timeout=15) as r:
-        raw=r.read(MAX_BYTES+1)
-    if len(raw)>MAX_BYTES:raise ValueError('oversized response')
-    return raw
+    # Only the four legacy Q-Net endpoints exhibited persistent timeouts.
+    # Retry their read-only HTTPS requests once; never downgrade TLS or retry auth errors.
+    timeouts=(15,25) if spec['id'] in ('03','13','14','15') and urlsplit(spec['url']).hostname=='openapi.q-net.or.kr' else (15,)
+    for index,timeout in enumerate(timeouts):
+        try:
+            with build_opener(NoRedirect()).open(req,timeout=timeout) as r:
+                raw=r.read(MAX_BYTES+1)
+            if len(raw)>MAX_BYTES:raise ValueError('oversized response')
+            return raw
+        except (TimeoutError,URLError) as exc:
+            timed_out=isinstance(exc,TimeoutError) or (isinstance(exc,URLError) and isinstance(exc.reason,(TimeoutError,socket.timeout)))
+            if not timed_out or index+1==len(timeouts):raise
+
 
 def decode(raw,source):
     """Accept only explicit structured response containers; error codes beat row count."""
@@ -134,6 +143,7 @@ def probe(spec):
         if spec['id']=='04':return youth(spec,key)
         return decode(fetch(spec,key),spec['id'])
     except HTTPError as exc:return 'http_'+str(exc.code),[]
+    except (TimeoutError,socket.timeout):return 'timeout',[]
     except URLError as exc:
         reason=exc.reason
         if isinstance(reason,ssl.SSLError):return 'tls_error',[]
