@@ -4,6 +4,7 @@ allowlisted original links are retained. Direct notice checks use existing polic
 transport and eligibility parser. No raw body, contact fields or credentials are published.
 """
 import re, datetime as dt
+from .youth_match import conditions,valid_conditions
 from urllib.parse import urlsplit, parse_qsl, urljoin, unquote
 from .domestic_parser import AI_WORD, EXCLUDED, inspect_domestic
 from .identity import canonical_url
@@ -63,7 +64,7 @@ def candidates(spec,rows):
         if not isinstance(title,str) or not isinstance(url,str) or not title.strip() or len(title)>220 or sensitive(title):continue
         if EXCLUDED.search(title):continue
         if sid=='04':
-            if not (AI_WORD.search(title) or re.search(r'자격증|취업|창업|교육|직무|역량|디지털|공모전|IT',title,re.I)):continue
+            if not (AI_WORD.search(title) or re.search(r'자격증|취업|창업|교육|직무|역량|디지털|공모전|IT|재직|응시료|훈련|일학습',title,re.I)):continue
         elif sid!='01' and not AI_WORD.search(title):continue
         url=safe_notice(url,sid)
         if not url:continue
@@ -71,7 +72,10 @@ def candidates(spec,rows):
         if key in seen:continue
         seen.add(key)
         out.append({'id':sid,'title':title.strip(),'url':url,'source':spec['name'],'status':'review','reason':'참가 자격·접수기간·공식 원문 확인 필요'})
-        if len(out)>=10:break
+        if sid=='04':
+            out[-1]['conditions']=conditions(row)
+            out[-1]['reason']='공식 API 조건 기반 사전진단 · 최종 자격은 원문 확인'
+        if len(out)>=(60 if sid=='04' else 10):break
     return out
 def validate_report(report):
     if not isinstance(report,dict) or not isinstance(report.get('results'),list) or not isinstance(report.get('candidates'),list):raise ValueError('invalid API report')
@@ -82,9 +86,10 @@ def validate_report(report):
     dt.datetime.fromisoformat(report['checked_at'])
     for x in report['results']:
         if not all(type(x.get(k)) is int and x[k]>=0 for k in ('rows','review','accepted')):raise ValueError('invalid API counts')
-    if len(report['candidates'])>200:raise ValueError('candidate limit exceeded')
+    if len(report['candidates'])>250:raise ValueError('candidate limit exceeded')
     for x in report['candidates']:
         if x.get('status')!='review' or not safe_notice(x['url'],x['id']) or not isinstance(x.get('title'),str) or len(x['title'])>220:raise ValueError('invalid review candidate')
+        if 'conditions' in x and (x['id']!='04' or not valid_conditions(x['conditions'])):raise ValueError('invalid youth conditions')
     return report
 def verify_candidates(report,today,client_factory=Client):
     found=[];observations={};checked=0
@@ -120,4 +125,4 @@ def public_report(report,old=None,verified=(),checked=0):
     prior.update({canonical_url(x['url']):x for x in report['candidates']})
     for x in verified:prior.pop(canonical_url(x['url']),None)
     return {'reference_links':REFERENCE_LINKS,'checked_at':report['checked_at'],'results':[{k:x[k] for k in ('id','name','role','state','rows','review')} for x in report['results']],
-            'pending':report['pending'],'candidates':list(prior.values())[:200],'verified_count':len(verified),'detail_checked':checked}
+            'pending':report['pending'],'candidates':list(prior.values())[:250],'verified_count':len(verified),'detail_checked':checked}

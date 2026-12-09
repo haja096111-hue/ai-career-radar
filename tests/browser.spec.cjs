@@ -330,3 +330,17 @@ test('official API status and review links are separate from verified notices',a
  await expect(page.locator('#officialgrid')).toContainText('온통청년');await expect(page.locator('#officialreviews')).toContainText('AI 검토 후보');
  await page.goto('/#discover');await expect(page.locator('#cards .card')).toHaveCount(2);await expect(page.locator('#cards')).not.toContainText('AI 검토 후보');
 });
+
+test('youth policy personal screening is conservative and does not store profile',async({page})=>{
+ await page.goto('/');
+ const payload=await page.evaluate(async()=>await (await fetch('./data.json')).json());
+ const before=await page.evaluate(()=>JSON.stringify(localStorage));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,official_apis:{checked_at:new Date().toISOString(),results:[{id:'04',name:'온통청년 청년정책',state:'ok',rows:200,role:'discovery',review:200}],pending:[],candidates:[{id:'04',title:'청년 자격증 지원',url:'https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261101005400214673',source:'온통청년',status:'review',reason:'원문 확인',conditions:{age:[19,34],jobCd:['0013001'],schoolCd:['0049010'],regions:['26000'],extra_review:true}}],verified_count:0,detail_checked:0}}}));
+ await page.reload();await page.locator('#youthmatch').waitFor({state:'attached'});
+ await page.locator('#youthmatch input').fill('40',{force:true}).catch(async()=>{await page.locator('#youthmatch input').evaluate(e=>{e.value='40';e.dispatchEvent(new Event('input'))})});
+ await expect(page.locator('#youthmatchresults')).toContainText('명시 조건 불일치');
+ await page.locator('#youthmatch input').evaluate(e=>{e.value='25';e.dispatchEvent(new Event('input'))});
+ await expect(page.locator('#youthmatchresults')).toContainText('일부 조건 일치');
+ await expect(page.locator('#youthmatchresults')).toContainText('소득·세부 제한·증빙');
+ expect(await page.evaluate(()=>JSON.stringify(localStorage))).toBe(before);
+});

@@ -57,7 +57,7 @@
       },
       "role": "discovery",
       "doc": "https://www.youthcenter.go.kr/cmnFooter/openapiIntro/oaiDoc",
-      "license": "review_links_only",
+      "license": "unrestricted_public_metadata_only",
       "approved_on": "2026-12-09",
       "expires_on": "2027-12-09"
     },

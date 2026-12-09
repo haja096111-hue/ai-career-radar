@@ -1,7 +1,7 @@
 name: Youth policy API preflight
 on:
   push:
-    branches: ['dev/youth-policy-api']
+    branches: ['dev/youth-policy-api', 'dev/youth-policy-match']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,5 +31,5 @@ jobs:
           state,rows=probe(spec)
           print('YOUTH POLICY LIVE',json.dumps({'state':state,'rows':len(rows),'review_candidates':len(candidates(spec,rows))},ensure_ascii=False))
           print('PRESERVATION',json.dumps(dryrun([])))
-          if state!='ok' or not rows:raise SystemExit('Live data not confirmed; do not merge')
+          if state!='ok' or len(rows)<=97:raise SystemExit('Expanded live data not confirmed; do not merge')
           PY

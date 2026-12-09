@@ -43,6 +43,37 @@ function empty(root,title,desc){let n=el('div',null,'empty');n.append(el('strong
 function renderDiscover(){chips();let rows=all.filter(match),s=$('sort').value;rows.sort((a,b)=>s==='new'?(b.first_seen||'').localeCompare(a.first_seen||'')||days(a)-days(b):s==='prize'?amount(b)-amount(a)||days(a)-days(b):s==='title'?a.title.localeCompare(b.title,'ko'):days(a)-days(b));$('resultcount').textContent=({open:'접수 중',upcoming:'접수 예정',all:'접수 중 · 예정'})[$('lifecycle').value]+' 공모전 '+rows.length+'건';let root=$('cards');root.classList.toggle('list',view==='list');$('gridview').classList.toggle('active',view==='grid');$('listview').classList.toggle('active',view==='list');root.replaceChildren();for(let x of pageResults(rows))root.append(card(x));$('gridview').setAttribute('aria-pressed',String(view==='grid'));$('listview').setAttribute('aria-pressed',String(view==='list'));if(!rows.length)empty(root,'조건에 맞는 공고가 없습니다.','필터를 초기화하거나 다음 수집 결과를 확인해 보세요.')}
 function renderSaved(){let entries=Object.values(my),p=$('progress');p.replaceChildren();for(let s of states){let b=btn('',()=>{savedFilter=savedFilter===s?'':s;renderSaved()},savedFilter===s?'active':'');b.append(el('small',s),el('strong',entries.filter(x=>x.status===s).length));p.append(b)}let r=$('savedcards');r.replaceChildren();let rows=entries.filter(x=>!savedFilter||x.status===savedFilter).map(x=>all.find(a=>a.id===x.item.id)||x.item).sort((a,b)=>days(a)-days(b));for(let x of rows)r.append(card(x,true));if(!rows.length)empty(r,'저장된 활동이 없습니다.','공모전 탐색에서 별표를 눌러 관심 공고를 등록하세요.')}
 function renderCalendar(){let [y,m]=month.split('-').map(Number),g=$('calgrid');g.replaceChildren();$('monthlabel').textContent=y+'년 '+m+'월 마감 일정';for(let d of ['일','월','화','수','목','금','토'])g.append(el('div',d,'weekday'));let first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),last=new Date(Date.UTC(y,m,0)).getUTCDate(),rows=($('calonly').checked?Object.values(my).map(z=>all.find(x=>x.id===z.item.id)||z.item):all).filter(x=>x.deadline?.startsWith(month.slice(0,7))).sort((a,b)=>a.deadline.localeCompare(b.deadline));for(let i=0;i<first;i++)g.append(el('div',null,'day blank'));for(let d=1;d<=last;d++){let ds=month.slice(0,7)+'-'+String(d).padStart(2,'0'),n=el('div',null,'day'+(ds===today()?' today':''));n.append(el('div',d,'daynum'));for(let x of rows.filter(x=>x.deadline===ds)){let b=btn(x.title,()=>openDetail(x),'calevent');b.title=x.title;n.append(b)}g.append(n)}for(let i=(first+last)%7;i>0&&i<7;i++)g.append(el('div',null,'day blank'));let list=$('callist');list.replaceChildren(el('h3','이달 마감 '+rows.length+'건'));for(let x of rows){let a=el('div',null,'cal-row');a.append(el('span',x.deadline),btn(x.title,()=>openDetail(x)),el('span',dlabel(x)));list.append(a)}if(!rows.length)list.append(el('p','이달에 표시할 마감 일정이 없습니다.','note'))}
+function youthScreen(c,p,day){
+ const a=c||{},known=[],unknown=[],conflict=[];
+ if(a.age_unrestricted===true)known.push('연령 제한 없음');
+ else if(Array.isArray(a.age)&&a.age.length===2&&p.age!==null){(p.age<a.age[0]||p.age>a.age[1]?conflict:known).push('연령 '+a.age.join('~')+'세')}
+ else unknown.push('연령');
+ for(const [k,label,unlimited] of [['jobCd','취업 상태','0013010'],['schoolCd','학력','0049010']]){
+  const v=a[k];if(Array.isArray(v)&&v.length===1&&v[0]===unlimited)known.push(label+' 제한 없음');
+  else if(Array.isArray(v)&&v.length&&p[k]){(v.includes(p[k])?known:unknown).push(label+(v.includes(p[k])?' 일치':' 불일치 가능'))}
+  else unknown.push(label);
+ }
+ if(Array.isArray(a.regions)&&a.regions.length&&p.region){(a.regions.some(x=>x.startsWith(p.region))?known:unknown).push('지역 코드 '+(a.regions.some(x=>x.startsWith(p.region))?'광역 일치 · 세부 확인':'다른 지역 가능'))}else unknown.push('지역');
+ if(a.period==='closed'||(a.period==='dated'&&a.end<day))conflict.push('접수 마감');
+ else if(a.period==='dated'&&a.start>day)conflict.push('접수 예정');
+ else if(a.period==='dated')known.push('API 접수기간 내');
+ else unknown.push('접수기간·잔여 정원');
+ unknown.push('소득·세부 제한·증빙');
+ return {label:conflict.length?'명시 조건 불일치/접수 불가':known.length?'일부 조건 일치 · 원문 확인':'조건 확인 필요',known,unknown,conflict};
+}
+function renderYouthMatch(root,rows,stale){
+ const panel=el('div',null,'sourceitem');panel.id='youthmatch';panel.append(el('h3','청년정책 개인 조건 사전진단'),el('p','입력값은 이 화면에서만 비교하며 서버나 저장소에 전송하지 않습니다. 최종 신청자격·소득·세부조건은 공식 원문에서 확인하세요.','note'));
+ const age=el('input');age.type='number';age.min='0';age.max='120';age.placeholder='만 나이 (선택)';age.setAttribute('aria-label','만 나이');
+ function choice(label,options){let x=el('select');x.setAttribute('aria-label',label);for(const [v,t] of options){let opt=el('option',t);opt.value=v;x.append(opt)}return x}
+ const job=choice('취업 상태',[['','취업 상태 (선택)'],['0013001','재직자'],['0013002','자영업자'],['0013003','미취업자'],['0013004','프리랜서'],['0013005','일용근로자'],['0013006','예비·창업자'],['0013007','단기근로자'],['0013008','영농종사자'],['0013009','기타']]);
+ const school=choice('학력',[['','학력 (선택)'],['0049001','고졸 미만'],['0049002','고교 재학'],['0049003','고교 졸업 예정'],['0049004','고교 졸업'],['0049005','대학 재학'],['0049006','대학 졸업 예정'],['0049007','대학 졸업'],['0049008','석·박사'],['0049009','기타']]);
+ const region=choice('거주 광역지역',[['','거주 지역 (선택)'],['11','서울'],['26','부산'],['27','대구'],['28','인천'],['29','광주'],['30','대전'],['31','울산'],['36','세종'],['41','경기'],['51','강원'],['43','충북'],['44','충남'],['52','전북'],['46','전남'],['47','경북'],['48','경남'],['50','제주']]);
+ const results=el('div',null,'sourcegrid');results.id='youthmatchresults';const controls=el('div',null,'sourcegrid');controls.append(age,job,school,region);panel.append(controls,results);root.append(panel);
+ function update(){let n=age.value===''?null:Number(age.value);if(n!==null&&(!Number.isInteger(n)||n<0||n>120))n=null;let p={age:n,jobCd:job.value,schoolCd:school.value,region:region.value};results.replaceChildren();
+  for(const row of rows){let m=youthScreen(row.conditions,p,today()),card=el('div',null,'sourceitem');card.append(link(row.title+' ↗',row.url),el('strong',stale||row.reason?.startsWith('이전 API')?'이전 정보 · 재확인 필요':m.label),el('small','조건 비교: '+(m.known.join(' · ')||'확인된 조건 없음')),el('small','주의: '+[...m.conflict,...m.unknown].join(' · ')));results.append(card)}
+ }
+ for(const x of [age,job,school,region])x.addEventListener('change',update);age.addEventListener('input',update);update();
+}
 function renderOfficial(){
  const o=data.official_apis,g=$('officialgrid'),r=$('officialreviews'),s=$('officialsummary');
  g.replaceChildren();r.replaceChildren();
@@ -52,7 +83,8 @@ function renderOfficial(){
  s.textContent=(stale?'이전 수집 기록 · 재확인 필요 · ':'')+'실제 응답 '+good.length+'/'+o.results.length+'개 · 응답 행 '+raw+'건 · 원문 검증 공고 '+(o.verified_count||0)+'건 · 확인 '+o.checked_at;
  for(const x of o.results){let n=el('div',null,'sourceitem'),status=x.state==='ok'?'데이터 응답 성공':x.state==='empty'?'정상 빈 응답':x.state==='spec_pending'?'상세 명세 확인 필요':x.state==='missing_secret'?'인증키 미등록':'호출 오류 · '+x.state;n.append(el('strong',status,good.includes(x)?'':'fail'),el('h3',x.name),el('small','원본 응답 '+x.rows+'건 · '+(x.role==='reference'?'참고 데이터':'공고 탐색/검증 대상')));g.append(n)}
  for(const x of o.pending||[]){let n=el('div',null,'sourceitem');n.append(el('strong','신청/조건 확인 대기'),el('h3',x.name));g.append(n)}
- for(const x of o.candidates||[]){let n=el('div',null,'sourceitem');n.append(link(x.title+' ↗',x.url),el('small',x.source),el('small',x.reason));r.append(n)}
+ const youth=(o.candidates||[]).filter(x=>x.id==='04');if(youth.length)renderYouthMatch(r,youth,stale);
+ for(const x of (o.candidates||[]).filter(x=>x.id!=='04')){let n=el('div',null,'sourceitem');n.append(link(x.title+' ↗',x.url),el('small',x.source),el('small',x.reason));r.append(n)}
  if(!r.children.length)r.append(el('p','현재 확보된 원문 링크 후보가 없습니다.','note'))
  for(const x of o.reference_links||[]){let n=el('div',null,'sourceitem');n.append(link(x.title+' ↗',x.url),el('small','참고 원문 · '+x.source),el('small',x.reason));r.append(n)}
 }
