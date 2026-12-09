@@ -42,6 +42,8 @@ jobs:
           node tests/career-audit.cjs /tmp/production-data.json
           python -m radar.alerts /tmp/production-data.json /tmp/production-data.json
           python -c "import json,xml.etree.ElementTree as E; a=json.load(open('site/alerts.json')); assert a['version']==1; assert len(E.parse('site/feed.xml').findall('./channel/item'))==len(a['events'])"
+      - name: Phase 13 real snapshot preservation replay
+        run: PYTHONPATH=. python tests/phase13_audit.py
       - name: Install browser tests
         run: npm install --no-audit --no-fund
       - name: Install Chromium
@@ -66,5 +68,6 @@ jobs:
             playwright-report/
             test-results/
             live-check.json
+            phase13-audit.json
           if-no-files-found: ignore
           retention-days: 7

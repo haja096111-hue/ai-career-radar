@@ -77,9 +77,14 @@ def main(path=None,recovery_path=None):
             print('Official API handoff unavailable:',type(exc).__name__,'; preserving prior report',flush=True)
             if official is not None:official=dict(official,stale=True)
     items,added,restored=reconcile(previous,recovery,found,observations,t,today)
+    from .data_quality import apply_quality_holds,audit_quality
+    apply_quality_holds(items,t)
+    quality=audit_quality(items,previous)
+    print('Catalog quality audit:',json.dumps(quality),flush=True)
     counts={s:sum(x['status']==s for x in items) for s in ('open','upcoming','closed','cancelled','closed_explicit','restricted')}
     counts['unconfirmed']=sum(x.get('freshness')!='confirmed' for x in items if x['status']=='open')
     data=dict(schema_version=2,items=items,updated=t,last_success=t if any(x.get('confirmed',x['count'])>0 or x.get('status')=='no_matching' for x in results) else old.get('last_success'),added=added,restored=restored,counts=counts,results=results,sources=[dict(name=s.name,url=s.url,kind=s.kind,group=s.group) for s in specs])
+    data['data_quality']=quality
     if official is not None:data['official_apis']=official
     data['source_candidates']=[]
     for registry in (ROOT/'radar/domestic_candidates.json',ROOT/'radar/global_candidates.json'):
