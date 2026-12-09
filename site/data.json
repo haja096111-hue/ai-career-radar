@@ -17,14 +17,14 @@
       "ai_evidence": "※ 제출 PPT 에 이미지 · 영상 등 포함 시 AI 활용 여부 표기",
       "application_evidence": " 2026.11.12 ~ 2026.12.04 홈페이지 https://www.nhis-contest2026.co.kr/",
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://linkareer.com/activity/364338",
           "source": "링커리어",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-12",
           "deadline": "2026-12-04"
         }
@@ -190,11 +190,19 @@
             "from": "open",
             "to": "closed"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "closed"
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "closed",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "prizes": {
           "text": "840만 원",
@@ -230,29 +238,30 @@
       "url": "https://gcontest.co.kr/front/m/comp/view/38336",
       "start": "2026-11-13",
       "deadline": "2026-12-04",
-      "eligibility": "대학(원)생, 일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감",
+      "eligibility": "대학생, 직장인/일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감",
       "region": "전국·지역 제한 미기재",
       "category": "AI 음악·콘텐츠",
       "description": "",
       "prize": "■ 시상 내역 (총상금 200만 원 / 총 7팀 시상)",
       "verified": true,
       "first_seen": "2026-12-03T16:25:27+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38336",
           "source": "지콘테스트",
           "last_seen": "2026-12-09T17:04:15+09:00",
-          "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "state": "deferred",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-13",
-          "deadline": "2026-12-04"
+          "deadline": "2026-12-04",
+          "reason": "recheck limit or source time budget"
         },
         {
           "url": "https://linkareer.com/activity/363957",
           "source": "링커리어",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-11-13",
           "deadline": "2026-12-04"
@@ -514,39 +523,101 @@
             "from": "open",
             "to": "closed"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "eligibility": {
+              "from": "대학(원)생, 일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감",
+              "to": "대학생, 직장인/일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026-11-13 ~ 2026-12-04 서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전",
+              "to": " 2026.11.13 ~ 2026.12.04 활동혜택 기타"
+            },
+            "notice_details": {
+              "from": {
+                "organizer": {
+                  "text": "명지전문대학 앵커사업단 / 분야 / 기획/아이디어",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+                  "label": "주최"
+                },
+                "application": {
+                  "text": "2026-11-13 ~ 2026-12-04 / 서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전 / ■ 참가 대상",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+                  "label": "접수기간"
+                }
+              },
+              "to": {
+                "prizes": {
+                  "text": "200만 원",
+                  "url": "https://linkareer.com/activity/363957",
+                  "label": "시상규모"
+                },
+                "application": {
+                  "text": "2026.11.13 ~ 2026.12.04 / 활동혜택 / 기타",
+                  "url": "https://linkareer.com/activity/363957",
+                  "label": "접수기간"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ],
+              "to": []
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://linkareer.com/activity/363957",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "closed"
+          }
         }
       ],
-      "freshness": "confirmed",
+      "freshness": "unconfirmed",
       "status": "closed",
       "last_verified_at": "2026-12-09T17:04:15+09:00",
       "notice_details": {
-        "organizer": {
-          "text": "명지전문대학 앵커사업단 / 분야 / 기획/아이디어",
-          "url": "https://gcontest.co.kr/front/m/comp/view/38336",
-          "label": "주최"
+        "prizes": {
+          "text": "200만 원",
+          "url": "https://linkareer.com/activity/363957",
+          "label": "시상규모"
         },
         "application": {
-          "text": "2026-11-13 ~ 2026-12-04 / 서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전 / ■ 참가 대상",
-          "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+          "text": "2026.11.13 ~ 2026.12.04 / 활동혜택 / 기타",
+          "url": "https://linkareer.com/activity/363957",
           "label": "접수기간"
         }
       },
-      "notice_attachments": [
-        {
-          "title": "서비스 소개",
-          "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
-          "state": "not_parsed"
-        },
-        {
-          "title": "G콘테스트 메뉴얼",
-          "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
-          "state": "not_parsed"
-        }
-      ],
+      "notice_attachments": [],
       "ai_evidence": "서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전",
-      "application_evidence": "접수기간 2026-11-13 ~ 2026-12-04 서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전",
+      "application_evidence": " 2026.11.13 ~ 2026.12.04 활동혜택 기타",
       "evidence_origin": {
-        "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+        "url": "https://linkareer.com/activity/363957",
         "method": "matched_notice"
       }
     },
@@ -565,14 +636,14 @@
       "prize": "총상금 250만 원",
       "verification": "수동 공고 확인 2026-12-03",
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.ai-lounge.co.kr/support/198",
           "source": "AI 라운지",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-04",
           "deadline": "2026-12-04"
         },
@@ -580,7 +651,7 @@
           "url": "https://gcontest.co.kr/front/m/comp/view/38289",
           "source": "지콘테스트",
           "last_seen": "2026-12-09T14:12:53+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "deferred",
           "start": "2026-11-04",
           "deadline": "2026-12-04",
@@ -800,11 +871,19 @@
             "from": "open",
             "to": "closed"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "closed"
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "closed",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "operator": {
           "text": "부산뇌병변복지관 / 분야 / 공모전",
@@ -839,17 +918,16 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T16:44:21+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38224",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T16:44:21+09:00",
-          "state": "deferred",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "state": "confirmed",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-03",
-          "deadline": "2026-12-05",
-          "reason": "recheck limit or source time budget"
+          "deadline": "2026-12-05"
         }
       ],
       "alias_ids": [],
@@ -946,11 +1024,40 @@
             "from": "open",
             "to": "closed"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "ai_evidence": {
+              "from": null,
+              "to": "제1회 Cliip Ai 웹툰 영상화 공모전"
+            },
+            "application_evidence": {
+              "from": null,
+              "to": "접수기간 2026-11-03 ~ 2026-12-05 홈페이지"
+            },
+            "evidence_origin": {
+              "from": null,
+              "to": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38224",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "closed"
+          }
         }
       ],
-      "freshness": "unconfirmed",
+      "freshness": "confirmed",
       "status": "closed",
-      "last_verified_at": "2026-12-09T16:44:21+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "시원아트",
@@ -979,7 +1086,13 @@
           "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
           "state": "not_parsed"
         }
-      ]
+      ],
+      "ai_evidence": "제1회 Cliip Ai 웹툰 영상화 공모전",
+      "application_evidence": "접수기간 2026-11-03 ~ 2026-12-05 홈페이지",
+      "evidence_origin": {
+        "url": "https://gcontest.co.kr/front/m/comp/view/38224",
+        "method": "matched_notice"
+      }
     },
     {
       "id": "25bcf275597997ca4e5bf80c",
@@ -995,14 +1108,14 @@
       "prize": "총상금 500만 원 · 총 3팀 시상",
       "verified": true,
       "first_seen": "2026-12-03T14:17:22+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38492",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-25",
           "deadline": "2026-12-06"
         },
@@ -1011,7 +1124,7 @@
           "source": "지콘테스트",
           "last_seen": "2026-12-08T19:51:55+09:00",
           "state": "deferred",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-20",
           "deadline": "2026-12-06",
           "reason": "recheck limit or source time budget"
@@ -1213,11 +1326,19 @@
             "from": "open",
             "to": "closed"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "closed"
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "closed",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "한국수자원공사",
@@ -1268,14 +1389,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38502",
           "source": "지콘테스트",
           "last_seen": "2026-12-06T16:22:11+09:00",
           "state": "deferred",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-23",
           "deadline": "2026-12-06",
           "reason": "recheck limit or source time budget"
@@ -1283,8 +1404,8 @@
         {
           "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202611200017",
           "source": "콘테스트코리아",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-11-23",
           "deadline": "2026-12-06"
@@ -1525,6 +1646,14 @@
             "from": "open",
             "to": "closed"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "closed"
+          }
         }
       ],
       "freshness": "unconfirmed",
@@ -1593,7 +1722,7 @@
           "source": "Apart Research",
           "last_seen": "2026-12-03T20:53:49+09:00",
           "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-04",
           "deadline": "2026-12-07",
           "reason": "종료·취소 표시"
@@ -1728,14 +1857,14 @@
       "ai_evidence": "제목 또는 원문 AI 활용 명시",
       "application_evidence": "2026. 12. 7.( 월 ) ~ 12. 9.( 수 ) 16 시까지 ○ 조성장소 : 대한민국 서울특별시 남산공원 일대 ○ 정원유형 : 존치정원 ( 조성 장소에 행사 후에도 존치 ) 구 분",
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://modu.go.kr/front/epilogue/epilogueBbsViewPage.do?bbs_id=f2754a2aa7aa4ad0863cc1cf7ae424f1&searchkey=&searchtxt=&miv_pageNo=",
           "source": "소통24 공모전",
           "last_seen": "2026-12-03T17:03:33+09:00",
           "state": "restricted",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-07",
           "deadline": "2026-12-09",
           "reason": "전문가 대상 참가 자격 — 일반인 참여 근거 없음"
@@ -1788,11 +1917,11 @@
           "url": "https://gcontest.co.kr/front/m/comp/view/38504",
           "source": "지콘테스트",
           "last_seen": "2026-12-07T10:56:27+09:00",
-          "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "state": "deferred",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-23",
           "deadline": "2026-12-09",
-          "reason": "eligibility or submission requirements not confirmed"
+          "reason": "recheck limit or source time budget"
         }
       ],
       "alias_ids": [],
@@ -1950,16 +2079,17 @@
         "url": "https://gcontest.co.kr/front/m/comp/view/38609"
       },
       "first_seen": "2026-12-09T16:44:21+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38609",
           "source": "지콘테스트",
           "last_seen": "2026-12-09T17:04:15+09:00",
-          "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "state": "restricted",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-01",
-          "deadline": "2026-12-09"
+          "deadline": "2026-12-09",
+          "reason": "- 사학연금 가입 고객(재직 교직원 및 연금수급자)"
         }
       ],
       "alias_ids": [],
@@ -1988,17 +2118,33 @@
               }
             }
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "restricted"
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "eligibility_condition",
+          "changes": {
+            "reason": "사학연금 가입·재직·수급 요건 확인 필요"
+          }
         }
       ],
       "freshness": "confirmed",
-      "status": "open",
+      "status": "restricted",
       "last_verified_at": "2026-12-09T17:04:15+09:00",
       "ai_evidence": "생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
       "application_evidence": "접수기간 2026-12-01 ~ 2026-12-09 홈페이지",
       "evidence_origin": {
         "url": "https://gcontest.co.kr/front/m/comp/view/38609",
         "method": "matched_notice"
-      }
+      },
+      "eligibility_condition": "사학연금 가입·재직·수급 요건 확인 필요"
     },
     {
       "id": "6531ec13e2d35cf8c4963a96",
@@ -2014,14 +2160,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T16:25:27+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38057",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-10-27",
           "deadline": "2026-12-10"
         }
@@ -2093,7 +2239,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "춘천MBC",
@@ -2144,14 +2290,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38508",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-23",
           "deadline": "2026-12-10"
         }
@@ -2241,7 +2387,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "국토안전관리원",
@@ -2316,14 +2462,14 @@
       },
       "notice_attachments": [],
       "first_seen": "2026-12-04T22:26:25+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.ai-lounge.co.kr/support/273",
           "source": "AI 라운지",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-10-06",
           "deadline": "2026-12-11"
         }
@@ -2518,7 +2664,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "ai_evidence": "세종사이버대 AI학과 '일상의 편리를 위한 AI 서비스 개발' 공모전",
       "application_evidence": "접수 기간 2026.10.06 (화) ~ 2026.12.11 (금) 남은 기간",
       "evidence_origin": {
@@ -2569,14 +2715,14 @@
         }
       ],
       "first_seen": "2026-12-08T19:51:55+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38616",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-03",
           "deadline": "2026-12-12"
         }
@@ -2611,7 +2757,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "ai_evidence": "AI 게임 해커톤 2026, 로블록스·마인크래프트로 우리 동네 축제 만들기",
       "application_evidence": "접수기간 2026-12-03 ~ 2026-12-12 홈페이지",
       "evidence_origin": {
@@ -2633,22 +2779,22 @@
       "prize": "총 상금 1천만원이하",
       "verified": true,
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38579",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-27",
           "deadline": "2026-12-13"
         },
         {
           "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112732",
           "source": "위비티",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-11-27",
           "deadline": "2026-12-13"
@@ -4080,11 +4226,161 @@
               }
             }
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "eligibility": {
+              "from": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 대한민국 국민 누구나 ( 개인 또는 팀 ) - 개인 또는 최대 4 인 이하 ( 팀장 포함 ) 팀 단위 응모 가능 - 팀 응모의 경우 응모작품에 대한 권리를 해당 팀이 보유하여야 함",
+              "to": "제한없음 / 대한민국 국민 누구나(개인 또는 팀) - 개인 또는 최대 4인 이하(팀장 포함) 팀 단위 응모 가능 - 팀 응모의 경우 응모작품에 대한 권리를 해당 팀이 보유하여야 함 / (1점) : 온누리 상품권 150만원 - 최우수상(2점) : 온누리 상품권 각 100만원 - 우수상(4점) : 온누리 상품권 각 50만원 - 장려상(5점) : 온누리 상품권 각 30만원"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026-11-27 ~ 2026-12-13 홈페이지",
+              "to": "접수기간 2026-11-27 ~ 2026-12-13 D-4 총 상금 1천만원이하 1등 상금 150만원"
+            },
+            "notice_details": {
+              "from": {
+                "organizer": {
+                  "text": "경상북도",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                  "label": "주최"
+                },
+                "operator": {
+                  "text": "경상북도 사회적경제지원센터 / 분야 / UCC/영상",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026-11-27 ~ 2026-12-13 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                  "label": "접수기간"
+                },
+                "judging": {
+                  "text": "평가요소 / 배점 / 작품성",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                  "label": "평가기준"
+                }
+              },
+              "to": {
+                "application": {
+                  "text": "2026. 12. 13.(일)까지 접수",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112732",
+                  "label": "■ 접수기간:"
+                },
+                "eligibility": {
+                  "text": "대한민국 국민 누구나(개인 또는 팀)",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112732",
+                  "label": "■ 참가자격:"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ],
+              "to": []
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112732",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "eligibility": {
+              "from": "제한없음 / 대한민국 국민 누구나(개인 또는 팀) - 개인 또는 최대 4인 이하(팀장 포함) 팀 단위 응모 가능 - 팀 응모의 경우 응모작품에 대한 권리를 해당 팀이 보유하여야 함 / (1점) : 온누리 상품권 150만원 - 최우수상(2점) : 온누리 상품권 각 100만원 - 우수상(4점) : 온누리 상품권 각 50만원 - 장려상(5점) : 온누리 상품권 각 30만원",
+              "to": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 대한민국 국민 누구나 ( 개인 또는 팀 ) - 개인 또는 최대 4 인 이하 ( 팀장 포함 ) 팀 단위 응모 가능 - 팀 응모의 경우 응모작품에 대한 권리를 해당 팀이 보유하여야 함"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026-11-27 ~ 2026-12-13 D-4 총 상금 1천만원이하 1등 상금 150만원",
+              "to": "접수기간 2026-11-27 ~ 2026-12-13 홈페이지"
+            },
+            "notice_details": {
+              "from": {
+                "application": {
+                  "text": "2026. 12. 13.(일)까지 접수",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112732",
+                  "label": "■ 접수기간:"
+                },
+                "eligibility": {
+                  "text": "대한민국 국민 누구나(개인 또는 팀)",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112732",
+                  "label": "■ 참가자격:"
+                }
+              },
+              "to": {
+                "organizer": {
+                  "text": "경상북도",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                  "label": "주최"
+                },
+                "operator": {
+                  "text": "경상북도 사회적경제지원센터 / 분야 / UCC/영상",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026-11-27 ~ 2026-12-13 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                  "label": "접수기간"
+                },
+                "judging": {
+                  "text": "평가요소 / 배점 / 작품성",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                  "label": "평가기준"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [],
+              "to": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ]
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112732",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+                "method": "matched_notice"
+              }
+            }
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "경상북도",
@@ -4167,7 +4463,7 @@
           "source": "링커리어",
           "last_seen": "2026-12-09T14:12:53+09:00",
           "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-13",
           "deadline": "2026-12-13",
           "reason": "AI use not evidenced in the actual submission or contest theme"
@@ -4235,17 +4531,17 @@
         }
       ],
       "first_seen": "2026-12-05T16:34:21+09:00",
-      "last_seen": "2026-12-07T10:56:27+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611250017",
           "source": "콘테스트코리아",
           "last_seen": "2026-12-07T10:56:27+09:00",
-          "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "state": "restricted",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-09",
           "deadline": "2026-12-13",
-          "reason": "eligibility or submission requirements not confirmed"
+          "reason": "국내외 학부생 및 대학원생 개인 또는 4인 이하 팀"
         }
       ],
       "alias_ids": [],
@@ -4290,7 +4586,7 @@
           }
         }
       ],
-      "freshness": "unconfirmed",
+      "freshness": "confirmed",
       "status": "restricted",
       "last_verified_at": "2026-12-07T10:56:27+09:00"
     },
@@ -4308,14 +4604,14 @@
       "prize": "총상금 2,000만 원",
       "verified": true,
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38031",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-10-30",
           "deadline": "2026-12-13"
         },
@@ -4324,7 +4620,7 @@
           "source": "위비티",
           "last_seen": "2026-12-09T16:44:21+09:00",
           "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-10-30",
           "deadline": "2026-12-13",
           "reason": "application period not confirmed"
@@ -4333,7 +4629,7 @@
           "url": "https://www.ai-lounge.co.kr/support/98",
           "source": "AI 라운지",
           "last_seen": "2026-12-09T16:44:21+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "unparsed",
           "start": "2026-10-30",
           "deadline": "2026-12-13",
@@ -4344,7 +4640,7 @@
           "source": "AI 라운지",
           "last_seen": "2026-12-09T16:44:21+09:00",
           "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-10-30",
           "deadline": "2026-12-13",
           "reason": "application period not confirmed"
@@ -6507,7 +6803,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "ARKAIN, VIVID",
@@ -6574,16 +6870,17 @@
       "prize": "총 상금 1천만원이하",
       "verified": true,
       "first_seen": "2026-12-03T16:45:27+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112705",
           "source": "위비티",
           "last_seen": "2026-12-09T17:04:15+09:00",
-          "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "state": "restricted",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-17",
-          "deadline": "2026-12-13"
+          "deadline": "2026-12-13",
+          "reason": "- 1순위 중부대학교 재학생"
         }
       ],
       "alias_ids": [],
@@ -6626,10 +6923,25 @@
               }
             }
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "restricted"
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "eligibility_condition",
+          "changes": {
+            "reason": "재학·지역·연령 우선선발 조건 확인 필요"
+          }
         }
       ],
       "freshness": "confirmed",
-      "status": "open",
+      "status": "restricted",
       "last_verified_at": "2026-12-09T17:04:15+09:00",
       "notice_details": {},
       "notice_attachments": [],
@@ -6638,7 +6950,8 @@
       "evidence_origin": {
         "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112705",
         "method": "matched_notice"
-      }
+      },
+      "eligibility_condition": "재학·지역·연령 우선선발 조건 확인 필요"
     },
     {
       "id": "80f861bfb2e2d01f40a8ed62",
@@ -6654,22 +6967,22 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38251",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-16",
           "deadline": "2026-12-13"
         },
         {
           "url": "https://www.ai-lounge.co.kr/support/138",
           "source": "AI 라운지",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-11-16",
           "deadline": "2026-12-13"
@@ -7954,11 +8267,167 @@
               }
             }
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "🎵 2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지",
+              "to": "2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지"
+            },
+            "eligibility": {
+              "from": "제한 없음",
+              "to": "크리에이터 지역 전국 / AI 음악 창작에 관심 있는 누구나 지원 내용 · 신청 방법 주요 내용"
+            },
+            "ai_evidence": {
+              "from": "🎵 2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지",
+              "to": "2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026-11-16 ~ 2026-12-13 홈페이지",
+              "to": "접수 기간 2026.11.16 (월) ~ 2026.12.13 (일) 남은 기간"
+            },
+            "notice_details": {
+              "from": {
+                "organizer": {
+                  "text": "프롬프트뱅크 / 분야 / 음악/예술",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+                  "label": "주최"
+                },
+                "application": {
+                  "text": "2026-11-16 ~ 2026-12-13 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+                  "label": "접수기간"
+                },
+                "mode": {
+                  "text": "접수 → 예선 → 본선 → 결선",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+                  "label": "진행 방식 :"
+                }
+              },
+              "to": {
+                "operator": {
+                  "text": "주식회사 프롬프트뱅크 / 분야 / 공모전",
+                  "url": "https://www.ai-lounge.co.kr/support/138",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026.11.16 (월) ~ 2026.12.13 (일) / 남은 기간 / D-4 마감 임박",
+                  "url": "https://www.ai-lounge.co.kr/support/138",
+                  "label": "접수 기간"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ],
+              "to": []
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://www.ai-lounge.co.kr/support/138",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지",
+              "to": "🎵 2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지"
+            },
+            "eligibility": {
+              "from": "크리에이터 지역 전국 / AI 음악 창작에 관심 있는 누구나 지원 내용 · 신청 방법 주요 내용",
+              "to": "제한 없음"
+            },
+            "ai_evidence": {
+              "from": "2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지",
+              "to": "🎵 2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지"
+            },
+            "application_evidence": {
+              "from": "접수 기간 2026.11.16 (월) ~ 2026.12.13 (일) 남은 기간",
+              "to": "접수기간 2026-11-16 ~ 2026-12-13 홈페이지"
+            },
+            "notice_details": {
+              "from": {
+                "operator": {
+                  "text": "주식회사 프롬프트뱅크 / 분야 / 공모전",
+                  "url": "https://www.ai-lounge.co.kr/support/138",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026.11.16 (월) ~ 2026.12.13 (일) / 남은 기간 / D-4 마감 임박",
+                  "url": "https://www.ai-lounge.co.kr/support/138",
+                  "label": "접수 기간"
+                }
+              },
+              "to": {
+                "organizer": {
+                  "text": "프롬프트뱅크 / 분야 / 음악/예술",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+                  "label": "주최"
+                },
+                "application": {
+                  "text": "2026-11-16 ~ 2026-12-13 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+                  "label": "접수기간"
+                },
+                "mode": {
+                  "text": "접수 → 예선 → 본선 → 결선",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+                  "label": "진행 방식 :"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [],
+              "to": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ]
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://www.ai-lounge.co.kr/support/138",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+                "method": "matched_notice"
+              }
+            }
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "프롬프트뱅크 / 분야 / 음악/예술",
@@ -8021,14 +8490,14 @@
       "rules_url": "https://apartresearch.com/sprints/agent-attribution-2026",
       "verification_method": "automatic",
       "first_seen": "2026-12-03T19:42:15+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://apartresearch.com/sprints/agent-attribution-2026",
           "source": "Apart Research",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-11",
           "deadline": "2026-12-14"
         }
@@ -8236,11 +8705,19 @@
             "from": "open",
             "to": "upcoming"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "upcoming"
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "upcoming",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {},
       "notice_attachments": []
     },
@@ -8303,14 +8780,14 @@
         "url": "https://gcontest.co.kr/front/m/comp/view/38569"
       },
       "first_seen": "2026-12-04T22:26:25+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38569",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-01",
           "deadline": "2026-12-14"
         }
@@ -8345,7 +8822,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "ai_evidence": "제1회 선봄 AI 박람회 - AI로 만든 서비스 부업 상품 공모전",
       "application_evidence": "접수기간 2026-12-01 ~ 2026-12-14 홈페이지",
       "evidence_origin": {
@@ -8367,14 +8844,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T14:16:39+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38545",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-27",
           "deadline": "2026-12-15"
         }
@@ -8453,7 +8930,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "주식회사 님에이아이 (서비스명: 레이플 RAYPLE)",
@@ -8527,14 +9004,14 @@
       },
       "notice_attachments": [],
       "first_seen": "2026-12-04T22:26:25+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611260042",
           "source": "콘테스트코리아",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-23",
           "deadline": "2026-12-15"
         }
@@ -8619,7 +9096,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "ai_evidence": "칼로클립 AI 숏폼 공모전",
       "application_evidence": "접수기간 2026.11.23 ~ 2026.12.15 심사기간",
       "evidence_origin": {
@@ -8641,14 +9118,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T16:45:27+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38484",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-25",
           "deadline": "2026-12-16"
         }
@@ -8729,7 +9206,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "공자아카데미(주)",
@@ -8792,7 +9269,7 @@
           "source": "콘테스트코리아",
           "last_seen": "2026-12-09T16:44:21+09:00",
           "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-26",
           "deadline": "2026-12-20",
           "reason": "application period not confirmed"
@@ -8802,7 +9279,7 @@
           "source": "콘테스트코리아",
           "last_seen": "2026-12-09T16:44:21+09:00",
           "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-26",
           "deadline": "2026-12-20",
           "reason": "application period not confirmed"
@@ -8964,23 +9441,23 @@
       "prize": "총 상금 1,700만원",
       "verified": true,
       "first_seen": "2026-12-03T16:45:27+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38556",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-01",
           "deadline": "2026-12-20"
         },
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38574",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-01",
           "deadline": "2026-12-20"
         }
@@ -9106,7 +9583,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "매일경제",
@@ -9186,17 +9663,17 @@
         }
       ],
       "first_seen": "2026-12-04T22:26:25+09:00",
-      "last_seen": "2026-12-07T10:56:27+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612030028",
           "source": "콘테스트코리아",
           "last_seen": "2026-12-07T10:56:27+09:00",
-          "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "state": "restricted",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-02",
           "deadline": "2026-12-20",
-          "reason": "eligibility or submission requirements not confirmed"
+          "reason": "대학생 누구나 (개인 또는 5인 이하 팀)"
         }
       ],
       "alias_ids": [],
@@ -9251,7 +9728,7 @@
           }
         }
       ],
-      "freshness": "unconfirmed",
+      "freshness": "confirmed",
       "status": "restricted",
       "last_verified_at": "2026-12-07T10:56:27+09:00"
     },
@@ -9270,14 +9747,14 @@
       "prize": "총상금 1,500만 원(트랙별 대상 200만 원)",
       "verification": "수동 공고 확인 2026-12-03",
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
           "source": "올콘",
           "last_seen": "2026-12-09T16:44:21+09:00",
           "state": "unparsed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-23",
           "deadline": "2026-12-20",
           "reason": "application period not confirmed"
@@ -9285,8 +9762,8 @@
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38295",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-11-23",
           "deadline": "2026-12-20"
@@ -9295,7 +9772,7 @@
           "url": "https://www.ai-lounge.co.kr/support/770",
           "source": "AI 라운지",
           "last_seen": "2026-12-09T16:44:21+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "unparsed",
           "start": "2026-11-23",
           "deadline": "2026-12-20",
@@ -9304,8 +9781,8 @@
         {
           "url": "https://www.ai-lounge.co.kr/support/259",
           "source": "AI 라운지",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-11-23",
           "deadline": "2026-12-20"
@@ -10084,14 +10561,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T16:45:27+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38441",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-18",
           "deadline": "2026-12-20"
         }
@@ -10181,7 +10658,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "월드 AI 사운드 마스터즈 협회 (WASMA)",
@@ -10243,14 +10720,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T14:17:22+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38003",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-10-26",
           "deadline": "2026-12-21"
         }
@@ -10324,7 +10801,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "헥토 / 분야 / 기획/아이디어, 기타",
@@ -10371,22 +10848,22 @@
       "prize": "총상금 210만 원, 1등 100만 원",
       "verification": "수동 공고 확인 2026-12-03",
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38312",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-09",
           "deadline": "2026-12-23"
         },
         {
           "url": "https://www.ai-lounge.co.kr/support/205",
           "source": "AI 라운지",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-11-09",
           "deadline": "2026-12-23"
@@ -11102,11 +11579,197 @@
               }
             }
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전",
+              "to": "2026 부산 미래 직업·평생교육 AI 영상 공모전"
+            },
+            "eligibility": {
+              "from": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 부산의 미래 직업과 평생교육에 관심 있는 누구나 / 개인 또는 팀 단위 참여(1작품 제출) - 접수 방법 : 구글폼( https://bit.ly/4A2mJ2J )에서 참가자 정보 작성 및 작품 제출 - 심사 항목 : 주제 적합성 / 창의성 / 메시지 전달력 / AI 활용성 / 작품 완성도 ※ 선정 결과 및 시상식 세부 일정은 수상자에게 별도 안내합니다.",
+              "to": "학생 · 생활 · 크리에이터 지역 전국 / 부산의 미래 직업·평생교육에 관심 있는 전국민 누구나 지원 내용 · 신청 방법 주요 내용"
+            },
+            "ai_evidence": {
+              "from": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전",
+              "to": "2026 부산 미래 직업·평생교육 AI 영상 공모전"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026-11-09 ~ 2026-12-23 홈페이지",
+              "to": "접수 기간 2026.11.09 (월) ~ 2026.12.23 (수) 남은 기간"
+            },
+            "notice_details": {
+              "from": {
+                "organizer": {
+                  "text": "부산과학기술대학교",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "주최"
+                },
+                "operator": {
+                  "text": "KNN / 분야 / UCC/영상",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026-11-09 ~ 2026-12-23 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "접수기간"
+                },
+                "eligibility": {
+                  "text": "부산의 미래 직업과 평생교육에 관심 있는 누구나",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "- 참가 대상:"
+                },
+                "team": {
+                  "text": "개인 또는 팀 단위 참여(1작품 제출)",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "- 참가 형태:"
+                },
+                "judging": {
+                  "text": "주제 적합성 / 창의성 / 메시지 전달력 / AI 활용성 / 작품 완성도",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "- 심사 항목 :"
+                }
+              },
+              "to": {
+                "operator": {
+                  "text": "부산과학기술대학교·KNN / 분야 / 공모전",
+                  "url": "https://www.ai-lounge.co.kr/support/205",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026.11.09 (월) ~ 2026.12.23 (수) / 남은 기간 / D-14 모집 중",
+                  "url": "https://www.ai-lounge.co.kr/support/205",
+                  "label": "접수 기간"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ],
+              "to": []
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://www.ai-lounge.co.kr/support/205",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "2026 부산 미래 직업·평생교육 AI 영상 공모전",
+              "to": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전"
+            },
+            "eligibility": {
+              "from": "학생 · 생활 · 크리에이터 지역 전국 / 부산의 미래 직업·평생교육에 관심 있는 전국민 누구나 지원 내용 · 신청 방법 주요 내용",
+              "to": "대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 부산의 미래 직업과 평생교육에 관심 있는 누구나 / 개인 또는 팀 단위 참여(1작품 제출) - 접수 방법 : 구글폼( https://bit.ly/4A2mJ2J )에서 참가자 정보 작성 및 작품 제출 - 심사 항목 : 주제 적합성 / 창의성 / 메시지 전달력 / AI 활용성 / 작품 완성도 ※ 선정 결과 및 시상식 세부 일정은 수상자에게 별도 안내합니다."
+            },
+            "ai_evidence": {
+              "from": "2026 부산 미래 직업·평생교육 AI 영상 공모전",
+              "to": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전"
+            },
+            "application_evidence": {
+              "from": "접수 기간 2026.11.09 (월) ~ 2026.12.23 (수) 남은 기간",
+              "to": "접수기간 2026-11-09 ~ 2026-12-23 홈페이지"
+            },
+            "notice_details": {
+              "from": {
+                "operator": {
+                  "text": "부산과학기술대학교·KNN / 분야 / 공모전",
+                  "url": "https://www.ai-lounge.co.kr/support/205",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026.11.09 (월) ~ 2026.12.23 (수) / 남은 기간 / D-14 모집 중",
+                  "url": "https://www.ai-lounge.co.kr/support/205",
+                  "label": "접수 기간"
+                }
+              },
+              "to": {
+                "organizer": {
+                  "text": "부산과학기술대학교",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "주최"
+                },
+                "operator": {
+                  "text": "KNN / 분야 / UCC/영상",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026-11-09 ~ 2026-12-23 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "접수기간"
+                },
+                "eligibility": {
+                  "text": "부산의 미래 직업과 평생교육에 관심 있는 누구나",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "- 참가 대상:"
+                },
+                "team": {
+                  "text": "개인 또는 팀 단위 참여(1작품 제출)",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "- 참가 형태:"
+                },
+                "judging": {
+                  "text": "주제 적합성 / 창의성 / 메시지 전달력 / AI 활용성 / 작품 완성도",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                  "label": "- 심사 항목 :"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [],
+              "to": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ]
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://www.ai-lounge.co.kr/support/205",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+                "method": "matched_notice"
+              }
+            }
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "부산과학기술대학교",
@@ -11172,22 +11835,22 @@
       "prize": "총 상금 1천만원이하",
       "verified": true,
       "first_seen": "2026-12-03T13:52:03+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112682",
           "source": "위비티",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-02",
           "deadline": "2026-12-29"
         },
         {
           "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612020034",
           "source": "콘테스트코리아",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-12-02",
           "deadline": "2026-12-29"
@@ -11195,8 +11858,8 @@
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38594",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-12-02",
           "deadline": "2026-12-29"
@@ -11253,7 +11916,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "eligibility": {
           "text": "대한민국 국민 누구나(개인 또는 3인 이하 팀, 1인·팀당 1편)",
@@ -11288,17 +11951,17 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T16:45:27+09:00",
-      "last_seen": "2026-12-07T10:56:27+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/37931",
           "source": "지콘테스트",
           "last_seen": "2026-12-07T10:56:27+09:00",
-          "state": "deferred",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "state": "restricted",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-10-20",
           "deadline": "2026-12-31",
-          "reason": "recheck limit or source time budget"
+          "reason": "- 중앙대학교 K-MOOC 강좌를 이수한 누구나"
         }
       ],
       "alias_ids": [],
@@ -11364,7 +12027,7 @@
           }
         }
       ],
-      "freshness": "unconfirmed",
+      "freshness": "confirmed",
       "status": "restricted",
       "last_verified_at": "2026-12-07T10:56:27+09:00",
       "notice_details": {
@@ -11413,22 +12076,22 @@
       "ai_evidence": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
       "application_evidence": " 2026.12.14 ~ 2026.12.31 홈페이지 https://www.aimusictown.com/",
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://linkareer.com/activity/368880",
           "source": "링커리어",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-14",
           "deadline": "2026-12-31"
         },
         {
           "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030031",
           "source": "콘테스트코리아",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-12-14",
           "deadline": "2026-12-31"
@@ -11436,8 +12099,8 @@
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38599",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-12-14",
           "deadline": "2026-12-31"
@@ -13160,11 +13823,197 @@
             "from": "open",
             "to": "upcoming"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
+              "to": "🎄 2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스"
+            },
+            "ai_evidence": {
+              "from": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
+              "to": "🎄 2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스"
+            },
+            "application_evidence": {
+              "from": " 2026.12.14 ~ 2026.12.31 홈페이지 https://www.aimusictown.com/",
+              "to": "접수기간 2026-12-14 ~ 2026-12-31 홈페이지"
+            },
+            "notice_details": {
+              "from": {
+                "prizes": {
+                  "text": "30만 원",
+                  "url": "https://linkareer.com/activity/368880",
+                  "label": "시상규모"
+                },
+                "application": {
+                  "text": "2026.12.14 ~ 2026.12.31 / 홈페이지 / https://www.aimusictown.com/",
+                  "url": "https://linkareer.com/activity/368880",
+                  "label": "접수기간"
+                },
+                "organizer": {
+                  "text": "(주)프롬프트뱅크 / AI뮤직타운(AMT)",
+                  "url": "https://linkareer.com/activity/368880",
+                  "label": "주최·주관 :"
+                },
+                "fee": {
+                  "text": "무료",
+                  "url": "https://linkareer.com/activity/368880",
+                  "label": "참가비 :"
+                }
+              },
+              "to": {
+                "organizer": {
+                  "text": "프롬프트뱅크",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                  "label": "주최"
+                },
+                "operator": {
+                  "text": "프롬프트뱅크 / 분야 / 음악/예술, IT/게임, UCC/영상, 예체능",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026-12-14 ~ 2026-12-31 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                  "label": "접수기간"
+                },
+                "fee": {
+                  "text": "무료",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                  "label": "참가비 :"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [],
+              "to": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ]
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://linkareer.com/activity/368880",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "title": {
+              "from": "🎄 2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
+              "to": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스"
+            },
+            "ai_evidence": {
+              "from": "🎄 2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
+              "to": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026-12-14 ~ 2026-12-31 홈페이지",
+              "to": " 2026.12.14 ~ 2026.12.31 홈페이지 https://www.aimusictown.com/"
+            },
+            "notice_details": {
+              "from": {
+                "organizer": {
+                  "text": "프롬프트뱅크",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                  "label": "주최"
+                },
+                "operator": {
+                  "text": "프롬프트뱅크 / 분야 / 음악/예술, IT/게임, UCC/영상, 예체능",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026-12-14 ~ 2026-12-31 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                  "label": "접수기간"
+                },
+                "fee": {
+                  "text": "무료",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                  "label": "참가비 :"
+                }
+              },
+              "to": {
+                "prizes": {
+                  "text": "30만 원",
+                  "url": "https://linkareer.com/activity/368880",
+                  "label": "시상규모"
+                },
+                "application": {
+                  "text": "2026.12.14 ~ 2026.12.31 / 홈페이지 / https://www.aimusictown.com/",
+                  "url": "https://linkareer.com/activity/368880",
+                  "label": "접수기간"
+                },
+                "organizer": {
+                  "text": "(주)프롬프트뱅크 / AI뮤직타운(AMT)",
+                  "url": "https://linkareer.com/activity/368880",
+                  "label": "주최·주관 :"
+                },
+                "fee": {
+                  "text": "무료",
+                  "url": "https://linkareer.com/activity/368880",
+                  "label": "참가비 :"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ],
+              "to": []
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38599",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://linkareer.com/activity/368880",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "upcoming"
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "upcoming",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "prizes": {
           "text": "30만 원",
@@ -13207,14 +14056,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T17:03:33+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38340",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-01",
           "deadline": "2026-12-31"
         }
@@ -13290,7 +14139,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "SCENE",
@@ -13343,14 +14192,14 @@
       "notice_details": {},
       "notice_attachments": [],
       "first_seen": "2026-12-09T14:12:53+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112785",
           "source": "위비티",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-07",
           "deadline": "2026-12-31"
         }
@@ -13385,7 +14234,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "ai_evidence": "봄날엔 Ai런 맛 어때 공모전",
       "application_evidence": "접수기간 2026-12-07 ~ 2026-12-31 D-22 총 상금 1천만원이하 1등 상금 200만원",
       "evidence_origin": {
@@ -13407,22 +14256,22 @@
       "prize": "총 상금 5,024만 원 상당",
       "verified": true,
       "first_seen": "2026-12-03T16:45:27+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112589",
           "source": "위비티",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-07",
           "deadline": "2027-01-05"
         },
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38525",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-12-07",
           "deadline": "2027-01-05"
@@ -13594,7 +14443,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "eligibility": {
           "text": "만 14세 이상 개인 또는 팀",
@@ -13657,14 +14506,23 @@
       },
       "notice_attachments": [],
       "first_seen": "2026-12-09T14:12:53+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
           "source": "콘테스트코리아",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
+          "start": "2026-12-09",
+          "deadline": "2027-01-10"
+        },
+        {
+          "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+          "source": "지콘테스트",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
+          "state": "confirmed",
           "start": "2026-12-09",
           "deadline": "2027-01-10"
         }
@@ -13695,11 +14553,171 @@
               }
             }
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "eligibility": {
+              "from": "대학생 , 대학원생 , 일반인 / AI 콘텐츠 제작에 관심 있는 국내 성인 누구나 - 영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능 / (1명) : 상금 200만원 + AIGC Studio 30만 크레딧 최우수상(1명) : 상금 100만원 + AIGC Studio 20만 크레딧 우수상(1명) : 상금 50만원 + AIGC Studio 10만 크레딧 창의상(8명) : AIGC Studio 5만 크레딧 / . 중학생 , 고등학생",
+              "to": "대학(원)생, 일반인 / AI 콘텐츠 제작에 관심 있는 국내 성인 누구나 - 영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능 / (1명) : 상금 200만원 + AIGC Studio 30만 크레딧 - 최우수상(1명) : 상금 100만원 + AIGC Studio 20만 크레딧 - 우수상(1명) : 상금 50만원 + AIGC Studio 10만 크레딧 - 창의상(8명) : AIGC Studio 5만 크레딧"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026.12.09 ~ 2027.01.10 심사기간",
+              "to": "접수기간 2026-12-09 ~ 2027-01-10 홈페이지"
+            },
+            "notice_details": {
+              "from": {
+                "eligibility": {
+                  "text": "대학생 , 대학원생 , 일반인",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                  "label": "참가대상"
+                },
+                "application": {
+                  "text": "2026.12.09 ~ 2027.01.10 / 심사기간 / 2027.01.12 ~ 2027.01.22",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                  "label": "접수기간"
+                },
+                "prizes": {
+                  "text": "상금+상품(총상금 : 5,000,000만원 / 1위 : 2,000,000만원 / adobaRo AIGC Studio 크레딧) / 홈페이지 / 주최사 공고 바로가기",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                  "label": "시상내역"
+                },
+                "submission": {
+                  "text": "출품 형태 : AI를 활용하여 제작한 숏폼 영상 / 영상 해상도 : 720p 이상 / 파일 용량 : 최대 500MB",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                  "label": "출품규격"
+                }
+              },
+              "to": {
+                "organizer": {
+                  "text": "아도바 주식회사",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+                  "label": "주최"
+                },
+                "operator": {
+                  "text": "아도바주식회사, 텐센트클라우드 / 분야 / UCC/영상",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026-12-09 ~ 2027-01-10 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+                  "label": "접수기간"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [],
+              "to": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ]
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "eligibility": {
+              "from": "대학(원)생, 일반인 / AI 콘텐츠 제작에 관심 있는 국내 성인 누구나 - 영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능 / (1명) : 상금 200만원 + AIGC Studio 30만 크레딧 - 최우수상(1명) : 상금 100만원 + AIGC Studio 20만 크레딧 - 우수상(1명) : 상금 50만원 + AIGC Studio 10만 크레딧 - 창의상(8명) : AIGC Studio 5만 크레딧",
+              "to": "대학생 , 대학원생 , 일반인 / AI 콘텐츠 제작에 관심 있는 국내 성인 누구나 - 영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능 / (1명) : 상금 200만원 + AIGC Studio 30만 크레딧 최우수상(1명) : 상금 100만원 + AIGC Studio 20만 크레딧 우수상(1명) : 상금 50만원 + AIGC Studio 10만 크레딧 창의상(8명) : AIGC Studio 5만 크레딧 / . 중학생 , 고등학생"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026-12-09 ~ 2027-01-10 홈페이지",
+              "to": "접수기간 2026.12.09 ~ 2027.01.10 심사기간"
+            },
+            "notice_details": {
+              "from": {
+                "organizer": {
+                  "text": "아도바 주식회사",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+                  "label": "주최"
+                },
+                "operator": {
+                  "text": "아도바주식회사, 텐센트클라우드 / 분야 / UCC/영상",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+                  "label": "주관"
+                },
+                "application": {
+                  "text": "2026-12-09 ~ 2027-01-10 / 홈페이지 / 바로가기",
+                  "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+                  "label": "접수기간"
+                }
+              },
+              "to": {
+                "eligibility": {
+                  "text": "대학생 , 대학원생 , 일반인",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                  "label": "참가대상"
+                },
+                "application": {
+                  "text": "2026.12.09 ~ 2027.01.10 / 심사기간 / 2027.01.12 ~ 2027.01.22",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                  "label": "접수기간"
+                },
+                "prizes": {
+                  "text": "상금+상품(총상금 : 5,000,000만원 / 1위 : 2,000,000만원 / adobaRo AIGC Studio 크레딧) / 홈페이지 / 주최사 공고 바로가기",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                  "label": "시상내역"
+                },
+                "submission": {
+                  "text": "출품 형태 : AI를 활용하여 제작한 숏폼 영상 / 영상 해상도 : 720p 이상 / 파일 용량 : 최대 500MB",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                  "label": "출품규격"
+                }
+              }
+            },
+            "notice_attachments": {
+              "from": [
+                {
+                  "title": "서비스 소개",
+                  "url": "https://gcontest.co.kr/front/file/gcon_info_v2.pdf",
+                  "state": "not_parsed"
+                },
+                {
+                  "title": "G콘테스트 메뉴얼",
+                  "url": "https://gcontest.co.kr/front/file/gcon_menual_v2.pdf",
+                  "state": "not_parsed"
+                }
+              ],
+              "to": []
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://gcontest.co.kr/front/m/comp/view/38649",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+                "method": "matched_notice"
+              }
+            }
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "ai_evidence": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
       "application_evidence": "접수기간 2026.12.09 ~ 2027.01.10 심사기간",
       "evidence_origin": {
@@ -13757,7 +14775,7 @@
           "source": "지콘테스트",
           "last_seen": "2026-12-07T10:56:27+09:00",
           "state": "deferred",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-16",
           "deadline": "2027-01-10",
           "reason": "recheck limit or source time budget"
@@ -13826,22 +14844,22 @@
       },
       "notice_attachments": [],
       "first_seen": "2026-12-07T16:55:46+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
           "source": "콘테스트코리아",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-12-10",
           "deadline": "2027-01-10"
         },
         {
           "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
           "source": "위비티",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-12-10",
           "deadline": "2027-01-10"
@@ -13849,8 +14867,8 @@
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38657",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
           "start": "2026-12-10",
           "deadline": "2027-01-10"
@@ -14342,11 +15360,149 @@
             "from": "open",
             "to": "upcoming"
           }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "eligibility": {
+              "from": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / SNS 계정이 있는 대한민국 국민 누구나 (개인 또는 팀 참여 가능, 1인당 출품 곡 수 및 업로드 채널 수 제한 없음) / . 중학생 , 고등학생",
+              "to": "제한없음 / SNS 계정이 있는 대한민국 국민 누구나 (개인 또는 팀 참여 가능 / 1인당 출품 곡 수 및 업로드 채널 수 제한 없음) ■ 모집 기간 - 접수 기간: 2026년 12월 10일(목) 08:00 ~ 2027년 1월 10일(일) 23:59 / 1명(팀): 50만 원 - 최우수상 1명(팀): 20만 원 - 우수상 1명(팀): 10만 원 - SNS 참여 추첨상 20명: 각 1만 원 상당의 모바일 상품권(기프티콘) 또는 상금 (필수 링크와 해시태그를 기재하여 정상 게시·접수한 URL 중에서 "
+            },
+            "application_evidence": {
+              "from": "접수기간 2026.12.10 ~ 2027.01.10 심사기간",
+              "to": "접수기간 2026-12-10 ~ 2027-01-10 D-32 총 상금 1천만원이하 1등 상금 50만원"
+            },
+            "notice_details": {
+              "from": {
+                "eligibility": {
+                  "text": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                  "label": "참가대상"
+                },
+                "application": {
+                  "text": "2026.12.10 ~ 2027.01.10 / 심사기간 / 2027.01.11 ~ 2027.01.19",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                  "label": "접수기간"
+                },
+                "prizes": {
+                  "text": "상금+상품(총상금 : 100만원 / 1위 : 50만원 / 모바일 기프티콘) / 홈페이지 / 주최사 공고 바로가기",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                  "label": "시상내역"
+                },
+                "judging": {
+                  "text": "브랜드 핵심 메시지 전달력 30%, 멜로디 중독성과 완성도 30%, 영상 완성도 20%, SNS 다채널 업로드 20%로 평가합니다. 다채널 업로드 점수는 서로 다른 SNS 채널 수에 따라 차등 부여(1개 채널 5점, 2개 10점, 3개 15점, 4개 이상 20점)되며, 조회수와 반응은 동점 시 참고합니다.",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                  "label": "심사기준"
+                }
+              },
+              "to": {
+                "judging": {
+                  "text": "브랜드 핵심 메시지 전달력 30%, 멜로디 중독성과 완성도 30%, 영상 완성도 20%, SNS 다채널 업로드 20% (1개 채널 5점, 2개 10점, 3개 15점, 4개 이상 20점 / 조회수 및 반응은 동점 시 참고)",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
+                  "label": "- 심사 기준:"
+                },
+                "application": {
+                  "text": "2026년 12월 10일(목) 08:00 ~ 2027년 1월 10일(일) 23:59",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
+                  "label": "- 접수 기간:"
+                },
+                "results": {
+                  "text": "2027년 1월 20일(수) 공식 홈페이지 공지 및 개별 연락",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
+                  "label": "- 결과 발표:"
+                }
+              }
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "updated",
+          "changes": {
+            "eligibility": {
+              "from": "제한없음 / SNS 계정이 있는 대한민국 국민 누구나 (개인 또는 팀 참여 가능 / 1인당 출품 곡 수 및 업로드 채널 수 제한 없음) ■ 모집 기간 - 접수 기간: 2026년 12월 10일(목) 08:00 ~ 2027년 1월 10일(일) 23:59 / 1명(팀): 50만 원 - 최우수상 1명(팀): 20만 원 - 우수상 1명(팀): 10만 원 - SNS 참여 추첨상 20명: 각 1만 원 상당의 모바일 상품권(기프티콘) 또는 상금 (필수 링크와 해시태그를 기재하여 정상 게시·접수한 URL 중에서 ",
+              "to": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / SNS 계정이 있는 대한민국 국민 누구나 (개인 또는 팀 참여 가능, 1인당 출품 곡 수 및 업로드 채널 수 제한 없음) / . 중학생 , 고등학생"
+            },
+            "application_evidence": {
+              "from": "접수기간 2026-12-10 ~ 2027-01-10 D-32 총 상금 1천만원이하 1등 상금 50만원",
+              "to": "접수기간 2026.12.10 ~ 2027.01.10 심사기간"
+            },
+            "notice_details": {
+              "from": {
+                "judging": {
+                  "text": "브랜드 핵심 메시지 전달력 30%, 멜로디 중독성과 완성도 30%, 영상 완성도 20%, SNS 다채널 업로드 20% (1개 채널 5점, 2개 10점, 3개 15점, 4개 이상 20점 / 조회수 및 반응은 동점 시 참고)",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
+                  "label": "- 심사 기준:"
+                },
+                "application": {
+                  "text": "2026년 12월 10일(목) 08:00 ~ 2027년 1월 10일(일) 23:59",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
+                  "label": "- 접수 기간:"
+                },
+                "results": {
+                  "text": "2027년 1월 20일(수) 공식 홈페이지 공지 및 개별 연락",
+                  "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
+                  "label": "- 결과 발표:"
+                }
+              },
+              "to": {
+                "eligibility": {
+                  "text": "누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                  "label": "참가대상"
+                },
+                "application": {
+                  "text": "2026.12.10 ~ 2027.01.10 / 심사기간 / 2027.01.11 ~ 2027.01.19",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                  "label": "접수기간"
+                },
+                "prizes": {
+                  "text": "상금+상품(총상금 : 100만원 / 1위 : 50만원 / 모바일 기프티콘) / 홈페이지 / 주최사 공고 바로가기",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                  "label": "시상내역"
+                },
+                "judging": {
+                  "text": "브랜드 핵심 메시지 전달력 30%, 멜로디 중독성과 완성도 30%, 영상 완성도 20%, SNS 다채널 업로드 20%로 평가합니다. 다채널 업로드 점수는 서로 다른 SNS 채널 수에 따라 차등 부여(1개 채널 5점, 2개 10점, 3개 15점, 4개 이상 20점)되며, 조회수와 반응은 동점 시 참고합니다.",
+                  "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                  "label": "심사기준"
+                }
+              }
+            },
+            "evidence_origin": {
+              "from": {
+                "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112755",
+                "method": "matched_notice"
+              },
+              "to": {
+                "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+                "method": "matched_notice"
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-09T17:14:34+09:00",
+          "type": "status_changed",
+          "changes": {
+            "from": "open",
+            "to": "upcoming"
+          }
         }
       ],
       "freshness": "confirmed",
       "status": "upcoming",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "ai_evidence": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
       "application_evidence": "접수기간 2026.12.10 ~ 2027.01.10 심사기간",
       "evidence_origin": {
@@ -14390,7 +15546,7 @@
           "source": "Devpost AI",
           "last_seen": "2026-12-03T00:00:00+09:00",
           "state": "blocked",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "http_status": 403,
           "reason": "HTTP Error 403: Forbidden"
         }
@@ -14421,14 +15577,14 @@
       "prize": "",
       "verified": true,
       "first_seen": "2026-12-03T14:16:39+09:00",
-      "last_seen": "2026-12-09T17:04:15+09:00",
+      "last_seen": "2026-12-09T17:14:34+09:00",
       "source_urls": [
         {
           "url": "https://gcontest.co.kr/front/m/comp/view/38121",
           "source": "지콘테스트",
-          "last_seen": "2026-12-09T17:04:15+09:00",
+          "last_seen": "2026-12-09T17:14:34+09:00",
           "state": "confirmed",
-          "last_checked": "2026-12-09T17:04:15+09:00",
+          "last_checked": "2026-12-09T17:14:34+09:00",
           "start": "2026-11-30",
           "deadline": "2027-01-30"
         }
@@ -14495,7 +15651,7 @@
       ],
       "freshness": "confirmed",
       "status": "open",
-      "last_verified_at": "2026-12-09T17:04:15+09:00",
+      "last_verified_at": "2026-12-09T17:14:34+09:00",
       "notice_details": {
         "organizer": {
           "text": "티엔제이인터내셔널 / 후원 / KNN Media Plus",
@@ -14528,17 +15684,17 @@
       }
     }
   ],
-  "updated": "2026-12-09T17:04:15+09:00",
-  "last_success": "2026-12-09T17:04:15+09:00",
+  "updated": "2026-12-09T17:14:34+09:00",
+  "last_success": "2026-12-09T17:14:34+09:00",
   "added": 0,
   "restored": 0,
   "counts": {
-    "open": 26,
+    "open": 24,
     "upcoming": 3,
     "closed": 7,
     "cancelled": 0,
     "closed_explicit": 0,
-    "restricted": 7,
+    "restricted": 9,
     "unconfirmed": 3
   },
   "results": [
@@ -14547,8 +15703,8 @@
       "ok": true,
       "count": 5,
       "status": "partial",
-      "error": "목록 1페이지 · 후보 17건 · 기존 재조회 8건 · 확인 8건 · 미해석 9건 · 접근 실패/보류 0건",
-      "confirmed": 8,
+      "error": "목록 1페이지 · 후보 17건 · 기존 재조회 8건 · 확인 9건 · 미해석 8건 · 접근 실패/보류 0건",
+      "confirmed": 9,
       "pages": 1,
       "candidates": 17,
       "known_checked": 8,
@@ -14562,7 +15718,7 @@
     {
       "name": "위비티",
       "ok": true,
-      "count": 6,
+      "count": 5,
       "status": "partial",
       "error": "목록 3페이지 · 후보 8건 · 기존 재조회 7건 · 확인 6건 · 미해석 2건 · 접근 실패/보류 0건 · 수집 한도 도달",
       "confirmed": 6,
@@ -14581,12 +15737,12 @@
       "ok": true,
       "count": 24,
       "status": "partial",
-      "error": "목록 1페이지 · 후보 27건 · 기존 재조회 24건 · 확인 25건 · 미해석 2건 · 접근 실패/보류 6건 · 수집 한도 도달",
-      "confirmed": 25,
+      "error": "목록 1페이지 · 후보 29건 · 기존 재조회 24건 · 확인 27건 · 미해석 2건 · 접근 실패/보류 6건 · 수집 한도 도달",
+      "confirmed": 27,
       "pages": 1,
-      "candidates": 27,
+      "candidates": 29,
       "known_checked": 24,
-      "requests": 29,
+      "requests": 31,
       "retries": 0,
       "structured_links": 0,
       "rendered_pages": 0,
@@ -14615,8 +15771,8 @@
       "ok": true,
       "count": 6,
       "status": "partial",
-      "error": "목록 3페이지 · 후보 11건 · 기존 재조회 10건 · 확인 6건 · 미해석 5건 · 접근 실패/보류 0건 · 수집 한도 도달",
-      "confirmed": 6,
+      "error": "목록 3페이지 · 후보 11건 · 기존 재조회 10건 · 확인 8건 · 미해석 3건 · 접근 실패/보류 0건 · 수집 한도 도달",
+      "confirmed": 8,
       "pages": 3,
       "candidates": 11,
       "known_checked": 10,
@@ -14700,15 +15856,15 @@
       "ok": true,
       "count": 0,
       "status": "partial",
-      "error": "목록 1페이지 · 후보 113건 · 기존 재조회 0건 · 확인 2건 · 미해석 6건 · 접근 실패/보류 4건 · 수집 한도 도달 · detail: source time budget exceeded",
+      "error": "목록 1페이지 · 후보 113건 · 기존 재조회 0건 · 확인 2건 · 미해석 5건 · 접근 실패/보류 5건 · 수집 한도 도달 · detail: source time budget exceeded",
       "confirmed": 2,
       "pages": 1,
       "candidates": 113,
       "known_checked": 0,
-      "requests": 93,
+      "requests": 74,
       "retries": 0,
       "structured_links": 0,
-      "rendered_pages": 6,
+      "rendered_pages": 5,
       "operator_links": 0,
       "group": "전문 플랫폼"
     },
@@ -14717,10 +15873,10 @@
       "ok": true,
       "count": 3,
       "status": "partial",
-      "error": "목록 1페이지 · 후보 21건 · 기존 재조회 4건 · 확인 5건 · 미해석 7건 · 접근 실패/보류 0건 · 수집 한도 도달",
+      "error": "목록 1페이지 · 후보 22건 · 기존 재조회 4건 · 확인 5건 · 미해석 7건 · 접근 실패/보류 0건 · 수집 한도 도달",
       "confirmed": 5,
       "pages": 1,
-      "candidates": 21,
+      "candidates": 22,
       "known_checked": 4,
       "requests": 14,
       "retries": 0,
@@ -15057,15 +16213,15 @@
       "ok": true,
       "count": 0,
       "status": "partial",
-      "error": "목록 2페이지 · 후보 17건 · 기존 재조회 0건 · 확인 0건 · 미해석 5건 · 접근 실패/보류 5건 · 수집 한도 도달 · detail: source time budget exceeded",
+      "error": "목록 2페이지 · 후보 17건 · 기존 재조회 0건 · 확인 0건 · 미해석 0건 · 접근 실패/보류 10건 · 수집 한도 도달 · detail: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?hashCode=&rowsSe",
       "confirmed": 0,
       "pages": 2,
       "candidates": 17,
       "known_checked": 0,
-      "requests": 50,
-      "retries": 0,
+      "requests": 38,
+      "retries": 1,
       "structured_links": 0,
-      "rendered_pages": 5,
+      "rendered_pages": 0,
       "operator_links": 0,
       "group": "정부·공공기관"
     },
@@ -15074,7 +16230,7 @@
       "ok": true,
       "count": 0,
       "status": "partial",
-      "error": "목록 1페이지 · 후보 1건 · 기존 재조회 0건 · 확인 0건 · 미해석 1건 · 접근 실패/보류 0건",
+      "error": "목록 1페이지 · 후보 1건 · 기존 재조회 0건 · 확인 0건 · 미해석 1건 · 접근 실패/보류 0건 · listing: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://aice.study/board/notice/list\", waiting until \"domcontentloaded\"\n",
       "confirmed": 0,
       "pages": 1,
       "candidates": 1,
@@ -15082,7 +16238,7 @@
       "requests": 33,
       "retries": 0,
       "structured_links": 0,
-      "rendered_pages": 2,
+      "rendered_pages": 1,
       "operator_links": 0,
       "group": "자격증 공식기관"
     },
@@ -15432,12 +16588,13 @@
     "preserved_ids": 54,
     "missing_ids": 0,
     "alias_count": 11,
-    "multi_source_count": 15,
+    "multi_source_count": 16,
     "quality_hold_count": 1,
     "date_conflict_count": 0,
-    "missing_ai_evidence_count": 7,
-    "missing_application_evidence_count": 7,
-    "matched_notice_evidence_count": 31,
+    "missing_ai_evidence_count": 6,
+    "missing_application_evidence_count": 6,
+    "eligibility_condition_count": 2,
+    "matched_notice_evidence_count": 32,
     "active_missing_evidence_count": 1
   },
   "official_apis": {
@@ -15449,7 +16606,7 @@
         "reason": "공식 시행계획 원문 · 종목별 접수일 및 응시자격은 원문 확인"
       }
     ],
-    "checked_at": "2026-12-09T17:04:15+09:00",
+    "checked_at": "2026-12-09T17:14:34+09:00",
     "results": [
       {
         "id": "01",
@@ -15855,7 +17012,7 @@
       "source": "Apart Research",
       "reason": "AI 연구 제출물 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Local Sprint sites",
@@ -15863,7 +17020,7 @@
       "source": "Apart Research",
       "reason": "AI 연구 제출물 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Sprint submission and prize terms",
@@ -15871,7 +17028,7 @@
       "source": "Apart Research",
       "reason": "AI 연구 제출물 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Partner hackathons",
@@ -15879,7 +17036,7 @@
       "source": "Apart Research",
       "reason": "AI 연구 제출물 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Twilio Voice AI Hackathon",
@@ -15887,7 +17044,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Kiroween 2026",
@@ -15895,7 +17052,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Learn AR with SPECS",
@@ -15903,7 +17060,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Codegeist 2026",
@@ -15911,7 +17068,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Relate by Neo4j Hackathon",
@@ -15919,7 +17076,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "AWS MSP AI Hackathon",
@@ -15927,7 +17084,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "UGREEN Hackathon 2026 on AI NAS",
@@ -15935,7 +17092,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "AI OpenBuild",
@@ -15943,7 +17100,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "FRONTIER//26",
@@ -15951,7 +17108,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Zyrelyx Global AI Hackathon",
@@ -15959,7 +17116,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "The Geologic Enhanced Mapping System (GEMS) Prize Challenge",
@@ -15967,7 +17124,7 @@
       "source": "DrivenData",
       "reason": "종료·취소 표시",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "What's Up, Docs? Document Summarization with LLMs",
@@ -15975,7 +17132,7 @@
       "source": "DrivenData",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines",
@@ -15983,7 +17140,7 @@
       "source": "DrivenData",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Conser-vision Practice Area: Image Classification",
@@ -15991,7 +17148,7 @@
       "source": "DrivenData",
       "reason": "온라인 참여 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Richter's Predictor: Modeling Earthquake Damage",
@@ -15999,7 +17156,7 @@
       "source": "DrivenData",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "DengAI: Predicting Disease Spread",
@@ -16007,7 +17164,7 @@
       "source": "DrivenData",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Pump it Up: Data Mining the Water Table",
@@ -16015,7 +17172,7 @@
       "source": "DrivenData",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "DaT Parkinson's Challenge",
@@ -16023,7 +17180,7 @@
       "source": "DrivenData",
       "reason": "온라인 참여 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "ARC White-Box Estimation Challenge 2026",
@@ -16031,7 +17188,7 @@
       "source": "AIcrowd",
       "reason": "온라인 참여 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "AIcrowd | Global Chess Challenge 2025 | Challenges",
@@ -16039,7 +17196,7 @@
       "source": "AIcrowd",
       "reason": "온라인 참여 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "AIcrowd | Orak Game Agent Challenge 2025 | Challenges",
@@ -16047,7 +17204,7 @@
       "source": "AIcrowd",
       "reason": "온라인 참여 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "AIcrowd | Flextrack Challenge 2025 | Challenges",
@@ -16055,7 +17212,7 @@
       "source": "AIcrowd",
       "reason": "온라인 참여 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "AIcrowd | Commonsense Persona-Grounded Dialogue Challenge 2025 | Challenges",
@@ -16063,7 +17220,7 @@
       "source": "AIcrowd",
       "reason": "온라인 참여 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "AIcrowd | Meta CRAG - MM Challenge 2025 | Challenges",
@@ -16071,7 +17228,7 @@
       "source": "AIcrowd",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Round 2: Completed",
@@ -16079,7 +17236,7 @@
       "source": "AIcrowd",
       "reason": "수집 시간 한도",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": ": Completed",
@@ -16087,7 +17244,7 @@
       "source": "AIcrowd",
       "reason": "수집 시간 한도",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "News Unmasked - a Hugging Face Space by competitions",
@@ -16095,7 +17252,7 @@
       "source": "Hugging Face Competitions",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "ChaBuD-ECML-PKDD2023 - a Hugging Face Space by competitions",
@@ -16103,7 +17260,7 @@
       "source": "Hugging Face Competitions",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "CryCeleb2023 - a Hugging Face Space by competitions",
@@ -16111,7 +17268,7 @@
       "source": "Hugging Face Competitions",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Wyze Rule Recommendation - a Hugging Face Space by competitions",
@@ -16119,7 +17276,7 @@
       "source": "Hugging Face Competitions",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "runtime error",
@@ -16127,7 +17284,7 @@
       "source": "Hugging Face Competitions",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "runtime error",
@@ -16135,7 +17292,7 @@
       "source": "Hugging Face Competitions",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Threat Intelligence & Threat Modelling Hackathon",
@@ -16143,7 +17300,7 @@
       "source": "Apart Research",
       "reason": "종료·취소 표시",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Open Agentic Web Challenge",
@@ -16151,7 +17308,7 @@
       "source": "Devpost AI",
       "reason": "공식 상세·규정 접근 실패: HTTP Error 403: Forbidden",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     },
     {
       "title": "Name That LLM | Kaggle",
@@ -16159,7 +17316,7 @@
       "source": "Kaggle",
       "reason": "AI 대회 근거 부족",
       "status": "review",
-      "last_checked": "2026-12-09T17:04:15+09:00"
+      "last_checked": "2026-12-09T17:14:34+09:00"
     }
   ]
 }

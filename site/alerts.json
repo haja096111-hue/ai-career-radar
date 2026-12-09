@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-09T17:04:15+09:00",
+  "updated": "2026-12-09T17:14:34+09:00",
   "health": {
-    "at": "2026-12-09T17:04:15+09:00",
-    "last_success": "2026-12-09T17:04:15+09:00",
+    "at": "2026-12-09T17:14:34+09:00",
+    "last_success": "2026-12-09T17:14:34+09:00",
     "configured": 41,
     "accessible": 28,
     "extracted": 6,
@@ -24,6 +24,69 @@
     ]
   },
   "events": [
+    {
+      "id": "02ffae114cd614563eb295889bd83efa",
+      "kind": "changed",
+      "title": "서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전",
+      "detail": "참가 조건: 대학(원)생, 일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감 → 대학생, 직장인/일반인 / • AI와 콘텐츠 제작·마케팅에 관심 있는 학생 및 일반인 누구나 (개인 또는 팀) ■ 주요 일정 • 접수 및 제출 마감: 2026년 11월 13일(금) ~ 12월 4일(금) 오전 11:00 마감 / 원문 확인 상태: confirmed → unconfirmed / 공고 세부 근거 변경",
+      "at": "2026-12-09T17:14:34+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+      "item_id": "f989602fea3679cd17d9c294"
+    },
+    {
+      "id": "e7b7b9818283d0f1137ab184bc0c7694",
+      "kind": "changed",
+      "title": "제1회 Cliip Ai 웹툰 영상화 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-09T17:14:34+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38224",
+      "item_id": "e05980aa58ebbd54ccdaa901"
+    },
+    {
+      "id": "00fa2356e4fd1248c47f6f43fcba8780",
+      "kind": "changed",
+      "title": "생성형 AI를 활용한 사학연금 ESG경영 콘텐츠 공모전",
+      "detail": "모집 상태: open → restricted",
+      "at": "2026-12-09T17:14:34+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38609",
+      "item_id": "411bcb05eb39e2cfde2a7816"
+    },
+    {
+      "id": "f88d8c8dd57b44e48dadac9eb3ee74c9",
+      "kind": "changed",
+      "title": "AI x Seoul 혁신 콘텐츠 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-09T17:14:34+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611250017",
+      "item_id": "0016d41c5cbf8750d88c7769"
+    },
+    {
+      "id": "9ab07ef296b553d0cb6a9c26b8e5136e",
+      "kind": "changed",
+      "title": "[대전] NEXT GEUMSAN 중부대학교 AI 해커톤 창업 디자인 경진대회",
+      "detail": "모집 상태: open → restricted",
+      "at": "2026-12-09T17:14:34+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112705",
+      "item_id": "d2976b70a9dbaf61e426a020"
+    },
+    {
+      "id": "e44981fc9ac952717d8f172cb7ea6e4d",
+      "kind": "changed",
+      "title": "더마드라이 AI디어 영상 광고 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-09T17:14:34+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612030028",
+      "item_id": "a171fefecce15eafae213403"
+    },
+    {
+      "id": "039d40aa19f5df75188c16f25e665ea7",
+      "kind": "changed",
+      "title": "2026 AI 플레이 콘텐츠 제작 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-09T17:14:34+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/37931",
+      "item_id": "fed8d0c973b90dc9a5c6dc56"
+    },
     {
       "id": "4a7627b5b81ca699a3cc3415d1b83b69",
       "kind": "changed",
