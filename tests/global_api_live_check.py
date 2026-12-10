@@ -20,7 +20,7 @@ assert all(x['scope']=='global' and x['verified'] and ' · 발견: ' in x['sourc
 p=public_report(report,checked,len(rows))
 assert 'hints' not in p
 trial={**data,'items':items,'added':added,'global_api_discovery':p,
-       'results':data['results']+source_status(p),
+       'results':data['results']+source_status(p,rows),
        'sources':data['sources']+[dict(name=n+' (API 발견용)',url=s[1],kind='json',group='글로벌·API 발견용') for n,s in SPECS.items()]}
 validate_dataset(trial)
 print(json.dumps({'existing_items':len(data['items']),'historical_ids':len(old_ids),'preserved_ids':len(old_ids&new_ids),

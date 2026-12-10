@@ -84,13 +84,13 @@ def main(path=None,recovery_path=None):
         from .global_api import validate_report as validate_global_api, verify_discoveries, public_report as global_public, source_status, SPECS
         try:
             report=validate_global_api(json.loads(Path(global_path).read_text(encoding='utf-8')))
-            known_urls=[x['url'] for x in previous+recovery+found]
+            known_urls=[s['url'] for x in previous+recovery+found for s in sources_of(x)]
             verified,checked=verify_discoveries(report,today,known_urls)
             found.extend(verified)
             from .identity import canonical_url
             observations.update({canonical_url(x['url']):{'state':'confirmed'} for x in verified})
             global_api=global_public(report,checked,len(verified))
-            results.extend(source_status(global_api))
+            results.extend(source_status(global_api,verified))
             api_sources=[dict(name=name+' (API 발견용)',url=spec[1],kind='json',group='글로벌·API 발견용') for name,spec in SPECS.items()]
             print('Global API discoveries: official detail checked:',checked,'verified:',len(verified),flush=True)
         except (OSError,ValueError,KeyError,TypeError) as exc:

@@ -184,9 +184,9 @@ def public_report(report,checked=0,accepted=0):
             'results':[{k:x[k] for k in ('name','state','rows','hints','http_status')} for x in report['results']],
             'detail_checked':checked,'verified_count':accepted}
 
-def source_status(report):
-    return [dict(name=x['name']+' (API 발견용)',ok=x['state'] in ('ok','empty'),count=0,confirmed=0,
-                 status='ok' if x['state'] in ('ok','empty') else 'pending' if x['state'] in ('pending','reference_only') else 'failed',
+def source_status(report,verified=()):
+    return [dict(name=x['name']+' (API 발견용)',ok=x['state'] in ('ok','empty'),count=sum(row.get('source','').endswith(' · 발견: '+x['name']) for row in verified),confirmed=sum(row.get('source','').endswith(' · 발견: '+x['name']) for row in verified),
+                 status='ok' if x['state'] in ('ok','empty') else x['state'] if x['state'] in ('pending','reference_only') else 'failed',
                  group='글로벌·API 발견용',error=f"원시 응답 {x['rows']}건 · AI 원문 후보 {x['hints']}건 · {x['state']} · 별도 공식 원문 검증 필수"+
                  (' · 이전 12시간 집계 재사용' if report.get('cached') else '')) for x in report['results']]
 

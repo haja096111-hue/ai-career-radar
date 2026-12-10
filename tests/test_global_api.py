@@ -2,7 +2,7 @@ import datetime as dt
 import json
 import unittest
 from urllib.error import HTTPError
-from radar.global_api import SPECS,probe,collect_report,public_report,safe_hint,validate_report,headers,verify_discoveries
+from radar.global_api import SPECS,probe,collect_report,public_report,safe_hint,validate_report,headers,verify_discoveries,source_status
 
 ROW={'event':'AI Agent Hackathon','href':'https://ai-openbuild.devpost.com/','id':1}
 ENV={'CLIST_USERNAME':'example-user','CLIST_API_KEY':'example-test-only-key'}
@@ -69,6 +69,10 @@ class GlobalApiTests(unittest.TestCase):
         self.assertEqual(n,1)
         self.assertEqual(len(rows),1)
         self.assertIn('CLIST',rows[0]['source'])
+        status={x['name']:x for x in source_status(public_report(r),rows)}
+        self.assertEqual(status['CLIST (API 발견용)']['count'],1)
+        self.assertEqual(status['Brabble (API 발견용)']['status'],'pending')
+        self.assertEqual(status['Codeforces (API 발견용)']['status'],'reference_only')
         self.assertEqual(rows[0]['deadline_at'],'2026-12-08T07:00:00+09:00')
         d=sample();d['items']=rows;validate_dataset(d)
         Fake.restricted=True
