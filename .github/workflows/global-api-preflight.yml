@@ -25,3 +25,5 @@ jobs:
           CLIST_API_KEY: ${{ secrets.CLIST_API_KEY }}
           BRABBLE_API_KEY: ${{ secrets.BRABBLE_API_KEY }}
         run: python -m radar.global_api --live
+      - name: Original notice verification and real catalog replay (read-only)
+        run: PYTHONPATH=. python tests/global_api_live_check.py

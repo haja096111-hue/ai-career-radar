@@ -85,6 +85,9 @@ def safe_hint(name,row):
 def probe(name,env,fetcher=fetch,allow_unkeyed_brabble=False):
     status={'name':name,'state':'pending','rows':0,'hints':0,'http_status':None}
     h=headers(name,env)
+    if name=='Codeforces' and not allow_unkeyed_brabble:
+        status['state']='reference_only'
+        return status,[]
     if h is None or (name=='Brabble' and 'Authorization' not in h and not allow_unkeyed_brabble):return status,[]
     try:
         obj=fetcher(SPECS[name][0],h)
@@ -113,7 +116,7 @@ def validate_report(obj):
     results=obj['results']
     if len(results)!=len(SPECS) or {x['name'] for x in results}!=set(SPECS):raise ValueError('invalid sources')
     for x in results:
-        if x['state'] not in ('pending','ok','empty','auth_required','rate_limited','http_error','network_error','schema_error','error'):raise ValueError('invalid state')
+        if x['state'] not in ('pending','reference_only','ok','empty','auth_required','rate_limited','http_error','network_error','schema_error','error'):raise ValueError('invalid state')
         if any(type(x[k]) is not int or x[k]<0 for k in ('rows','hints')) or x['hints']>MAX_HINTS or x['hints']>x['rows']:raise ValueError('invalid counts')
         if x['http_status'] is not None and (type(x['http_status']) is not int or not 100<=x['http_status']<=599):raise ValueError('invalid HTTP status')
     if len(obj['hints'])>len(SPECS)*MAX_HINTS:raise ValueError('hint limit')
@@ -183,7 +186,7 @@ def public_report(report,checked=0,accepted=0):
 
 def source_status(report):
     return [dict(name=x['name']+' (API 발견용)',ok=x['state'] in ('ok','empty'),count=0,confirmed=0,
-                 status='ok' if x['state'] in ('ok','empty') else 'failed',
+                 status='ok' if x['state'] in ('ok','empty') else 'pending' if x['state'] in ('pending','reference_only') else 'failed',
                  group='글로벌·API 발견용',error=f"원시 응답 {x['rows']}건 · AI 원문 후보 {x['hints']}건 · {x['state']} · 별도 공식 원문 검증 필수"+
                  (' · 이전 12시간 집계 재사용' if report.get('cached') else '')) for x in report['results']]
 

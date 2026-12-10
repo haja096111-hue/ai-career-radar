@@ -40,9 +40,9 @@ class GlobalApiTests(unittest.TestCase):
         self.assertNotIn('hints',p)
         self.assertNotIn('example-test-only-key',json.dumps(p))
         self.assertNotIn('ai-openbuild',json.dumps(p))
-        self.assertEqual(len(calls),4)
+        self.assertEqual(len(calls),3)
         c=collect_report(ENV,old=p,now=now+dt.timedelta(hours=1),fetcher=f)
-        self.assertTrue(c['cached']);self.assertEqual(len(calls),4);self.assertEqual(c['hints'],[])
+        self.assertTrue(c['cached']);self.assertEqual(len(calls),3);self.assertEqual(c['hints'],[])
     def test_verified_only_and_existing_url_skip(self):
         r=collect_report(ENV,fetcher=lambda u,h:{'objects':[ROW]} if 'clist' in u else {'data':[]} if 'hackalendar' in u else {'events':[]} if 'gtm' in u else {'status':'OK','result':[]})
         called=[]
@@ -52,3 +52,27 @@ class GlobalApiTests(unittest.TestCase):
         self.assertEqual(called,[])
         r['hints'][0]['url']='https://evil.example/'
         with self.assertRaises(ValueError):validate_report(r)
+
+    def test_official_rules_positive_and_restricted(self):
+        from test_global import OV,RULE,TITLE,URL
+        from radar.schema import validate_dataset
+        from test_collector import sample
+        r=collect_report(ENV,fetcher=lambda u,h:{'objects':[{'event':TITLE,'href':URL}]} if 'clist' in u else {'data':[]} if 'hackalendar' in u else {'events':[]})
+        class Fake:
+            restricted=False
+            def __init__(self,url,**kw):pass
+            def get(self,url):
+                html=RULE if url.endswith('/rules') else OV
+                if self.restricted:html=html.replace('North Korea','South Korea')
+                return html.encode(),'utf-8',url
+        rows,n=verify_discoveries(r,'2026-12-03',client_factory=Fake)
+        self.assertEqual(n,1)
+        self.assertEqual(len(rows),1)
+        self.assertIn('CLIST',rows[0]['source'])
+        self.assertEqual(rows[0]['deadline_at'],'2026-12-08T07:00:00+09:00')
+        d=sample();d['items']=rows;validate_dataset(d)
+        Fake.restricted=True
+        self.assertEqual(verify_discoveries(r,'2026-12-03',client_factory=Fake),([],1))
+    def test_reference_only_not_polled(self):
+        def fail(*args):raise AssertionError('must not call')
+        self.assertEqual(probe('Codeforces',{},fail)[0]['state'],'reference_only')
