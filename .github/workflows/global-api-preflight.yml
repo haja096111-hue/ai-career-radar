@@ -1,0 +1,27 @@
+name: Global API preflight
+on:
+  push:
+    branches: ['dev/phase15-global-api']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: global-api-preflight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/dev/phase15-global-api'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Security and parser regression
+        run: python -m unittest discover -s tests -p test_global_api.py -v
+      - name: Live API counts (no raw response or secrets)
+        env:
+          CLIST_USERNAME: ${{ secrets.CLIST_USERNAME }}
+          CLIST_API_KEY: ${{ secrets.CLIST_API_KEY }}
+          BRABBLE_API_KEY: ${{ secrets.BRABBLE_API_KEY }}
+        run: python -m radar.global_api --live

@@ -57,9 +57,18 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           YOUTH_POLICY_API_KEY: ${{ secrets.YOUTH_POLICY_API_KEY }}
         run: python -m radar.official_api
+      - name: Discover overseas API candidates (no raw publication)
+        continue-on-error: true
+        env:
+          CLIST_USERNAME: ${{ secrets.CLIST_USERNAME }}
+          CLIST_API_KEY: ${{ secrets.CLIST_API_KEY }}
+          BRABBLE_API_KEY: ${{ secrets.BRABBLE_API_KEY }}
+          RADAR_GLOBAL_API_REPORT: /tmp/radar-global-api.json
+        run: python -m radar.global_api
       - name: Reconcile public notices and official API candidates
         env:
           RADAR_OFFICIAL_REPORT: official-api-preflight.json
+          RADAR_GLOBAL_API_REPORT: /tmp/radar-global-api.json
         run: python collect.py
       - name: Save sanitized API report
         uses: actions/upload-artifact@v4
