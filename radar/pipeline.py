@@ -76,6 +76,26 @@ def main(path=None,recovery_path=None):
         except (OSError,ValueError,KeyError,TypeError) as exc:
             print('Official API handoff unavailable:',type(exc).__name__,'; preserving prior report',flush=True)
             if official is not None:official=dict(official,stale=True)
+    # Aggregators discover only; no raw listing enters the catalog.
+    global_api=old.get('global_api_discovery')
+    api_sources=[]
+    global_path=os.environ.get('RADAR_GLOBAL_API_REPORT') if production else None
+    if global_path:
+        from .global_api import validate_report as validate_global_api, verify_discoveries, public_report as global_public, source_status, SPECS
+        try:
+            report=validate_global_api(json.loads(Path(global_path).read_text(encoding='utf-8')))
+            known_urls=[s['url'] for x in previous+recovery+found for s in sources_of(x)]
+            verified,checked=verify_discoveries(report,today,known_urls)
+            found.extend(verified)
+            from .identity import canonical_url
+            observations.update({canonical_url(x['url']):{'state':'confirmed'} for x in verified})
+            global_api=global_public(report,checked,len(verified))
+            results.extend(source_status(global_api,verified))
+            api_sources=[dict(name=name+' (API 발견용)',url=spec[1],kind='json',group='글로벌·API 발견용') for name,spec in SPECS.items()]
+            print('Global API discoveries: official detail checked:',checked,'verified:',len(verified),flush=True)
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            print('Global API handoff unavailable:',type(exc).__name__,'; preserving prior report',flush=True)
+            if global_api is not None:global_api=dict(global_api,stale=True)
     items,added,restored=reconcile(previous,recovery,found,observations,t,today)
     from .data_quality import apply_quality_holds,audit_quality
     apply_quality_holds(items,t)
@@ -84,6 +104,8 @@ def main(path=None,recovery_path=None):
     counts={s:sum(x['status']==s for x in items) for s in ('open','upcoming','closed','cancelled','closed_explicit','restricted')}
     counts['unconfirmed']=sum(x.get('freshness')!='confirmed' for x in items if x['status']=='open')
     data=dict(schema_version=2,items=items,updated=t,last_success=t if any(x.get('confirmed',x['count'])>0 or x.get('status')=='no_matching' for x in results) else old.get('last_success'),added=added,restored=restored,counts=counts,results=results,sources=[dict(name=s.name,url=s.url,kind=s.kind,group=s.group) for s in specs])
+    data['sources'].extend(api_sources)
+    if global_api is not None:data['global_api_discovery']=global_api
     data['data_quality']=quality
     if official is not None:data['official_apis']=official
     data['source_candidates']=[]
