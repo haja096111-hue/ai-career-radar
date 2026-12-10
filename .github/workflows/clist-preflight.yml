@@ -1,0 +1,50 @@
+name: CLIST authenticated preflight
+on:
+  push:
+    branches: ['verify/clist-api-20261210']
+    paths: ['.github/workflows/clist-preflight.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check CLIST credentials and sample contest schema
+        env:
+          CLIST_USERNAME: ${{ secrets.CLIST_USERNAME }}
+          CLIST_API_KEY: ${{ secrets.CLIST_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          user = os.environ.get('CLIST_USERNAME', '').strip()
+          key = os.environ.get('CLIST_API_KEY', '').strip()
+          if not user or not key:
+              print('credential_present=false')
+              raise SystemExit(1)
+          print('credential_present=true')
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          req = urllib.request.Request('https://clist.by/api/v4/contest/?limit=5&upcoming=true&format=json', headers={'Authorization': 'ApiKey ' + user + ':' + key, 'Accept': 'application/json', 'User-Agent': 'AI-Career-Radar-Preflight/1.0'})
+          try:
+              with opener.open(req, timeout=25) as res:
+                  status = res.status
+                  payload = res.read(1024*1024+1)
+              print('http_status=' + str(status))
+              if len(payload) > 1024*1024: raise ValueError('size')
+              data = json.loads(payload)
+              rows = data.get('objects') if isinstance(data, dict) else None
+              if not isinstance(rows, list): raise ValueError('schema')
+              valid = sum(isinstance(r, dict) and all(r.get(k) for k in ('id','event','start','end','href')) for r in rows)
+              print('sample_count=' + str(len(rows)))
+              print('valid_required_fields=' + str(valid))
+              if status != 200 or not rows or valid != len(rows): raise SystemExit(1)
+              print('CLIST_LIVE_SAMPLE_PASS')
+          except urllib.error.HTTPError as exc:
+              print('http_status=' + str(exc.code))
+              raise SystemExit(1)
+          except Exception:
+              print('network_or_schema_error=true')
+              raise SystemExit(1)
+          PY
