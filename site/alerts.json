@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-11T23:57:20+09:00",
+  "updated": "2026-12-12T23:43:59+09:00",
   "health": {
-    "at": "2026-12-11T23:57:20+09:00",
-    "last_success": "2026-12-11T23:57:20+09:00",
+    "at": "2026-12-12T23:43:59+09:00",
+    "last_success": "2026-12-12T23:43:59+09:00",
     "configured": 41,
     "accessible": 28,
     "extracted": 5,
@@ -24,6 +24,141 @@
     ]
   },
   "events": [
+    {
+      "id": "2d2f1792d71d37e1ae15f5d1f6c9a905",
+      "kind": "changed",
+      "title": "건강보험을 RE:BOOM 하라! 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://linkareer.com/activity/364338",
+      "item_id": "be07a641f9d500d5fb2c70eb"
+    },
+    {
+      "id": "2578edd9bd7518c61158b39ab82394ef",
+      "kind": "changed",
+      "title": "서울 로컬브랜드 AI 기반 콘텐츠 마케팅 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38336",
+      "item_id": "f989602fea3679cd17d9c294"
+    },
+    {
+      "id": "e8c8c82327dcf3b2454f606196df9ca8",
+      "kind": "changed",
+      "title": "제2회 저상버스 인식개선 사진·AI 이미지 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://www.ai-lounge.co.kr/support/198",
+      "item_id": "9a3e7f1006672d547077747f"
+    },
+    {
+      "id": "6e58a1c1f4a912eeaa058d770cfa36a6",
+      "kind": "changed",
+      "title": "2026 제5회 대국민 K-water AI 경진대회",
+      "detail": "원문 확인 상태: confirmed → conflict",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38492",
+      "item_id": "25bcf275597997ca4e5bf80c"
+    },
+    {
+      "id": "ee2b82fe056f747a72bdccc160b1e97d",
+      "kind": "changed",
+      "title": "2026 춘천MBC AI영상 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38057",
+      "item_id": "6531ec13e2d35cf8c4963a96"
+    },
+    {
+      "id": "b03839b82e11a774eeb93238dfef82f6",
+      "kind": "changed",
+      "title": "AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38508",
+      "item_id": "6ce827cf0b9e567ae6c23e24"
+    },
+    {
+      "id": "5baaf82f241ca961127db5044d517408",
+      "kind": "changed",
+      "title": "세종사이버대 AI학과 '일상의 편리를 위한 AI 서비스 개발' 공모전",
+      "detail": "모집 상태: open → closed / 공고 세부 근거 변경",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://www.ai-lounge.co.kr/support/273",
+      "item_id": "0bc0322465549e9b6b349941"
+    },
+    {
+      "id": "6ade039f66ce2ab362b9b3e80870c1ce",
+      "kind": "deadline",
+      "title": "AI 게임 해커톤 2026, 로블록스·마인크래프트로 우리 동네 축제 만들기",
+      "detail": "D-0 · 2026-12-12",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38616",
+      "item_id": "b43b084bf6a262335e5607e6"
+    },
+    {
+      "id": "85f43f6a737edcb4cb6ea9b3ff91d074",
+      "kind": "deadline",
+      "title": "2026 사회연대경제 AI뮤직비디오(영상) 공모전",
+      "detail": "D-1 · 2026-12-13",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+      "item_id": "26a656fa16b3753906d52e9e"
+    },
+    {
+      "id": "eec773494367bb93603d88a454306d8f",
+      "kind": "deadline",
+      "title": "VIVID RE: PLAY - 총상금 2천만원 AI 영상 창작 공모전",
+      "detail": "D-1 · 2026-12-13",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38031",
+      "item_id": "45bfc4ca6c033391cb3b32c3"
+    },
+    {
+      "id": "35339341a97cde4e38c2f59d1b284267",
+      "kind": "deadline",
+      "title": "🎵 2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지",
+      "detail": "D-1 · 2026-12-13",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+      "item_id": "80f861bfb2e2d01f40a8ed62"
+    },
+    {
+      "id": "e97a8fcaa34386df9749e130ec91f741",
+      "kind": "deadline",
+      "title": "상상초월 무비대작전! · 제1회 RAYPLE AI 콘텐츠 공모전",
+      "detail": "D-3 · 2026-12-15",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38545",
+      "item_id": "a9b3f28d6108da419a153b49"
+    },
+    {
+      "id": "db7606f0bf7db077c865897ff4c60631",
+      "kind": "deadline",
+      "title": "칼로클립 AI 숏폼 공모전",
+      "detail": "D-3 · 2026-12-15",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611260042",
+      "item_id": "a2f5bf8bf35d683a363d31a5"
+    },
+    {
+      "id": "16dd1df233fdad1c7e06f2f01e9d2099",
+      "kind": "changed",
+      "title": "세종사이버대학교 전국민 AI 공모전 'AI 불씨'",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
+      "item_id": "6a1aa9373405379996d74369"
+    },
+    {
+      "id": "bb72cb35e262af1dfc09461a432160b0",
+      "kind": "source",
+      "title": "경기도 통합공모",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-12T23:43:59+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "69a47d989efe6a9427aaeee3a5e070d8",
       "kind": "changed",
