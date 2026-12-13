@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-12T23:43:59+09:00",
+  "updated": "2026-12-13T22:17:18+09:00",
   "health": {
-    "at": "2026-12-12T23:43:59+09:00",
-    "last_success": "2026-12-12T23:43:59+09:00",
+    "at": "2026-12-13T22:17:18+09:00",
+    "last_success": "2026-12-13T22:17:18+09:00",
     "configured": 41,
     "accessible": 28,
     "extracted": 5,
@@ -24,6 +24,123 @@
     ]
   },
   "events": [
+    {
+      "id": "81b65b9612efec25e5dd6d850235ac33",
+      "kind": "changed",
+      "title": "제1회 Cliip Ai 웹툰 영상화 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38224",
+      "item_id": "e05980aa58ebbd54ccdaa901"
+    },
+    {
+      "id": "bc9b4806bf439f4a589dbf98cac63d3a",
+      "kind": "changed",
+      "title": "AI활용 전력설비 정비 및 안전지원 서비스 아이디어 공모전",
+      "detail": "참가 조건: 일반인 / 대국민 개인 또는 팀(중소기업, 협력사, 한전KPS 임직원 포함) 공모방법 네이버폼을 통한 공모전 접수 / . 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 → 대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 대국민 개인 또는 팀 · 중소기업, 협력사, 한전KPS 임직원 포함 / 원문 확인 상태: unconfirmed → confirmed / 공고 세부 근거 변경",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38502",
+      "item_id": "9be1ef197bb6739655f7750c"
+    },
+    {
+      "id": "213ec9f1f9bb1c0265409d5a1c81a206",
+      "kind": "changed",
+      "title": "AI 게임 해커톤 2026, 로블록스·마인크래프트로 우리 동네 축제 만들기",
+      "detail": "모집 상태: open → closed",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38616",
+      "item_id": "b43b084bf6a262335e5607e6"
+    },
+    {
+      "id": "ef31f831084a7e438318951d76c163ec",
+      "kind": "deadline",
+      "title": "2026 사회연대경제 AI뮤직비디오(영상) 공모전",
+      "detail": "D-0 · 2026-12-13",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38579",
+      "item_id": "26a656fa16b3753906d52e9e"
+    },
+    {
+      "id": "7f0b413c685fa73e86a1475a3580f029",
+      "kind": "deadline",
+      "title": "VIVID RE: PLAY - 총상금 2천만원 AI 영상 창작 공모전",
+      "detail": "D-0 · 2026-12-13",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38031",
+      "item_id": "45bfc4ca6c033391cb3b32c3"
+    },
+    {
+      "id": "034acc4c4498b45b24463f6d9857d8ba",
+      "kind": "deadline",
+      "title": "🎵 2026년 제3회 AMT AI 작곡대회 – KILLING DANCE 챌린지",
+      "detail": "D-0 · 2026-12-13",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38251",
+      "item_id": "80f861bfb2e2d01f40a8ed62"
+    },
+    {
+      "id": "05f7924e1036671e86a8da4f52b34e39",
+      "kind": "deadline",
+      "title": "제1회 선봄 AI 박람회 - AI로 만든 서비스 부업 상품 공모전",
+      "detail": "D-1 · 2026-12-14",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38569",
+      "item_id": "63ad72cb78b5bc6a2817a0f6"
+    },
+    {
+      "id": "e33c7f74c3558419b06b362a28204e0c",
+      "kind": "deadline",
+      "title": "제1회 AI 영상 공모전 「AI가 상상하는 중국」",
+      "detail": "D-3 · 2026-12-16",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38484",
+      "item_id": "4eecc1a18f1af6afb24b594c"
+    },
+    {
+      "id": "39ce4721c8a698897cbbd6ba5c0367f8",
+      "kind": "deadline",
+      "title": "[매일경제] 매경 AladdinX AI 창업경진대회",
+      "detail": "D-7 · 2026-12-20",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38556",
+      "item_id": "8af752c8bedcefbd97ff628d"
+    },
+    {
+      "id": "685e710034f34c9cb6e205b214c81d92",
+      "kind": "changed",
+      "title": "세종사이버대학교 전국민 AI 공모전 'AI 불씨'",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
+      "item_id": "6a1aa9373405379996d74369"
+    },
+    {
+      "id": "0caafe24308d2fe99117c44559673903",
+      "kind": "deadline",
+      "title": "제1회 제주어 AI 음악 경진대회",
+      "detail": "D-7 · 2026-12-20",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38441",
+      "item_id": "1165d0206b2deef580ad6946"
+    },
+    {
+      "id": "bd88580c99db6c4a63985d21c9e68df9",
+      "kind": "changed",
+      "title": "2026 AI 플레이 콘텐츠 제작 공모전",
+      "detail": "원문 확인 상태: unconfirmed → confirmed",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/37931",
+      "item_id": "fed8d0c973b90dc9a5c6dc56"
+    },
+    {
+      "id": "f999b78d6577fa6cd4810afe55b1a7cd",
+      "kind": "source",
+      "title": "경기도 통합공모",
+      "detail": "수집 실패 또는 접근 제한 · layout_unknown",
+      "at": "2026-12-13T22:17:18+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "2d2f1792d71d37e1ae15f5d1f6c9a905",
       "kind": "changed",
