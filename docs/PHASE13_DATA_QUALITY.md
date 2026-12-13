@@ -6,3 +6,6 @@ Legacy title-matched HTML parsers now retain the actual application evidence lin
 
 ## Third increment — eligibility conditions
 Existing listing badges incorrectly opened a pension-customer-only contest and a regional/student priority hackathon. Actual stored eligibility text and corroborating public announcements support conditional review. These are excluded from general discovery without deleting IDs/history; the UI displays the condition rather than claiming the visitor is ineligible. Shared parser guards cover the pension membership, ranked student/regional recruitment and explicit minimum team size. No expansion before this quality gate. Sources: https://linkareer.com/activity/369046 and https://devevent.app/event/detail/3668 .
+
+## Fourth increment — official YBM evidence
+The official 2026 Booster page omits the year in the application interval. The dedicated parser validates the explicit 2027 award year, birth cutoff, weekdays and exact edition interval; actual page content is required. It keeps the existing identity and historical portal observations, promoting only the matched official organizer page. Unexpected changes fail closed for review; no inferred cutoff hour. Live source gate checks a real HTTPS response and production snapshot before merging. Source: https://www.ybmbooksam.com/html/event/booster_ai_2027/index.html?eventSeq=10116
