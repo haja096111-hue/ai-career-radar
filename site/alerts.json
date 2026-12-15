@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "updated": "2026-12-14T22:56:57+09:00",
+  "updated": "2026-12-16T04:30:02+09:00",
   "health": {
-    "at": "2026-12-14T22:56:57+09:00",
-    "last_success": "2026-12-14T22:56:57+09:00",
+    "at": "2026-12-16T04:30:02+09:00",
+    "last_success": "2026-12-16T04:30:02+09:00",
     "configured": 41,
-    "accessible": 28,
+    "accessible": 27,
     "extracted": 5,
     "failed": [
       "씽굿",
       "DACON",
+      "서울시 공모전",
       "경기도 통합공모",
       "부산시 통합공지",
       "공공데이터포털",
@@ -24,6 +25,87 @@
     ]
   },
   "events": [
+    {
+      "id": "646e887f97444b1cf65768d4b4afb288",
+      "kind": "changed",
+      "title": "제1회 선봄 AI 박람회 - AI로 만든 서비스 부업 상품 공모전",
+      "detail": "모집 상태: open → closed",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38569",
+      "item_id": "63ad72cb78b5bc6a2817a0f6"
+    },
+    {
+      "id": "d13256c5d5c23b429e6e815fd41822b9",
+      "kind": "changed",
+      "title": "상상초월 무비대작전! · 제1회 RAYPLE AI 콘텐츠 공모전",
+      "detail": "모집 상태: open → closed",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38545",
+      "item_id": "a9b3f28d6108da419a153b49"
+    },
+    {
+      "id": "fd31d8394fec96c5dc657b0e70ccae21",
+      "kind": "changed",
+      "title": "칼로클립 AI 숏폼 공모전",
+      "detail": "모집 상태: open → closed",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611260042",
+      "item_id": "a2f5bf8bf35d683a363d31a5"
+    },
+    {
+      "id": "c146d02737f999c6db0778f825caea6e",
+      "kind": "deadline",
+      "title": "제1회 AI 영상 공모전 「AI가 상상하는 중국」",
+      "detail": "D-0 · 2026-12-16",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38484",
+      "item_id": "4eecc1a18f1af6afb24b594c"
+    },
+    {
+      "id": "e654217b4eba77dad66863cbe0b7bf58",
+      "kind": "changed",
+      "title": "세종사이버대학교 전국민 AI 공모전 'AI 불씨'",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
+      "item_id": "6a1aa9373405379996d74369"
+    },
+    {
+      "id": "3949b231b4fa4ae33c0a02dbd7e5b197",
+      "kind": "deadline",
+      "title": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전",
+      "detail": "D-7 · 2026-12-23",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+      "item_id": "fa22887fc93f4fe3ecb6debf"
+    },
+    {
+      "id": "31600bf22ef41320fe41a819cf9dc0a6",
+      "kind": "new",
+      "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
+      "detail": "신규 발견 · 2026-12-31",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38688",
+      "item_id": "eb73ada613cbb6ae37bba0f5"
+    },
+    {
+      "id": "a0c3d1ec86c499e7cefc543e3585e38c",
+      "kind": "new",
+      "title": "AI Co-Scientist Challenge Korea 2027 (AI 연구동료 경진대회)",
+      "detail": "신규 발견 · 2027-01-07",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://linkareer.com/activity/371415",
+      "item_id": "bf03869ffdbcf579a0dabec1"
+    },
+    {
+      "id": "dac527a5571d46fb26fb00704a37f625",
+      "kind": "source",
+      "title": "서울시 공모전",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-16T04:30:02+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "8bcd54de1cf68ec5c87322257443191d",
       "kind": "changed",
