@@ -1,16 +1,15 @@
 {
   "version": 1,
-  "updated": "2026-12-16T04:30:02+09:00",
+  "updated": "2026-12-16T20:43:07+09:00",
   "health": {
-    "at": "2026-12-16T04:30:02+09:00",
-    "last_success": "2026-12-16T04:30:02+09:00",
+    "at": "2026-12-16T20:43:07+09:00",
+    "last_success": "2026-12-16T20:43:07+09:00",
     "configured": 41,
-    "accessible": 27,
+    "accessible": 28,
     "extracted": 5,
     "failed": [
       "씽굿",
       "DACON",
-      "서울시 공모전",
       "경기도 통합공모",
       "부산시 통합공지",
       "공공데이터포털",
@@ -25,6 +24,42 @@
     ]
   },
   "events": [
+    {
+      "id": "17dd062742a3cc1e76c149d6e0cd48c5",
+      "kind": "new",
+      "title": "AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)",
+      "detail": "신규 발견 · 2026-12-30",
+      "at": "2026-12-16T20:43:07+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112945",
+      "item_id": "517005b9051cca1711f0fbc0"
+    },
+    {
+      "id": "309837fe384ad3b4c3ee994a599ba9e2",
+      "kind": "new",
+      "title": "봄날엔 4주년 기념 [봄날엔 Ai런 맛 어때?] 공모전",
+      "detail": "신규 발견 · 2026-12-31",
+      "at": "2026-12-16T20:43:07+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612070059",
+      "item_id": "48115fc9c60ef20e3c48c22a"
+    },
+    {
+      "id": "d8c0deb93bbfd1b691ed1c49ccef2b2a",
+      "kind": "new",
+      "title": "제 1회 에임무비 AI 영화 공모전",
+      "detail": "신규 발견 · 2027-01-10",
+      "at": "2026-12-16T20:43:07+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612150012",
+      "item_id": "2940b4288cded900b0961b1f"
+    },
+    {
+      "id": "186dec5cced3fbe38e006d8568eaa632",
+      "kind": "source",
+      "title": "서울시 공모전",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-16T20:43:07+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "646e887f97444b1cf65768d4b4afb288",
       "kind": "changed",
