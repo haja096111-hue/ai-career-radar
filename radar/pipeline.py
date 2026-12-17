@@ -69,8 +69,9 @@ def main(path=None,recovery_path=None):
         from .official_runtime import validate_report,verify_candidates,public_report
         try:
             report=validate_report(json.loads(Path(api_path).read_text(encoding='utf-8')))
-            verified,api_obs,checked=verify_candidates(report,today)
-            candidate_report=public_report(report,official,verified,checked)
+            detail_audit={}
+            verified,api_obs,checked=verify_candidates(report,today,audit=detail_audit)
+            candidate_report=public_report(report,official,verified,checked,detail_audit)
             observations.update(api_obs);found.extend(verified);official=candidate_report
             print('Official API candidates:',len(official['candidates']),'detail checked:',checked,'verified notices:',len(verified),flush=True)
         except (OSError,ValueError,KeyError,TypeError) as exc:
