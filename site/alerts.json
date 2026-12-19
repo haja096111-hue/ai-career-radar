@@ -1,24 +1,21 @@
 {
   "version": 1,
-  "updated": "2026-12-18T14:11:12+09:00",
+  "updated": "2026-12-19T14:00:31+09:00",
   "health": {
-    "at": "2026-12-18T14:11:12+09:00",
-    "last_success": "2026-12-18T14:11:12+09:00",
+    "at": "2026-12-19T14:00:31+09:00",
+    "last_success": "2026-12-19T14:00:31+09:00",
     "configured": 41,
-    "accessible": 26,
+    "accessible": 29,
     "extracted": 5,
     "failed": [
       "씽굿",
-      "소통24 공모전",
       "경기도 통합공모",
       "부산시 통합공지",
       "공공데이터포털",
       "전국민 AI 경진대회",
-      "경남 빅데이터 허브",
       "충남청년포털",
       "대전 공공디자인 공모전",
       "광주정보문화산업진흥원",
-      "기업마당 AI 지원사업",
       "Devpost AI",
       "Zindi",
       "EvalAI",
@@ -26,6 +23,186 @@
     ]
   },
   "events": [
+    {
+      "id": "15f9545d428a25a5986411954dbadb03",
+      "kind": "changed",
+      "title": "세종사이버대 AI학과 '일상의 편리를 위한 AI 서비스 개발' 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.ai-lounge.co.kr/support/273",
+      "item_id": "0bc0322465549e9b6b349941"
+    },
+    {
+      "id": "0557827c8442f3551153e1d6b0884a4b",
+      "kind": "changed",
+      "title": "칼로클립 AI 숏폼 공모전",
+      "detail": "참가 조건: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / 대한민국 국민 누구나 주제 제품광고 AI 영상(칼로클립 AI 활용) / . 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 → 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / 대한민국 국민 누구나 주제 제품광고 AI 영상(칼로클립 AI 활용) / . 중학생 , 고등학생",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611260042",
+      "item_id": "a2f5bf8bf35d683a363d31a5"
+    },
+    {
+      "id": "0f630e065250c33a991e9e9801cacdf1",
+      "kind": "deadline",
+      "title": "[매일경제] 매경 AladdinX AI 창업경진대회",
+      "detail": "D-1 · 2026-12-20",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38556",
+      "item_id": "8af752c8bedcefbd97ff628d"
+    },
+    {
+      "id": "3778f251d05871516a6a74d21f636ad3",
+      "kind": "changed",
+      "title": "세종사이버대학교 전국민 AI 공모전 'AI 불씨'",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
+      "item_id": "6a1aa9373405379996d74369"
+    },
+    {
+      "id": "3595c5070c02762b4cb1df702de941c6",
+      "kind": "deadline",
+      "title": "제1회 제주어 AI 음악 경진대회",
+      "detail": "D-1 · 2026-12-20",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38441",
+      "item_id": "1165d0206b2deef580ad6946"
+    },
+    {
+      "id": "fce63f3314cb789be189f647b068a0d3",
+      "kind": "changed",
+      "title": "커뮤니버시티 AI 공모전 「우리 삶 속의 열린 대학, AI로 보고 듣고 디자인 하다」",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070043",
+      "item_id": "c2877ce6efdb72218666e11c"
+    },
+    {
+      "id": "711d63652a46b02c98336b8faf34ad23",
+      "kind": "changed",
+      "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
+      "detail": "참가 조건: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / AI 음악 제작에 관심 있는 누구나 참여 방법 1. AiM 차트 홈페이지 회원가입 / . 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 → 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / AI 음악 제작에 관심 있는 누구나 참여 방법 1. AiM 차트 홈페이지 회원가입 / . 중학생 , 고등학생",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030015",
+      "item_id": "b38ee333e6f649f3bb803470"
+    },
+    {
+      "id": "114116a22131ac51ab014f47eeb9d753",
+      "kind": "changed",
+      "title": "봄날엔 4주년 기념 [봄날엔 Ai런 맛 어때?] 공모전",
+      "detail": "참가 조건: 고등학생 , 대학생 , 일반인 , 해당자 ▶ ( 만 14세 이상 ) / 만 14세 이상 대한민국 거주자 누구나(개인 또는 최대 4인 팀) 출품 형식 AI 이미지(단일 이미지 또는 캐러셀 최대 5장) 또는 영상(20~40초) / . 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 → 고등학생 , 대학생 , 일반인 , 해당자 ▶ ( 만 14세 이상 ) / 만 14세 이상 대한민국 거주자 누구나(개인 또는 최대 4인 팀) 출품 형식 AI 이미지(단일 이미지 또는 캐러셀 최대 5장) 또는 영상(20~40초) / . 중학생 , 고등학생",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612070059",
+      "item_id": "48115fc9c60ef20e3c48c22a"
+    },
+    {
+      "id": "40cb05fe471e5e1f168bd8a7c8dfc464",
+      "kind": "changed",
+      "title": "2026 천안시 AI 기본사회를 위한 아이디어 경진대회",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612090022",
+      "item_id": "3fc447907906884992be9437"
+    },
+    {
+      "id": "d18f6fb8e8a709cd184121c9a3ccc643",
+      "kind": "changed",
+      "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
+      "detail": "모집 상태: restricted → open / 참가 조건: 대학생 , 대학원생 , 일반인 / AI 콘텐츠 제작에 관심 있는 국내 성인 누구나 - 영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능 / (1명) : 상금 200만원 + AIGC Studio 30만 크레딧 최우수상(1명) : 상금 100만원 + AIGC Studio 20만 크레딧 우수상(1명) : 상금 50만원 + AIGC Studio 10만 크레딧 창의상(8명) : AIGC Studio 5만 크레딧 / . 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 ,  → 대학생 , 대학원생 , 일반인 / AI 콘텐츠 제작에 관심 있는 국내 성인 누구나 - 영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능 / (1명) : 상금 200만원 + AIGC Studio 30만 크레딧 최우수상(1명) : 상금 100만원 + AIGC Studio 20만 크레딧 우수상(1명) : 상금 50만원 + A",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+      "item_id": "f386f4b57953411dd6eb7c28"
+    },
+    {
+      "id": "4b1d03431b6af6021c463f8c6d800be8",
+      "kind": "changed",
+      "title": "제 1회 에임무비 AI 영화 공모전",
+      "detail": "참가 조건: 대학생 , 대학원생 , 일반인 , 외국인 / AI 영상 콘텐츠를 제작하는 국내외 개인, 팀 및 제작사 (만 18세 이상 지원 가능) / . 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 → 대학생 , 대학원생 , 일반인 , 외국인 / AI 영상 콘텐츠를 제작하는 국내외 개인, 팀 및 제작사 (만 18세 이상 지원 가능) / . 중학생 , 고등학생",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612150012",
+      "item_id": "2940b4288cded900b0961b1f"
+    },
+    {
+      "id": "4295aa627d0108d5d64ec0a2448ac9be",
+      "kind": "changed",
+      "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
+      "detail": "참가 조건: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / SNS 계정이 있는 대한민국 국민 누구나 (개인 또는 팀 참여 가능, 1인당 출품 곡 수 및 업로드 채널 수 제한 없음) / . 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 → 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / SNS 계정이 있는 대한민국 국민 누구나 (개인 또는 팀 참여 가능, 1인당 출품 곡 수 및 업로드 채널 수 제한 없음) / . 중학생 , 고등학생",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+      "item_id": "5bf77c9afa8c9a33b2a04719"
+    },
+    {
+      "id": "4d4fc6e6ed544d0c803f881175e3772c",
+      "kind": "new",
+      "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전",
+      "detail": "신규 발견 · 2027-01-11",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112993",
+      "item_id": "29a54a6708347e07fbf660bb"
+    },
+    {
+      "id": "b74f3d16a09a248381c7f768b4db6e97",
+      "kind": "changed",
+      "title": "무신사 스튜디오 대학생 AI 브랜드 필름 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612110031",
+      "item_id": "39a837b1011e86ff0b150585"
+    },
+    {
+      "id": "266aad7fc00e338ad578524306f9dbbf",
+      "kind": "new",
+      "title": "남이섬 AI 영상광고 숏폼 겨울 공모전",
+      "detail": "신규 발견 · 2027-01-31",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180014",
+      "item_id": "4e93f1508bc429c19eeaa74f"
+    },
+    {
+      "id": "c08b1a8e1a54ee1d9da95b2336eb4f0c",
+      "kind": "source",
+      "title": "소통24 공모전",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "ef2ea117bb6dad1c808e9299c1a60c96",
+      "kind": "source",
+      "title": "경기도 통합공모",
+      "detail": "수집 실패 또는 접근 제한 · layout_unknown",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "c0f841f0e916a335f1c4a70d33b76998",
+      "kind": "source",
+      "title": "공공데이터포털",
+      "detail": "수집 실패 또는 접근 제한 · layout_unknown",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "61df91a2eedb886ddef08ebae04e5e7d",
+      "kind": "source",
+      "title": "경남 빅데이터 허브",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "c7db1b9281a9d43a02e9518847945fba",
+      "kind": "source",
+      "title": "기업마당 AI 지원사업",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-19T14:00:31+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "2761d064470b04c1265f0e78a0ad101c",
       "kind": "changed",
