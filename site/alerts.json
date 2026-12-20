@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-19T14:00:31+09:00",
+  "updated": "2026-12-20T13:51:03+09:00",
   "health": {
-    "at": "2026-12-19T14:00:31+09:00",
-    "last_success": "2026-12-19T14:00:31+09:00",
+    "at": "2026-12-20T13:51:03+09:00",
+    "last_success": "2026-12-20T13:51:03+09:00",
     "configured": 41,
     "accessible": 29,
     "extracted": 5,
@@ -23,6 +23,69 @@
     ]
   },
   "events": [
+    {
+      "id": "0da140e025af9617da1d826127353185",
+      "kind": "changed",
+      "title": "AI 게임 해커톤 2026, 로블록스·마인크래프트로 우리 동네 축제 만들기",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-20T13:51:03+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38616",
+      "item_id": "b43b084bf6a262335e5607e6"
+    },
+    {
+      "id": "959c8322a12462195f4281d209a315d6",
+      "kind": "deadline",
+      "title": "[매일경제] 매경 AladdinX AI 창업경진대회",
+      "detail": "D-0 · 2026-12-20",
+      "at": "2026-12-20T13:51:03+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38556",
+      "item_id": "8af752c8bedcefbd97ff628d"
+    },
+    {
+      "id": "13063468a9b18d18aac6fb432a669a8c",
+      "kind": "changed",
+      "title": "세종사이버대학교 전국민 AI 공모전 'AI 불씨'",
+      "detail": "공고 세부 근거 변경",
+      "at": "2026-12-20T13:51:03+09:00",
+      "url": "https://www.all-con.co.kr/view/contest/545236?device=pc",
+      "item_id": "6a1aa9373405379996d74369"
+    },
+    {
+      "id": "ebbd29794402f383acaf984052f20c2b",
+      "kind": "deadline",
+      "title": "제1회 제주어 AI 음악 경진대회",
+      "detail": "D-0 · 2026-12-20",
+      "at": "2026-12-20T13:51:03+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38441",
+      "item_id": "1165d0206b2deef580ad6946"
+    },
+    {
+      "id": "7c494c26419c9ed7bf81f7aad18d4110",
+      "kind": "deadline",
+      "title": "[데이콘]HAI(하이)! Hecto AI × Wallet Service Challenge(~12/21)",
+      "detail": "D-1 · 2026-12-21",
+      "at": "2026-12-20T13:51:03+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38003",
+      "item_id": "686cf8f56f4e6285475f56af"
+    },
+    {
+      "id": "21e79d47ae7050a944cfc34bb3d6c9b8",
+      "kind": "deadline",
+      "title": "[부산과학기술대학교·KNN] 2026 부산 미래 직업·평생교육 AI 영상 공모전",
+      "detail": "D-3 · 2026-12-23",
+      "at": "2026-12-20T13:51:03+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+      "item_id": "fa22887fc93f4fe3ecb6debf"
+    },
+    {
+      "id": "ef9604369dd5e02eeca79ab38a81648d",
+      "kind": "new",
+      "title": "왕건카레 AI 숏폼 공모전",
+      "detail": "신규 발견 · 2027-01-11",
+      "at": "2026-12-20T13:51:03+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112965",
+      "item_id": "d81702a3d5692ea666404862"
+    },
     {
       "id": "15f9545d428a25a5986411954dbadb03",
       "kind": "changed",
