@@ -23,3 +23,6 @@ GLOBAL=[
  Source('EvalAI','https://eval.ai/web/challenges',r'^/web/challenges/challenge-page/\d+(?:/overview)?/?$',max_details=6,known_limit=3,global_kind='generic',group='글로벌·연구기관'),
  Source('NASA Space Apps','https://www.spaceappschallenge.org/',r'^/20\d{2}/?$',max_details=2,known_limit=1,global_kind='generic',group='글로벌·국제기관'),
 ]
+
+# Phase 15 staging: official organizer listing; unchanged global eligibility/rules gate.
+GLOBAL += [Source('lablab.build','https://lablab.build/ai-hackathons/',r'^/ai-hackathons/[a-z0-9-]+/?$',max_pages=1,max_details=6,known_limit=3,global_kind='generic',group='글로벌·AI 해커톤')]

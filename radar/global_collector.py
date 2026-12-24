@@ -63,7 +63,8 @@ def collect_global(spec,today,known=(),client_factory=Client):
     listed=False
     try:
         client=client_factory(spec.url)
-        raw,enc,actual=client.get(spec.url)
+        # Lablab listing exceeds the normal HTML cap; scoped bounded exception.
+        raw,enc,actual=client.get(spec.url,limit=6000000) if spec.name=='lablab.build' else client.get(spec.url)
         listed=True
         page=html_page(raw,enc)
         for href,title in page.links+list(structured_links(page.structured)):
