@@ -343,3 +343,11 @@ test('youth policy personal screening is conservative and does not store profile
  await expect(page.locator('#youthmatchresults')).toContainText('소득·세부 제한·증빙');
  expect(await page.evaluate(()=>JSON.stringify(localStorage))).toBe(before);
 });
+
+test('youth policy original closure overrides preliminary profile match',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T12:00:00+09:00'));
+ await page.route('**/data.json',r=>r.fulfill({json:{...payload,official_apis:{checked_at:'2026-12-03T09:00:00+09:00',results:[{id:'04',name:'온통청년',state:'ok',rows:1,role:'discovery',review:1}],pending:[],candidates:[{id:'04',title:'청년 자격증 지원',url:'https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261101005400214673',source:'온통청년',status:'review',detail_status:'closed',reason:'원문 접수 종료 확인',conditions:{age_unrestricted:true,period:'rolling',extra_review:true}}],verified_count:0,detail_checked:1,verification_outcomes:{closed:1}}}}));
+ await page.goto('/#sources');await expect(page.locator('#youthmatchresults')).toContainText('원문 접수 종료 · 신청 불가');
+ await expect(page.locator('#youthmatchresults')).toContainText('원문 접수 종료 확인');
+ await expect(page.locator('#youthmatchresults')).not.toContainText('일부 조건 일치 · 원문 확인');
+});
