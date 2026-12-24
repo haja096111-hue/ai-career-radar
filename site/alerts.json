@@ -1,13 +1,14 @@
 {
   "version": 1,
-  "updated": "2026-12-23T14:52:53+09:00",
+  "updated": "2026-12-24T14:57:05+09:00",
   "health": {
-    "at": "2026-12-23T14:52:53+09:00",
-    "last_success": "2026-12-23T14:52:53+09:00",
+    "at": "2026-12-24T14:57:05+09:00",
+    "last_success": "2026-12-24T14:57:05+09:00",
     "configured": 41,
-    "accessible": 28,
-    "extracted": 5,
+    "accessible": 27,
+    "extracted": 4,
     "failed": [
+      "지콘테스트",
       "씽굿",
       "경기도 통합공모",
       "부산시 통합공지",
@@ -24,6 +25,159 @@
     ]
   },
   "events": [
+    {
+      "id": "4ac2858b436e1d5e14594ced82b96287",
+      "kind": "changed",
+      "title": "제1회 AI 영상 공모전 「AI가 상상하는 중국」",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38484",
+      "item_id": "4eecc1a18f1af6afb24b594c"
+    },
+    {
+      "id": "2a9d4f7b9e1baf5edff2fe6db58042bc",
+      "kind": "changed",
+      "title": "[매일경제] 매경 AladdinX AI 창업경진대회",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38556",
+      "item_id": "8af752c8bedcefbd97ff628d"
+    },
+    {
+      "id": "fc0e7878195c36d06ec7469ef05f607a",
+      "kind": "changed",
+      "title": "제1회 제주어 AI 음악 경진대회",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38441",
+      "item_id": "1165d0206b2deef580ad6946"
+    },
+    {
+      "id": "66358f5121a1861be43a925857c414c7",
+      "kind": "changed",
+      "title": "[데이콘]HAI(하이)! Hecto AI × Wallet Service Challenge(~12/21)",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38003",
+      "item_id": "686cf8f56f4e6285475f56af"
+    },
+    {
+      "id": "677712d439f803c227d2f3eec1cca6cb",
+      "kind": "changed",
+      "title": "2026 부산 미래 직업·평생교육 AI 영상 공모전",
+      "detail": "모집 상태: open → closed / 참가 조건: 대학(원)생, 일반인, 고등학생, 중학생, 초등학생, 유·아동 / 부산의 미래 직업과 평생교육에 관심 있는 누구나 / 개인 또는 팀 단위 참여(1작품 제출) - 접수 방법 : 구글폼( https://bit.ly/4A2mJ2J )에서 참가자 정보 작성 및 작품 제출 - 심사 항목 : 주제 적합성 / 창의성 / 메시지 전달력 / AI 활용성 / 작품 완성도 ※ 선정 결과 및 시상식 세부 일정은 수상자에게 별도 안내합니다. → 학생 · 생활 · 크리에이터 지역 전국 / 부산의 미래 직업·평생교육에 관심 있는 전국민 누구나 지원 내용 · 신청 방법 주요 내용 / 원문 확인 상태: confirmed → unconfirmed / 공고 세부 근거 변경",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38312",
+      "item_id": "fa22887fc93f4fe3ecb6debf"
+    },
+    {
+      "id": "128ccff5353fb0680abeeb84e4d61a17",
+      "kind": "deadline",
+      "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
+      "detail": "D-1 · 2026-12-25",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030015",
+      "item_id": "b38ee333e6f649f3bb803470"
+    },
+    {
+      "id": "b2a0e969a32f9411fa7878f4278832e1",
+      "kind": "new",
+      "title": "[또봉이통닭] AI 굿즈 인스타그램 공모전",
+      "detail": "신규 발견 · 2026-12-27",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=113064",
+      "item_id": "c93f8f6a9713e7891099b086"
+    },
+    {
+      "id": "21548d2312ce90438833dc09b470bb67",
+      "kind": "deadline",
+      "title": "[또봉이통닭] AI 굿즈 인스타그램 공모전",
+      "detail": "D-3 · 2026-12-27",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=113064",
+      "item_id": "c93f8f6a9713e7891099b086"
+    },
+    {
+      "id": "d9c2233ec4dd3654981c996b78832f15",
+      "kind": "changed",
+      "title": "2026 AI 플레이 콘텐츠 제작 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/37931",
+      "item_id": "fed8d0c973b90dc9a5c6dc56"
+    },
+    {
+      "id": "475d90df6087c511162bb116c8d50919",
+      "kind": "deadline",
+      "title": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
+      "detail": "D-7 · 2026-12-31",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://linkareer.com/activity/368880",
+      "item_id": "b21068c3259c16ef391e426a"
+    },
+    {
+      "id": "3e4fa5b49535b275f6dc0bc4108713ae",
+      "kind": "changed",
+      "title": "2026 SCENE AI·실사 웹드라마 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38340",
+      "item_id": "3376ab89928c1eeb81dfc8c8"
+    },
+    {
+      "id": "1a89868cfc2a3eb6f4ba258d20e16e22",
+      "kind": "deadline",
+      "title": "봄날엔 4주년 기념 [봄날엔 Ai런 맛 어때?] 공모전",
+      "detail": "D-7 · 2026-12-31",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612070059",
+      "item_id": "48115fc9c60ef20e3c48c22a"
+    },
+    {
+      "id": "6fdbfd8ec3c0ff4d259eafe3ae8530b9",
+      "kind": "deadline",
+      "title": "봄날엔 Ai런 맛 어때 공모전",
+      "detail": "D-7 · 2026-12-31",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112785",
+      "item_id": "306b76b5e289a16f0ccd7e2b"
+    },
+    {
+      "id": "a7f915a1acdc570ade6d5ee901d8dabb",
+      "kind": "changed",
+      "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
+      "detail": "참가 조건: 대학(원)생, 일반인, 고등학생, 중학생 / 만 14세 이상 대한민국 거주자 누구나(개인 또는 최대 4인 팀) → 제한 없음 / 상금:  → 🏆 시상 규모: 총상금 400만원, 대상 200만원 / 원문 확인 상태: confirmed → unconfirmed / 공고 세부 근거 변경",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38688",
+      "item_id": "eb73ada613cbb6ae37bba0f5"
+    },
+    {
+      "id": "1d6bed6c58f2e80543b58da3053374ae",
+      "kind": "changed",
+      "title": "2026–27 스토리리그 AI 영상 예고편 공모전",
+      "detail": "원문 확인 상태: confirmed → unconfirmed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38121",
+      "item_id": "1749a145c28d8b8a188e8858"
+    },
+    {
+      "id": "4387f2484003cc31f931483120fbbdcc",
+      "kind": "source",
+      "title": "지콘테스트",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "e7bbb6edd5427a86b02c0d2d102d163c",
+      "kind": "source",
+      "title": "경기도 통합공모",
+      "detail": "수집 실패 또는 접근 제한 · failed",
+      "at": "2026-12-24T14:57:05+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "8b1c27b1dbcb7c51479e0eb760c18bc7",
       "kind": "changed",
