@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-25T14:51:13+09:00",
+  "updated": "2026-12-26T14:44:05+09:00",
   "health": {
-    "at": "2026-12-25T14:51:13+09:00",
-    "last_success": "2026-12-25T14:51:13+09:00",
+    "at": "2026-12-26T14:44:05+09:00",
+    "last_success": "2026-12-26T14:44:05+09:00",
     "configured": 41,
     "accessible": 27,
     "extracted": 5,
@@ -25,6 +25,33 @@
     ]
   },
   "events": [
+    {
+      "id": "7a0f343c6cfc3aa9412ef3168569265f",
+      "kind": "changed",
+      "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
+      "detail": "모집 상태: open → closed",
+      "at": "2026-12-26T14:44:05+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030015",
+      "item_id": "b38ee333e6f649f3bb803470"
+    },
+    {
+      "id": "882f608ac0da9b38a5aa27fb93e88d30",
+      "kind": "deadline",
+      "title": "[또봉이통닭] AI 굿즈 인스타그램 공모전",
+      "detail": "D-1 · 2026-12-27",
+      "at": "2026-12-26T14:44:05+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=113064",
+      "item_id": "c93f8f6a9713e7891099b086"
+    },
+    {
+      "id": "9205dee6f171d4a7c1d5a46ac0b14519",
+      "kind": "deadline",
+      "title": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
+      "detail": "D-3 · 2026-12-29",
+      "at": "2026-12-26T14:44:05+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112682",
+      "item_id": "27eda501884971579c0305f1"
+    },
     {
       "id": "aadf5c805091f1f0698a565690062d14",
       "kind": "changed",
