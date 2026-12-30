@@ -1,25 +1,22 @@
 {
   "version": 1,
-  "updated": "2026-12-29T16:00:11+09:00",
+  "updated": "2026-12-30T15:07:54+09:00",
   "health": {
-    "at": "2026-12-29T16:00:11+09:00",
-    "last_success": "2026-12-29T16:00:11+09:00",
+    "at": "2026-12-30T15:07:54+09:00",
+    "last_success": "2026-12-30T15:07:54+09:00",
     "configured": 41,
-    "accessible": 24,
+    "accessible": 27,
     "extracted": 5,
     "failed": [
       "올콘",
       "씽굿",
-      "소통24 공모전",
       "경기도 통합공모",
       "부산시 통합공지",
       "공공데이터포털",
       "전국민 AI 경진대회",
-      "경남 빅데이터 허브",
       "충남청년포털",
       "대전 공공디자인 공모전",
       "광주정보문화산업진흥원",
-      "기업마당 AI 지원사업",
       "AICE 자격시험",
       "Devpost AI",
       "Zindi",
@@ -28,6 +25,114 @@
     ]
   },
   "events": [
+    {
+      "id": "6b2c0d24c0be6995b336ec0a7b40abcc",
+      "kind": "changed",
+      "title": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
+      "detail": "모집 상태: open → closed",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112682",
+      "item_id": "27eda501884971579c0305f1"
+    },
+    {
+      "id": "910f19f898577287ad10ecb17157546d",
+      "kind": "deadline",
+      "title": "AI 영상 공모전 - 도보고 드라마 어워즈 2027 (총상금 3만 달러)",
+      "detail": "D-0 · 2026-12-30",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=1&ix=112945",
+      "item_id": "517005b9051cca1711f0fbc0"
+    },
+    {
+      "id": "f07910b8c4608dd990894afe28c9be60",
+      "kind": "deadline",
+      "title": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
+      "detail": "D-1 · 2026-12-31",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://linkareer.com/activity/368880",
+      "item_id": "b21068c3259c16ef391e426a"
+    },
+    {
+      "id": "e0b0d4f863b1398f39d3a515596cac0f",
+      "kind": "deadline",
+      "title": "2026 SCENE AI·실사 웹드라마 공모전",
+      "detail": "D-1 · 2026-12-31",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38340",
+      "item_id": "3376ab89928c1eeb81dfc8c8"
+    },
+    {
+      "id": "0074f458976e9aae74d4f6ec99837fab",
+      "kind": "deadline",
+      "title": "봄날엔 4주년 기념 [봄날엔 Ai런 맛 어때?] 공모전",
+      "detail": "D-1 · 2026-12-31",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612070059",
+      "item_id": "48115fc9c60ef20e3c48c22a"
+    },
+    {
+      "id": "098b01b6855df2aa9b287292c42cf975",
+      "kind": "deadline",
+      "title": "봄날엔 Ai런 맛 어때 공모전",
+      "detail": "D-1 · 2026-12-31",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112785",
+      "item_id": "306b76b5e289a16f0ccd7e2b"
+    },
+    {
+      "id": "844acb5c3a82da66ff1edf5994609e29",
+      "kind": "deadline",
+      "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
+      "detail": "D-1 · 2026-12-31",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38688",
+      "item_id": "eb73ada613cbb6ae37bba0f5"
+    },
+    {
+      "id": "cba2181cc64bdc53a9f20f80782169d9",
+      "kind": "source",
+      "title": "소통24 공모전",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "7f34d79d8b44a8ad64fcd3356acc8190",
+      "kind": "source",
+      "title": "경기도 통합공모",
+      "detail": "수집 실패 또는 접근 제한 · layout_unknown",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "64cdb1f4922ee94344ab0bc934a71522",
+      "kind": "source",
+      "title": "공공데이터포털",
+      "detail": "수집 실패 또는 접근 제한 · layout_unknown",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "6d0d18002948c170427db74cac2a7355",
+      "kind": "source",
+      "title": "경남 빅데이터 허브",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
+    {
+      "id": "97398834313e10e9d8c6d0b1a0b0a6b3",
+      "kind": "source",
+      "title": "기업마당 AI 지원사업",
+      "detail": "접근 복구 · 공고 추출 성공 여부는 별도 확인",
+      "at": "2026-12-30T15:07:54+09:00",
+      "url": "https://haja096111-hue.github.io/ai-career-radar/",
+      "item_id": ""
+    },
     {
       "id": "cd78ea6c084f7fc52851fbfea59d3e5b",
       "kind": "changed",
