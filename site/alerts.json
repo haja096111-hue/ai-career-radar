@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-31T15:07:36+09:00",
+  "updated": "2027-01-01T15:42:57+09:00",
   "health": {
-    "at": "2026-12-31T15:07:36+09:00",
-    "last_success": "2026-12-31T15:07:36+09:00",
+    "at": "2027-01-01T15:42:57+09:00",
+    "last_success": "2027-01-01T15:42:57+09:00",
     "configured": 41,
     "accessible": 24,
     "extracted": 5,
@@ -28,6 +28,105 @@
     ]
   },
   "events": [
+    {
+      "id": "e1a9cc60b46ac4e0f86d89f9595b917e",
+      "kind": "changed",
+      "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
+      "detail": "참가 조건: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / AI 음악 제작에 관심 있는 누구나 참여 방법 1. AiM 차트 홈페이지 회원가입 / . 유치원 , 초등학생 → 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / AI 음악 제작에 관심 있는 누구나 참여 방법 1. AiM 차트 홈페이지 회원가입 / . 중학생 , 고등학생",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612030015",
+      "item_id": "b38ee333e6f649f3bb803470"
+    },
+    {
+      "id": "da2360c33d5c8254de28709683181e96",
+      "kind": "changed",
+      "title": "2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스",
+      "detail": "모집 상태: open → closed",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://linkareer.com/activity/368880",
+      "item_id": "b21068c3259c16ef391e426a"
+    },
+    {
+      "id": "5d0dd607aaaf50f41a3ae90cb3125298",
+      "kind": "changed",
+      "title": "2026 SCENE AI·실사 웹드라마 공모전",
+      "detail": "모집 상태: open → closed",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38340",
+      "item_id": "3376ab89928c1eeb81dfc8c8"
+    },
+    {
+      "id": "34a2abf9b8012db8966cfbf033ebdda2",
+      "kind": "changed",
+      "title": "봄날엔 4주년 기념 [봄날엔 Ai런 맛 어때?] 공모전",
+      "detail": "모집 상태: open → closed / 참가 조건: 고등학생 , 대학생 , 일반인 , 해당자 ▶ ( 만 14세 이상 ) / 만 14세 이상 대한민국 거주자 누구나(개인 또는 최대 4인 팀) 출품 형식 AI 이미지(단일 이미지 또는 캐러셀 최대 5장) 또는 영상(20~40초) / . 유치원 , 초등학생 → 고등학생 , 대학생 , 일반인 , 해당자 ▶ ( 만 14세 이상 ) / 만 14세 이상 대한민국 거주자 누구나(개인 또는 최대 4인 팀) 출품 형식 AI 이미지(단일 이미지 또는 캐러셀 최대 5장) 또는 영상(20~40초) / . 중학생 , 고등학생",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612070059",
+      "item_id": "48115fc9c60ef20e3c48c22a"
+    },
+    {
+      "id": "9b418c85188016196538bc40b6157430",
+      "kind": "changed",
+      "title": "봄날엔 Ai런 맛 어때 공모전",
+      "detail": "모집 상태: open → closed",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=112785",
+      "item_id": "306b76b5e289a16f0ccd7e2b"
+    },
+    {
+      "id": "c82e6ee8be48aaf4390c70396410f0f7",
+      "kind": "changed",
+      "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
+      "detail": "모집 상태: open → closed",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://gcontest.co.kr/front/m/comp/view/38688",
+      "item_id": "eb73ada613cbb6ae37bba0f5"
+    },
+    {
+      "id": "86074acb0e2c87204b833d2ba449fd91",
+      "kind": "changed",
+      "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
+      "detail": "참가 조건: 대학생 , 대학원생 , 일반인 / AI 콘텐츠 제작에 관심 있는 국내 성인 누구나 - 영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능 / (1명) : 상금 200만원 + AIGC Studio 30만 크레딧 최우수상(1명) : 상금 100만원 + AIGC Studio 20만 크레딧 우수상(1명) : 상금 50만원 + AIGC Studio 10만 크레딧 창의상(8명) : AIGC Studio 5만 크레딧 / . 유치원 , 초등학생 → 대학생 , 대학원생 , 일반인 / AI 콘텐츠 제작에 관심 있는 국내 성인 누구나 - 영상 제작 경험 및 AI 활용 능력에 관계없이 참여 가능 / (1명) : 상금 200만원 + AIGC Studio 30만 크레딧 최우수상(1명) : 상금 100만원 + AIGC Studio 20만 크레딧 우수상(1명) : 상금 50만원 + AIGC Studio 10만 크레딧 창의상(8명) : AIGC Studio 5만 크레딧 / . 중학생 , 고등학생",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612090001",
+      "item_id": "f386f4b57953411dd6eb7c28"
+    },
+    {
+      "id": "3c32fb36651b933b6815364d3f1ad989",
+      "kind": "changed",
+      "title": "제 1회 에임무비 AI 영화 공모전",
+      "detail": "참가 조건: 대학생 , 대학원생 , 일반인 , 외국인 / AI 영상 콘텐츠를 제작하는 국내외 개인, 팀 및 제작사 (만 18세 이상 지원 가능) / . 유치원 , 초등학생 → 대학생 , 대학원생 , 일반인 , 외국인 / AI 영상 콘텐츠를 제작하는 국내외 개인, 팀 및 제작사 (만 18세 이상 지원 가능) / . 중학생 , 고등학생",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612150012",
+      "item_id": "2940b4288cded900b0961b1f"
+    },
+    {
+      "id": "e25283ba78da302ce21e889d88073064",
+      "kind": "changed",
+      "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
+      "detail": "참가 조건: 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / SNS 계정이 있는 대한민국 국민 누구나 (개인 또는 팀 참여 가능, 1인당 출품 곡 수 및 업로드 채널 수 제한 없음) / . 유치원 , 초등학생 → 누구나 , 유치원 , 초등학생 , 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / SNS 계정이 있는 대한민국 국민 누구나 (개인 또는 팀 참여 가능, 1인당 출품 곡 수 및 업로드 채널 수 제한 없음) / . 중학생 , 고등학생",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612070003",
+      "item_id": "5bf77c9afa8c9a33b2a04719"
+    },
+    {
+      "id": "16410c363fd11ea8e961920b203edb9b",
+      "kind": "new",
+      "title": "[피자먹다] 생성형 AI 영상 공모전 - 1인 피자 과거시험",
+      "detail": "신규 발견 · 2027-01-31",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://www.wevity.com/?c=find&s=1&gbn=view&gp=2&ix=113180",
+      "item_id": "4d2b32640e83aa4ff259e867"
+    },
+    {
+      "id": "4cac757ffb05fed23b50990f9116c34d",
+      "kind": "changed",
+      "title": "남이섬 AI 영상광고 숏폼 겨울 공모전",
+      "detail": "참가 조건: 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / 생성형 AI를 활용한 영상 콘텐츠 제작에 관심 있는 만 14세 이상 누구나 일 정 - 접수기간 ㅣ 2026년 12월 18일(금) ~ 2027년 1월 31일(일) / . 유치원 , 초등학생 → 중학생 , 고등학생 , 대학생 , 대학원생 , 일반인 , 외국인 / 생성형 AI를 활용한 영상 콘텐츠 제작에 관심 있는 만 14세 이상 누구나 일 정 - 접수기간 ㅣ 2026년 12월 18일(금) ~ 2027년 1월 31일(일) / . 중학생 , 고등학생",
+      "at": "2027-01-01T15:42:57+09:00",
+      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180014",
+      "item_id": "4e93f1508bc429c19eeaa74f"
+    },
     {
       "id": "6589bc6958d36ac487ba01c2057a727e",
       "kind": "changed",
